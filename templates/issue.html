@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>知的労働ニュース｜YYYY年M月D日 一覧</title>
+<meta name="description" content="分野ごとに3件ずつ。タイトルと概要の一覧。">
+<style>
+
+  :root {
+    --bg: #f3f6f4; --bg-soft: #ffffff; --surface: rgba(18, 42, 36, 0.04);
+    --surface-hover: rgba(18, 42, 36, 0.07); --border: rgba(18, 42, 36, 0.12);
+    --text: #14201c; --text-dim: #4a5c55; --text-faint: #7a8c84; --accent: #0f766e;
+    --shadow: 0 14px 36px rgba(20, 40, 32, 0.1);
+    --ink-grad: linear-gradient(115deg, #0f766e 0%, #1a8f6a 48%, #c45c26 100%);
+  }
+  [data-theme="dark"] {
+    --bg: #0e1412; --bg-soft: #151c19; --surface: rgba(232, 244, 238, 0.05);
+    --surface-hover: rgba(232, 244, 238, 0.09); --border: rgba(232, 244, 238, 0.12);
+    --text: #e8f0ec; --text-dim: #a7b8b0; --text-faint: #73857c; --accent: #2dd4bf;
+    --shadow: 0 14px 36px rgba(0,0,0,0.4);
+    --ink-grad: linear-gradient(115deg, #2dd4bf 0%, #5eead4 45%, #f0a06a 100%);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: radial-gradient(900px 420px at 12% -10%, rgba(15,118,110,0.14), transparent 55%), var(--bg);
+    color: var(--text);
+    font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    line-height: 1.8;
+  }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 24px; }
+  a { color: inherit; }
+
+  .hero { padding: 56px 0 28px; border-bottom: 1px solid var(--border); }
+  .hero-nav { display:flex; gap:12px; flex-wrap:wrap; align-items:center; margin-bottom:16px; }
+  .back { color: var(--text-dim); text-decoration:none; font-size:0.85rem; }
+  .back::before { content:"← "; }
+  .eyebrow { font-size:0.78rem; color: var(--text-dim); padding:6px 12px; border:1px solid var(--border); border-radius:999px; background:var(--surface); }
+  h1 { margin:0 0 10px; font-size:clamp(1.7rem,4vw,2.4rem); letter-spacing:-0.02em; }
+  h1 .grad { background:var(--ink-grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .lede { margin:0; color:var(--text-dim); max-width:620px; }
+  .toolbar { position:sticky; top:0; z-index:10; padding:12px 0; background:color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter:blur(12px); border-bottom:1px solid var(--border); }
+  .toolbar-inner { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+  .chip { padding:7px 14px; border:1px solid var(--border); border-radius:999px; background:transparent; color:var(--text-dim); font:inherit; font-size:0.86rem; cursor:pointer; text-decoration:none; }
+  .chip:hover { background:var(--surface-hover); color:var(--text); }
+  .theme-btn { margin-left:auto; width:38px; height:38px; border:1px solid var(--border); border-radius:10px; background:var(--surface); color:var(--text-dim); cursor:pointer; }
+  main { padding: 28px 0 20px; display:grid; gap: 28px; }
+  .field-title { margin:0 0 12px; font-size:1.15rem; display:flex; align-items:baseline; gap:10px; }
+  .field-title span { font-size:0.8rem; color:var(--text-faint); font-weight:500; }
+  .field-list { display:grid; gap:10px; }
+  .item { display:block; padding:18px 20px; border:1px solid var(--border); border-radius:14px; background:var(--bg-soft); text-decoration:none; transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease; }
+  .item:hover { transform:translateY(-2px); border-color:color-mix(in srgb, var(--accent) 40%, transparent); box-shadow:var(--shadow); }
+  .item-top { display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-bottom:8px; }
+  .tag { padding:4px 10px; border-radius:6px; font-size:0.72rem; font-weight:600; }
+  .tag[data-cat="service"] { background:rgba(15,118,110,0.14); color:#0f766e; }
+  .tag[data-cat="core"] { background:rgba(196,92,38,0.14); color:#b45309; }
+  .tag[data-cat="general"] { background:rgba(37,99,235,0.12); color:#1d4ed8; }
+  [data-theme="dark"] .tag[data-cat="service"] { color:#5eead4; background:rgba(45,212,191,0.14); }
+  [data-theme="dark"] .tag[data-cat="core"] { color:#f0a06a; background:rgba(240,160,106,0.14); }
+  [data-theme="dark"] .tag[data-cat="general"] { color:#93c5fd; background:rgba(96,165,250,0.14); }
+  .pop { font-size:0.78rem; color:var(--text-faint); }
+  .item-title { margin:0 0 6px; font-size:1.05rem; line-height:1.45; }
+  .item-summary { margin:0; color:var(--text-dim); font-size:0.92rem; }
+  footer { padding: 24px 0 48px; border-top:1px solid var(--border); color:var(--text-faint); font-size:0.82rem; }
+</style>
+</head>
+<body data-theme="light">
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-nav">
+      <a class="back" href="../index.html">アーカイブ</a>
+      <span class="eyebrow">YYYY年M月D日号・一覧</span>
+    </div>
+    <h1>知的労働ニュース<br><span class="grad">タイトルと概要</span></h1>
+    <p class="lede">人気の高い話題を優先し、分野ごとに3件ずつ掲載。行を選ぶと詳細ページへ進みます。</p>
+  </div>
+</header>
+<div class="toolbar">
+  <div class="wrap toolbar-inner">
+    <a class="chip" href="#service">効率化サービス</a>
+    <a class="chip" href="#core">根幹技術</a>
+    <a class="chip" href="#general">汎用技術</a>
+    <button class="theme-btn" id="theme-toggle" aria-label="配色を切り替える">◐</button>
+  </div>
+</div>
+<main class="wrap">
+
+    <section class="field" id="service">
+      <h2 class="field-title">効率化サービス <span>3件</span></h2>
+      <div class="field-list">
+      <a class="item" href="YYYY-MM-DD/01.html">
+        <div class="item-top">
+          <span class="tag" data-cat="service">効率化サービス</span>
+          <span class="pop">はてな —</span>
+        </div>
+        <h3 class="item-title">人類はまだWin+Shift+Tで画像の文字をOCRコピーできることを知らない（PowerToys）</h3>
+        <p class="item-summary">画面に見えている文字を Win+Shift+T でOCRし、クリップボードへコピーできる無料ツールの話題。調査メモや資料から文字を起こす作業を短縮できる。</p>
+      </a>
+      <a class="item" href="YYYY-MM-DD/02.html">
+        <div class="item-top">
+          <span class="tag" data-cat="service">効率化サービス</span>
+          <span class="pop">日経クロステック掲載</span>
+        </div>
+        <h3 class="item-title">Sansan流AI活用、商談準備を月60時間削減も　実践向けプロンプト公開</h3>
+        <p class="item-summary">商談前後の準備・報告をAIで短縮する実践とプロンプト。会議や調査の準備時間を減らす参考になる。</p>
+      </a>
+      <a class="item" href="YYYY-MM-DD/03.html">
+        <div class="item-top">
+          <span class="tag" data-cat="service">効率化サービス</span>
+          <span class="pop">日経クロステック掲載</span>
+        </div>
+        <h3 class="item-title">国内月間利用者279万人のSNSを5人で運営、「setlog」のAI活用</h3>
+        <p class="item-summary">少人数開発・運用を生成AIで支える事例。本番コード作成の約99%に生成AIを使っているとされる。</p>
+      </a>
+      </div>
+    </section>
+
+    <section class="field" id="core">
+      <h2 class="field-title">根幹技術 <span>3件</span></h2>
+      <div class="field-list">
+      <a class="item" href="YYYY-MM-DD/04.html">
+        <div class="item-top">
+          <span class="tag" data-cat="core">根幹技術</span>
+          <span class="pop">はてな 205 users</span>
+        </div>
+        <h3 class="item-title">価格.comのAI駆動による全面刷新の現在地と振り返り</h3>
+        <p class="item-summary">約960万行の刷新プロジェクトDODAIの半年後報告。ワークフロー型と自律エージェント型の比較が中心。</p>
+      </a>
+      <a class="item" href="YYYY-MM-DD/05.html">
+        <div class="item-top">
+          <span class="tag" data-cat="core">根幹技術</span>
+          <span class="pop">はてな 119 users</span>
+        </div>
+        <h3 class="item-title">リファクタリング再入門 - AI時代の価値考察</h3>
+        <p class="item-summary">AIがコードを読み書きする時代でも、振る舞いを保つリファクタリングと構造抽出性に価値がある、という考察。</p>
+      </a>
+      <a class="item" href="YYYY-MM-DD/06.html">
+        <div class="item-top">
+          <span class="tag" data-cat="core">根幹技術</span>
+          <span class="pop">はてな 61 users</span>
+        </div>
+        <h3 class="item-title">Google Antigravity で耐久性の高いエージェントシステムを構築する方法</h3>
+        <p class="item-summary">単発指示から、検証ゲートや停止条件付きのエージェントループへ移るハーネス設計の解説。</p>
+      </a>
+      </div>
+    </section>
+
+    <section class="field" id="general">
+      <h2 class="field-title">汎用技術 <span>3件</span></h2>
+      <div class="field-list">
+      <a class="item" href="YYYY-MM-DD/07.html">
+        <div class="item-top">
+          <span class="tag" data-cat="general">汎用技術</span>
+          <span class="pop">はてな 272 users</span>
+        </div>
+        <h3 class="item-title">ルールを増やすな、検証を自動化しろ</h3>
+        <p class="item-summary">禁止事項をMarkdownに足し続ける限界と、検証自動化へ寄せる話。エージェント運用の汎用ノウハウ。</p>
+      </a>
+      <a class="item" href="YYYY-MM-DD/08.html">
+        <div class="item-top">
+          <span class="tag" data-cat="general">汎用技術</span>
+          <span class="pop">はてな 183 users</span>
+        </div>
+        <h3 class="item-title">生成AIは知的労働能力を「ドーピング」できるが「定着」させられない</h3>
+        <p class="item-summary">BCGコンサルタントを対象にしたRCTのレビュー。AI利用時は成績が上がるが、外すと知識定着の証拠は弱いとされる。</p>
+      </a>
+      <a class="item" href="YYYY-MM-DD/09.html">
+        <div class="item-top">
+          <span class="tag" data-cat="general">汎用技術</span>
+          <span class="pop">日経クロステック掲載</span>
+        </div>
+        <h3 class="item-title">AI利用で重要な「べからず」3つ、手段だけ伝えず・迎合させず・暴言吐かず</h3>
+        <p class="item-summary">LLMとのやり取りで効率を落とさない注意点。ツールを問わず使えるプロンプト運用の汎用ノウハウ。</p>
+      </a>
+      </div>
+    </section>
+</main>
+<footer class="wrap">
+  <p>本ページはYYYY年M月D日時点の要約です。詳細は各項目のページ、または元記事を確認してください。</p>
+  <p>情報源: <a href="https://b.hatena.ne.jp/hotentry/it" target="_blank" rel="noopener">はてな人気エントリー（テクノロジー）</a>／<a href="https://xtech.nikkei.com/top/it/?i_cid=nbpnxt_industry_top_it" target="_blank" rel="noopener">日経クロステック IT</a></p>
+</footer>
+<script>
+  const body=document.body, toggle=document.getElementById('theme-toggle'), KEY='knowledge-work-news-theme';
+  const saved=localStorage.getItem(KEY); if(saved) body.dataset.theme=saved;
+  toggle.addEventListener('click',()=>{ const n=body.dataset.theme==='dark'?'light':'dark'; body.dataset.theme=n; localStorage.setItem(KEY,n); });
+</script>
+</body>
+</html>

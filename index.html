@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>知的労働ニュース — アーカイブ</title>
+<meta name="description" content="効率化サービス・根幹技術・汎用技術のニュースまとめ一覧。">
+<style>
+  :root {
+    --bg: #f3f6f4;
+    --bg-soft: #ffffff;
+    --surface: rgba(18, 42, 36, 0.04);
+    --surface-hover: rgba(18, 42, 36, 0.07);
+    --border: rgba(18, 42, 36, 0.12);
+    --text: #14201c;
+    --text-dim: #4a5c55;
+    --text-faint: #7a8c84;
+    --accent: #0f766e;
+    --accent-2: #c45c26;
+    --shadow: 0 14px 36px rgba(20, 40, 32, 0.1);
+    --ink-grad: linear-gradient(115deg, #0f766e 0%, #1a8f6a 48%, #c45c26 100%);
+  }
+
+  [data-theme="dark"] {
+    --bg: #0e1412;
+    --bg-soft: #151c19;
+    --surface: rgba(232, 244, 238, 0.05);
+    --surface-hover: rgba(232, 244, 238, 0.09);
+    --border: rgba(232, 244, 238, 0.12);
+    --text: #e8f0ec;
+    --text-dim: #a7b8b0;
+    --text-faint: #73857c;
+    --accent: #2dd4bf;
+    --accent-2: #f0a06a;
+    --shadow: 0 14px 36px rgba(0, 0, 0, 0.4);
+    --ink-grad: linear-gradient(115deg, #2dd4bf 0%, #5eead4 45%, #f0a06a 100%);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background:
+      radial-gradient(900px 420px at 12% -10%, rgba(15, 118, 110, 0.14), transparent 55%),
+      radial-gradient(700px 380px at 92% 8%, rgba(196, 92, 38, 0.1), transparent 50%),
+      var(--bg);
+    color: var(--text);
+    font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP",
+      -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    line-height: 1.8;
+    -webkit-font-smoothing: antialiased;
+    transition: background 0.3s ease, color 0.3s ease;
+  }
+
+  .wrap { max-width: 820px; margin: 0 auto; padding: 0 24px; }
+
+  .hero {
+    padding: 72px 0 40px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .hero-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .brand {
+    margin: 0 0 18px;
+    font-size: 0.82rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  h1 {
+    margin: 0 0 12px;
+    font-size: clamp(1.9rem, 4.5vw, 2.7rem);
+    line-height: 1.28;
+    letter-spacing: -0.02em;
+  }
+
+  h1 .grad {
+    background: var(--ink-grad);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .lede {
+    margin: 0;
+    max-width: 540px;
+    color: var(--text-dim);
+    font-size: 1rem;
+  }
+
+  .theme-btn {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface);
+    color: var(--text-dim);
+    font-size: 1rem;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .theme-btn:hover { color: var(--text); background: var(--surface-hover); }
+
+  .list {
+    display: grid;
+    gap: 12px;
+    padding: 36px 0 56px;
+  }
+
+  .entry {
+    display: block;
+    padding: 22px 24px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--bg-soft);
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .entry:hover {
+    transform: translateY(-2px);
+    border-color: color-mix(in srgb, var(--accent) 40%, transparent);
+    box-shadow: var(--shadow);
+  }
+
+  .entry-date {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--text-faint);
+    font-variant-numeric: tabular-nums;
+    margin-bottom: 6px;
+  }
+
+  .entry-title {
+    margin: 0 0 8px;
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  .entry-summary {
+    margin: 0;
+    font-size: 0.92rem;
+    color: var(--text-dim);
+  }
+
+  .entry-meta {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+  }
+
+  .pill {
+    padding: 3px 9px;
+    border-radius: 6px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    background: var(--surface);
+    color: var(--text-dim);
+  }
+
+  footer {
+    padding: 0 0 48px;
+    color: var(--text-faint);
+    font-size: 0.82rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body data-theme="light">
+
+<header class="hero">
+  <div class="wrap hero-top">
+    <div>
+      <p class="brand">Knowledge Work News</p>
+      <h1>知的労働ニュース<br><span class="grad">アーカイブ</span></h1>
+      <p class="lede">
+        人気の高い話題を優先し、分野ごとに3件。一覧から詳細ページへ進めます。
+      </p>
+    </div>
+    <button class="theme-btn" id="theme-toggle" aria-label="配色を切り替える" title="配色を切り替える">◐</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="list">
+    <!-- 新しい号を先頭に追加 -->
+    <a class="entry" href="issues/issue-2026-11-30.html">
+      <span class="entry-date">2026-11-30</span>
+      <h2 class="entry-title">2026年11月30日号 — 人気×Radar／Gartner</h2>
+      <p class="entry-summary">Muse／提案書AI／イトーキCAIO、Mastra FactoryとRadarのAgent sandboxing・Enterprise harness、ファクトリー信頼／オントロジー／トークノミクス。</p>
+      <div class="entry-meta">
+        <span class="pill">効率化サービス×3</span>
+        <span class="pill">根幹技術×3</span>
+        <span class="pill">汎用技術×3</span>
+      </div>
+    </a>
+    <a class="entry" href="issues/issue-2026-11-29.html">
+      <span class="entry-date">2026-11-29</span>
+      <h2 class="entry-title">2026年11月29日号 — 分野×3件の一覧</h2>
+      <p class="entry-summary">人気優先で選定。効率化サービス／根幹技術／汎用技術を各3件。タイトルと概要の一覧から詳細へ。</p>
+      <div class="entry-meta">
+        <span class="pill">効率化サービス×3</span>
+        <span class="pill">根幹技術×3</span>
+        <span class="pill">汎用技術×3</span>
+      </div>
+    </a>
+  </div>
+</main>
+
+<footer class="wrap">
+  <p>ローカル表示: このディレクトリで <code>python3 -m http.server</code> を起動してください。</p>
+</footer>
+
+<script>
+  const body = document.body;
+  const toggle = document.getElementById('theme-toggle');
+  const THEME_KEY = 'knowledge-work-news-theme';
+  const saved = localStorage.getItem(THEME_KEY);
+  if (saved) body.dataset.theme = saved;
+  toggle.addEventListener('click', () => {
+    const next = body.dataset.theme === 'dark' ? 'light' : 'dark';
+    body.dataset.theme = next;
+    localStorage.setItem(THEME_KEY, next);
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "compared_at": "2026-11-30T03:32:50Z",
+  "prev": "current.json(previous)",
+  "curr": "snapshot-20261130.json",
+  "added": [],
+  "moved": [],
+  "removed": [],
+  "counts": {
+    "added": 0,
+    "moved": 0,
+    "removed": 0,
+    "unchanged": 117
+  }
+}

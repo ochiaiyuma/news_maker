@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>知的労働ニュース｜2026年11月30日 一覧</title>
+<meta name="description" content="分野ごとに3件ずつ。人気とRadar／Gartnerを踏まえた本日号。">
+<style>
+
+  :root {
+    --bg: #f3f6f4; --bg-soft: #ffffff; --surface: rgba(18, 42, 36, 0.04);
+    --surface-hover: rgba(18, 42, 36, 0.07); --border: rgba(18, 42, 36, 0.12);
+    --text: #14201c; --text-dim: #4a5c55; --text-faint: #7a8c84; --accent: #0f766e;
+    --shadow: 0 14px 36px rgba(20, 40, 32, 0.1);
+    --ink-grad: linear-gradient(115deg, #0f766e 0%, #1a8f6a 48%, #c45c26 100%);
+  }
+  [data-theme="dark"] {
+    --bg: #0e1412; --bg-soft: #151c19; --surface: rgba(232, 244, 238, 0.05);
+    --surface-hover: rgba(232, 244, 238, 0.09); --border: rgba(232, 244, 238, 0.12);
+    --text: #e8f0ec; --text-dim: #a7b8b0; --text-faint: #73857c; --accent: #2dd4bf;
+    --shadow: 0 14px 36px rgba(0,0,0,0.4);
+    --ink-grad: linear-gradient(115deg, #2dd4bf 0%, #5eead4 45%, #f0a06a 100%);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: radial-gradient(900px 420px at 12% -10%, rgba(15,118,110,0.14), transparent 55%), var(--bg);
+    color: var(--text);
+    font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    line-height: 1.8;
+  }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 24px; }
+  a { color: inherit; }
+
+  .hero { padding: 56px 0 28px; border-bottom: 1px solid var(--border); }
+  .hero-nav { display:flex; gap:12px; flex-wrap:wrap; align-items:center; margin-bottom:16px; }
+  .back { color: var(--text-dim); text-decoration:none; font-size:0.85rem; }
+  .back::before { content:"← "; }
+  .eyebrow { font-size:0.78rem; color: var(--text-dim); padding:6px 12px; border:1px solid var(--border); border-radius:999px; background:var(--surface); }
+  h1 { margin:0 0 10px; font-size:clamp(1.7rem,4vw,2.4rem); letter-spacing:-0.02em; }
+  h1 .grad { background:var(--ink-grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .lede { margin:0; color:var(--text-dim); max-width:620px; }
+  .toolbar { position:sticky; top:0; z-index:10; padding:12px 0; background:color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter:blur(12px); border-bottom:1px solid var(--border); }
+  .toolbar-inner { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+  .chip { padding:7px 14px; border:1px solid var(--border); border-radius:999px; background:transparent; color:var(--text-dim); font:inherit; font-size:0.86rem; cursor:pointer; text-decoration:none; }
+  .chip:hover { background:var(--surface-hover); color:var(--text); }
+  .theme-btn { margin-left:auto; width:38px; height:38px; border:1px solid var(--border); border-radius:10px; background:var(--surface); color:var(--text-dim); cursor:pointer; }
+  main { padding: 28px 0 20px; display:grid; gap: 28px; }
+  .field-title { margin:0 0 12px; font-size:1.15rem; display:flex; align-items:baseline; gap:10px; }
+  .field-title span { font-size:0.8rem; color:var(--text-faint); font-weight:500; }
+  .field-list { display:grid; gap:10px; }
+  .item { display:block; padding:18px 20px; border:1px solid var(--border); border-radius:14px; background:var(--bg-soft); text-decoration:none; transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease; }
+  .item:hover { transform:translateY(-2px); border-color:color-mix(in srgb, var(--accent) 40%, transparent); box-shadow:var(--shadow); }
+  .item-top { display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-bottom:8px; }
+  .tag { padding:4px 10px; border-radius:6px; font-size:0.72rem; font-weight:600; }
+  .tag[data-cat="service"] { background:rgba(15,118,110,0.14); color:#0f766e; }
+  .tag[data-cat="core"] { background:rgba(196,92,38,0.14); color:#b45309; }
+  .tag[data-cat="general"] { background:rgba(37,99,235,0.12); color:#1d4ed8; }
+  [data-theme="dark"] .tag[data-cat="service"] { color:#5eead4; background:rgba(45,212,191,0.14); }
+  [data-theme="dark"] .tag[data-cat="core"] { color:#f0a06a; background:rgba(240,160,106,0.14); }
+  [data-theme="dark"] .tag[data-cat="general"] { color:#93c5fd; background:rgba(96,165,250,0.14); }
+  .pop { font-size:0.78rem; color:var(--text-faint); }
+  .item-title { margin:0 0 6px; font-size:1.05rem; line-height:1.45; }
+  .item-summary { margin:0; color:var(--text-dim); font-size:0.92rem; }
+  footer { padding: 24px 0 48px; border-top:1px solid var(--border); color:var(--text-faint); font-size:0.82rem; }
+</style>
+</head>
+<body data-theme="light">
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-nav">
+      <a class="back" href="../index.html">アーカイブ</a>
+      <span class="eyebrow">2026年11月30日号・一覧</span>
+    </div>
+    <h1>知的労働ニュース<br><span class="grad">タイトルと概要</span></h1>
+    <p class="lede">人気の高い話題を優先しつつ、Thoughtworks Radar／Gartner由来のハーネス・ファクトリー関連も各分野に配分。行を選ぶと詳細へ進みます。</p>
+  </div>
+</header>
+<div class="toolbar">
+  <div class="wrap toolbar-inner">
+    <a class="chip" href="#service">効率化サービス</a>
+    <a class="chip" href="#core">根幹技術</a>
+    <a class="chip" href="#general">汎用技術</a>
+    <button class="theme-btn" id="theme-toggle" aria-label="配色を切り替える">◐</button>
+  </div>
+</div>
+<main class="wrap">
+
+    <section class="field" id="service">
+      <h2 class="field-title">効率化サービス <span>3件</span></h2>
+      <div class="field-list">
+      <a class="item" href="2026-11-30/01.html">
+        <div class="item-top">
+          <span class="tag" data-cat="service">効率化サービス</span>
+          <span class="pop">はてな 368 users</span>
+        </div>
+        <h3 class="item-title">一人の男がMuseに全てかけた結果｜活用事例・Tips・注意点まとめ</h3>
+        <p class="item-summary">パーソナルエージェントMuseに調査・タスク・開発を任せる実践まとめ。チャットAIとの違いと具体Tipsが中心。</p>
+      </a>
+      <a class="item" href="2026-11-30/02.html">
+        <div class="item-top">
+          <span class="tag" data-cat="service">効率化サービス</span>
+          <span class="pop">はてな 121 users</span>
+        </div>
+        <h3 class="item-title">1枚も自分で書かずAIで提案書を作る方法</h3>
+        <p class="item-summary">提案内容をAIに話し、スライドまで起こす資料作成の流れ。モデル選択と壁打ちの位置づけが要点。</p>
+      </a>
+      <a class="item" href="2026-11-30/03.html">
+        <div class="item-top">
+          <span class="tag" data-cat="service">効率化サービス</span>
+          <span class="pop">日経クロステック掲載（本日）</span>
+        </div>
+        <h3 class="item-title">各部門がエージェントを自ら作る、イトーキの初代CAIOが描くAIカンパニー</h3>
+        <p class="item-summary">事業部門がAIエージェントを自作し、DX本部が基盤を提供する体制。知的労働の内製エージェント活用の組織例。</p>
+      </a>
+      </div>
+    </section>
+
+    <section class="field" id="core">
+      <h2 class="field-title">根幹技術 <span>3件</span></h2>
+      <div class="field-list">
+      <a class="item" href="2026-11-30/04.html">
+        <div class="item-top">
+          <span class="tag" data-cat="core">根幹技術</span>
+          <span class="pop">はてな 149 users</span>
+        </div>
+        <h3 class="item-title">ソフトウェアファクトリーを構築する Mastra Factory を試してみた</h3>
+        <p class="item-summary">IssueからPRまでを非同期で回すMastra Factoryの構築記録。Gartnerのエージェント・コーディング・ハーネスとも重なる根幹。</p>
+      </a>
+      <a class="item" href="2026-11-30/05.html">
+        <div class="item-top">
+          <span class="tag" data-cat="core">根幹技術</span>
+          <span class="pop">Thoughtworks Radar Vol35 New</span>
+        </div>
+        <h3 class="item-title">Agent sandboxing（エージェントのサンドボックス実行）</h3>
+        <p class="item-summary">Radar Vol35でAdopt。自律エージェントの実行範囲を隔離し、予期しない操作や悪用の影響を抑える手法。</p>
+      </a>
+      <a class="item" href="2026-11-30/06.html">
+        <div class="item-top">
+          <span class="tag" data-cat="core">根幹技術</span>
+          <span class="pop">Thoughtworks Radar Vol35 New</span>
+        </div>
+        <h3 class="item-title">Enterprise harness（エンタープライズ・ハーネス）</h3>
+        <p class="item-summary">Radar Vol35でAssess。スキル・ツール・社内コンテキスト・規約を組織横断で整備するエージェント周辺層。</p>
+      </a>
+      </div>
+    </section>
+
+    <section class="field" id="general">
+      <h2 class="field-title">汎用技術 <span>3件</span></h2>
+      <div class="field-list">
+      <a class="item" href="2026-11-30/07.html">
+        <div class="item-top">
+          <span class="tag" data-cat="general">汎用技術</span>
+          <span class="pop">はてな 147 users</span>
+        </div>
+        <h3 class="item-title">ソフトウェアファクトリーと信頼</h3>
+        <p class="item-summary">ファクトリー化で人の確認を減らすほど、実行環境を信頼しない設計が必要、という運用・信頼の汎用論。</p>
+      </a>
+      <a class="item" href="2026-11-30/08.html">
+        <div class="item-top">
+          <span class="tag" data-cat="general">汎用技術</span>
+          <span class="pop">はてな 110 users</span>
+        </div>
+        <h3 class="item-title">結局「オントロジー」って何なのさ 〜概念と良さを4つのレイヤーで整理する〜</h3>
+        <p class="item-summary">AI文脈で頻出するオントロジーをレイヤーで整理。コンテキスト基盤や知識構造化の汎用理解に効く。</p>
+      </a>
+      <a class="item" href="2026-11-30/09.html">
+        <div class="item-top">
+          <span class="tag" data-cat="general">汎用技術</span>
+          <span class="pop">日経クロステック掲載（本日）</span>
+        </div>
+        <h3 class="item-title">AIトークノミクスの趣旨は「切り詰め」にあらず、ビジネス成果で考える</h3>
+        <p class="item-summary">トークン削減だけでなく成果基準で費用対効果を見る考え方。エージェント常用時代の汎用コスト運用。</p>
+      </a>
+      </div>
+    </section>
+</main>
+<footer class="wrap">
+  <p>本ページは2026年11月30日時点の要約です。詳細は各項目のページ、または元記事を確認してください。</p>
+  <p>情報源: <a href="https://b.hatena.ne.jp/hotentry/it" target="_blank" rel="noopener">はてな人気エントリー</a>／<a href="https://xtech.nikkei.com/top/it/?i_cid=nbpnxt_industry_top_it" target="_blank" rel="noopener">日経クロステック IT</a>／<a href="https://www.thoughtworks.com/radar" target="_blank" rel="noopener">Thoughtworks Radar</a>／<a href="https://www.gartner.co.jp/ja/articles/top-technology-trends-2027" target="_blank" rel="noopener">Gartner 2027</a></p>
+</footer>
+<script>
+  const body=document.body, toggle=document.getElementById('theme-toggle'), KEY='knowledge-work-news-theme';
+  const saved=localStorage.getItem(KEY); if(saved) body.dataset.theme=saved;
+  toggle.addEventListener('click',()=>{ const n=body.dataset.theme==='dark'?'light':'dark'; body.dataset.theme=n; localStorage.setItem(KEY,n); });
+</script>
+</body>
+</html>
