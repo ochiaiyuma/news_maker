@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI駆動開発で、ベロシティは1年かけて2倍、そこから1か月で5倍に —— 開発プロセスの自動化と、要件定義工程への越境｜詳細</title>
+<style>
+
+
+  :root {
+    --bg: #f3f6f4; --bg-soft: #ffffff; --surface: rgba(18, 42, 36, 0.04);
+    --surface-hover: rgba(18, 42, 36, 0.07); --border: rgba(18, 42, 36, 0.12);
+    --text: #14201c; --text-dim: #4a5c55; --text-faint: #7a8c84; --accent: #0f766e;
+    --shadow: 0 14px 36px rgba(20, 40, 32, 0.1);
+    --ink-grad: linear-gradient(115deg, #0f766e 0%, #1a8f6a 48%, #c45c26 100%);
+  }
+  [data-theme="dark"] {
+    --bg: #0e1412; --bg-soft: #151c19; --surface: rgba(232, 244, 238, 0.05);
+    --surface-hover: rgba(232, 244, 238, 0.09); --border: rgba(232, 244, 238, 0.12);
+    --text: #e8f0ec; --text-dim: #a7b8b0; --text-faint: #73857c; --accent: #2dd4bf;
+    --shadow: 0 14px 36px rgba(0,0,0,0.4);
+    --ink-grad: linear-gradient(115deg, #2dd4bf 0%, #5eead4 45%, #f0a06a 100%);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: radial-gradient(900px 420px at 12% -10%, rgba(15,118,110,0.14), transparent 55%), var(--bg);
+    color: var(--text);
+    font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    line-height: 1.8;
+  }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 24px; }
+  a { color: inherit; }
+
+  .hero { padding: 56px 0 28px; border-bottom: 1px solid var(--border); }
+  .hero-nav { display:flex; gap:12px; flex-wrap:wrap; align-items:center; margin-bottom:16px; }
+  .back { color: var(--text-dim); text-decoration:none; font-size:0.85rem; }
+  .back::before { content:"← "; }
+  .eyebrow { font-size:0.78rem; color: var(--text-dim); padding:6px 12px; border:1px solid var(--border); border-radius:999px; background:var(--surface); }
+  h1 { margin:0 0 10px; font-size:clamp(1.7rem,4vw,2.4rem); letter-spacing:-0.02em; }
+  h1 .grad { background:var(--ink-grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .lede { margin:0; color:var(--text-dim); max-width:620px; }
+  .toolbar { position:sticky; top:0; z-index:10; padding:12px 0; background:color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter:blur(12px); border-bottom:1px solid var(--border); }
+  .toolbar-inner { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+  .chip { padding:7px 14px; border:1px solid var(--border); border-radius:999px; background:transparent; color:var(--text-dim); font:inherit; font-size:0.86rem; cursor:pointer; text-decoration:none; }
+  .chip:hover { background:var(--surface-hover); color:var(--text); }
+  .theme-btn { margin-left:auto; width:38px; height:38px; border:1px solid var(--border); border-radius:10px; background:var(--surface); color:var(--text-dim); cursor:pointer; }
+  main { padding: 28px 0 20px; display:grid; gap: 28px; }
+  .field-title { margin:0 0 12px; font-size:1.15rem; display:flex; align-items:baseline; gap:10px; }
+  .field-title span { font-size:0.8rem; color:var(--text-faint); font-weight:500; }
+  .field-list { display:grid; gap:10px; }
+  .item { display:block; padding:18px 20px; border:1px solid var(--border); border-radius:14px; background:var(--bg-soft); text-decoration:none; transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease; }
+  .item:hover { transform:translateY(-2px); border-color:color-mix(in srgb, var(--accent) 40%, transparent); box-shadow:var(--shadow); }
+  .item-top { display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-bottom:8px; }
+  .tag { padding:4px 10px; border-radius:6px; font-size:0.72rem; font-weight:600; }
+  .tag[data-cat="service"] { background:rgba(15,118,110,0.14); color:#0f766e; }
+  .tag[data-cat="core"] { background:rgba(196,92,38,0.14); color:#b45309; }
+  .tag[data-cat="general"] { background:rgba(37,99,235,0.12); color:#1d4ed8; }
+  [data-theme="dark"] .tag[data-cat="service"] { color:#5eead4; background:rgba(45,212,191,0.14); }
+  [data-theme="dark"] .tag[data-cat="core"] { color:#f0a06a; background:rgba(240,160,106,0.14); }
+  [data-theme="dark"] .tag[data-cat="general"] { color:#93c5fd; background:rgba(96,165,250,0.14); }
+  .pop { font-size:0.78rem; color:var(--text-faint); }
+  .item-title { margin:0 0 6px; font-size:1.05rem; line-height:1.45; }
+  .item-summary { margin:0; color:var(--text-dim); font-size:0.92rem; }
+  footer { padding: 24px 0 48px; border-top:1px solid var(--border); color:var(--text-faint); font-size:0.82rem; }
+  .top { padding:28px 0 0; display:flex; justify-content:space-between; align-items:center; gap:12px; }
+  .back { color:var(--text-dim); text-decoration:none; font-size:0.9rem; }
+  .back::before { content:"← "; }
+  .theme-btn { width:36px; height:36px; border:1px solid var(--border); border-radius:10px; background:var(--surface); color:var(--text-dim); cursor:pointer; margin-left:auto; }
+  article.detail { padding:28px 0 48px; }
+  .meta { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:14px; }
+  .source-label { font-size:0.8rem; color:var(--text-faint); }
+  h1.dtitle { margin:0 0 18px; font-size:clamp(1.35rem,3.4vw,1.85rem); line-height:1.4; }
+  .body { margin:0 0 28px; color:var(--text-dim); }
+  .body p { margin:0 0 1em; }
+  .cta { display:inline-flex; align-items:center; gap:6px; padding:12px 18px; border-radius:10px; background:var(--accent); color:#fff; text-decoration:none; font-weight:600; }
+  footer { padding:0 0 40px; color:var(--text-faint); font-size:0.82rem; border:0; }
+
+</style>
+</head>
+<body data-theme="light">
+  <div class="wrap top">
+    <a class="back" href="../issue-2026-12-04.html">一覧へ戻る</a>
+    <button class="theme-btn" id="theme-toggle" aria-label="配色を切り替える">◐</button>
+  </div>
+  <article class="wrap detail">
+    <div class="meta">
+      <span class="tag" data-cat="service">効率化サービス</span>
+      <span class="pop">はてな 131 users</span>
+      <span class="source-label">はてな経由・SmartHR Tech Blog</span>
+    </div>
+    <h1 class="dtitle">AI駆動開発で、ベロシティは1年かけて2倍、そこから1か月で5倍に —— 開発プロセスの自動化と、要件定義工程への越境</h1>
+    <div class="body"><p>はてなブックマーク件数APIで取得時点131 users。SmartHRで学習管理機能を担当するron氏の2026年12月2日の記事です。数値は学習管理機能のうち1チームのもので、PdEは1年前が4人、現在が5人。1年前（2025年10月）と現在（2026年11月）の比較で、月平均ベロシティは6から30、月平均のPull Request本数は40本から約200本、サイクルタイム中央値は9.2時間から5.6時間、と表にあります。1ポイントの見積もり基準は1年前から変えていない、と書かれています。</p>
+<p>伸びが急になったのは2026年10月下旬で、開発プロセスの自動化と、PdEが要件定義とデザインの案づくりを担う越境が転換点だ、としています。チケットの約7割は、人とAIの往復が0〜1回でPull Requestの完成に至る、とあります。過去チケットのベンチマークで測った実行コスト（利用料金と実装時間）は改善前の約1/3。直近の機能では自律型エージェントDevinとの連携で、サイクルタイムが約1時間だった、とも書かれています。</p></div>
+    <a class="cta" href="https://tech.smarthr.jp/entry/2026/12/02/170145" target="_blank" rel="noopener">元記事を開く ↗</a>
+  </article>
+  <footer class="wrap">2026年12月4日時点の要約です。数値・主張は出典をご確認ください。</footer>
+<script>
+  const body=document.body, toggle=document.getElementById('theme-toggle'), KEY='knowledge-work-news-theme';
+  const saved=localStorage.getItem(KEY); if(saved) body.dataset.theme=saved;
+  toggle.addEventListener('click',()=>{ const n=body.dataset.theme==='dark'?'light':'dark'; body.dataset.theme=n; localStorage.setItem(KEY,n); });
+</script>
+</body>
+</html>
