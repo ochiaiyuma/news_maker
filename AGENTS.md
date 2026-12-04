@@ -12,21 +12,25 @@
 | `templates/issue.html` | 号の**一覧**雛形（分野×3件、タイトル＋概要） |
 | `templates/detail.html` | **詳細**雛形 |
 | `issues/issue-YYYY-MM-DD.html` | 号の一覧ページ |
-| `issues/YYYY-MM-DD/NN.html` | 詳細ページ（01〜09） |
+| `issues/YYYY-MM-DD/NN.html` | 詳細ページ（01〜12） |
 | `sources/thoughtworks-radar/` | Radar スナップショット・差分・調査キュー |
 | `sources/gartner/` | Gartner トレンドの保存 |
+| `sources/interest-keywords.md` | **気になるキーワード**一覧（増減はこのファイル） |
 | `scripts/update_radar.py` | Radar 取得・保存・差分 |
-| `scripts/validate_issue.py` | 号の構成チェック（一覧・詳細9・index） |
+| `scripts/validate_issue.py` | 号の構成チェック（一覧・詳細12・index） |
 | `ops/AUTOMATION_PROMPT.md` | 日次 Automation 用プロンプト |
 | `ops/AFTER_GITHUB.md` | GitHub 接続後の残手順 |
 
-## 分野（各3件・合計9件）
+## 分野（各3件・合計12件）
 
-| `data-cat` | 表示名 |
-| --- | --- |
-| `service` | 効率化サービス |
-| `core` | 根幹技術 |
-| `general` | 汎用技術 |
+| `data-cat` | 表示名 | 詳細番号 |
+| --- | --- | --- |
+| `service` | 効率化サービス | 01〜03 |
+| `core` | 根幹技術 | 04〜06 |
+| `general` | 汎用技術 | 07〜09 |
+| `interest` | 気になるキーワード | 10〜12 |
+
+根幹技術・汎用技術と**並べて**「気になるキーワード」欄を出す。検索語は [`sources/interest-keywords.md`](sources/interest-keywords.md) のみ編集する（現在: OCR）。
 
 ## 選定基準
 
@@ -34,8 +38,9 @@
 2. **プール内は人気順** — はてな users、日経の扱いやすさ／新規性など公開指標で並べる
 3. **定点に変化があれば最優先で深掘り** — Radar／Gartner の差分は「最新の可能性」として重点調査
 4. **定点キーワードで人気記事を探す** — 変化語・注目語で検索し、特に Qiita のいいね（ハート／LGTM）が高いものを候補にする
-5. 知的労働に効くものだけ残す（軍事・純セキュリティ単体・ハード単体は除外）
-6. 分野ごとに3件。一覧に人気指標を表示（不明なら「—」）
+5. **気になるキーワード欄** — `sources/interest-keywords.md` の語で検索し、人気順に3件（Qiita いいねを優先指標の一つにする）
+6. 知的労働に効くものだけ残す（軍事・純セキュリティ単体・ハード単体は除外）
+7. 分野（＋キーワード欄）ごとに3件。一覧に人気指標を表示（不明なら「—」）
 
 ## 情報源と使い方
 
@@ -49,8 +54,17 @@
 **偏り防止（必須）**
 
 - 両プールを毎回取得する（片方だけ見て選定しない）
-- 最終9件のうち、日次由来は **はてな由来 ≥2・日経由来 ≥2** を目安にする（同一URLの二重計上禁止）
+- **効率化／根幹／汎用の9件**のうち、日次由来は **はてな由来 ≥2・日経由来 ≥2** を目安にする（同一URLの二重計上禁止）
 - 「はてな件数が高いから全部はてな」にしない。分野内でも可能な範囲で系統を混ぜる
+- 「気になるキーワード」3件は上記カウントに含めない（別枠）
+
+### 気になるキーワード（個人ウォッチ・別枠）
+
+- 定義ファイル: [`sources/interest-keywords.md`](sources/interest-keywords.md)
+- 号作成のたびにファイルを読み、各語で Qiita／はてな／ウェブを検索
+- 人気（Qiita いいね、はてな users 等）で並べ、欄に3件載せる
+- タグ表示名は「気になるキーワード」。`pop` に指標と検索語が分かるとよい（例: `Qiita 120 LGTM · OCR`）
+- キーワードの追加・削除・変更は **interest-keywords.md だけ**（コードや AGENTS の表は触らない）
 
 ### 定点（保存＋キーワード探索）
 
@@ -100,12 +114,13 @@ python3 scripts/update_radar.py
 3. Gartner スナップショットと公式ページを照合。更新があれば差し替え＋重点調査。
 4. **はてなプール**と**日経プール**をそれぞれ収集（人気指標を記録）。片方欠かさない。
 5. 定点キーワード（変化語を最優先）で Qiita／ウェブを検索し、いいね等で人気の補完候補を作る。
-6. 分野ごとに3件選ぶ。日次の偏り防止（はてな≥2・日経≥2）を満たしつつ、定点変化由来を優先的に拾う。
-7. 直近号または `templates/` の CSS/JS を流用し、`issues/issue-YYYY-MM-DD.html` と `issues/YYYY-MM-DD/01.html`〜`09.html` を作成。
-8. 一覧の各行は詳細ページへのリンク。詳細に元記事リンク（CTA）。
-9. `index.html` の先頭に当日分を追加。
-10. `python3 scripts/validate_issue.py YYYY-MM-DD` で構成チェック。失敗なら直す。
-11. 必要なら `runs/agent_log/RESEARCH_LOG.md` を更新。PR 本文に「はてなN／日経N／定点由来N・Radar差分の有無」を書く。
+6. `sources/interest-keywords.md` を読み、記載語で検索して **気になるキーワード**候補を作る（現在は OCR）。
+7. 効率化／根幹／汎用を各3件＋気になるキーワード3件（合計12件）。日次の偏り防止（はてな≥2・日経≥2は前9件）を満たしつつ、定点変化由来を優先的に拾う。
+8. 直近号または `templates/` の CSS/JS を流用し、`issues/issue-YYYY-MM-DD.html` と `issues/YYYY-MM-DD/01.html`〜`12.html` を作成（`interest` 用のタグ色を含める）。
+9. 一覧の各行は詳細ページへのリンク。詳細に元記事リンク（CTA）。ツールバーに `#interest` チップを置く。
+10. `index.html` の先頭に当日分を追加。
+11. `python3 scripts/validate_issue.py YYYY-MM-DD` で構成チェック。失敗なら直す。
+12. 必要なら `runs/agent_log/RESEARCH_LOG.md` を更新。PR 本文に「はてなN／日経N／定点／気になるキーワード（語一覧）・Radar差分」を書く。
 
 ### URL・事実の扱い（必須）
 

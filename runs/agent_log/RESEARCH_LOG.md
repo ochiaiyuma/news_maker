@@ -26,6 +26,7 @@
 
 **5. 次の計画 (Next Steps)**
 - [x] 情報源の使い方を変更（日次は系統別・偏り防止、定点は変化重点＋Qiitaいいね探索）
+- [x] 気になるキーワード欄を追加（`interest`・3件、語は `sources/interest-keywords.md`、初期: OCR）
 - [ ] Automations の Instructions を新しい `ops/AUTOMATION_PROMPT.md` に差し替え
-- [ ] 次号で はてな≥2・日経≥2・定点変化時の重点調査が守られるか確認
+- [ ] 次号で 12件構成・はてな≥2・日経≥2・OCR欄が守られるか確認
 - [ ] 同一 URL の再掲を避ける

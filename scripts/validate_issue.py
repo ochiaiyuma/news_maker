@@ -2,8 +2,9 @@
 """号のファイル構成と必須リンクを簡易検証する。
 
 使い方:
-  python3 scripts/validate_issue.py              # 今日（JST）
-  python3 scripts/validate_issue.py 2026-11-30
+  python3 scripts/validate_issue.py              # 今日（JST）・現行スキーマ（12件）
+  python3 scripts/validate_issue.py 2026-12-04
+  python3 scripts/validate_issue.py 2026-11-30 --legacy  # 旧9件号
 """
 
 from __future__ import annotations
@@ -19,6 +20,9 @@ ROOT = Path(__file__).resolve().parents[1]
 ISSUES = ROOT / "issues"
 INDEX = ROOT / "index.html"
 JST = ZoneInfo("Asia/Tokyo")
+
+CATS_LEGACY = ("service", "core", "general")
+CATS_CURRENT = ("service", "core", "general", "interest")
 
 
 def today_jst() -> str:
@@ -36,6 +40,11 @@ def ok(msg: str) -> None:
 def main() -> int:
     parser = argparse.ArgumentParser(description="Validate a daily issue")
     parser.add_argument("date", nargs="?", help="YYYY-MM-DD (default: today JST)")
+    parser.add_argument(
+        "--legacy",
+        action="store_true",
+        help="旧形式（分野3×3=9件）。気になるキーワードなし",
+    )
     args = parser.parse_args()
     day = args.date or today_jst()
     if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", day):
@@ -52,14 +61,30 @@ def main() -> int:
     ok(f"list {list_path.relative_to(ROOT)}")
 
     list_html = list_path.read_text(encoding="utf-8")
-    for cat in ("service", "core", "general"):
+    has_interest = 'data-cat="interest"' in list_html
+    has_10 = (detail_dir / "10.html").is_file()
+    if args.legacy:
+        legacy = True
+    elif has_interest or has_10:
+        legacy = False
+    else:
+        legacy = True
+
+    cats = CATS_LEGACY if legacy else CATS_CURRENT
+    detail_n = 9 if legacy else 12
+    if legacy:
+        ok("schema legacy (9 items)")
+    else:
+        ok("schema current (12 items, interest)")
+
+    for cat in cats:
         if f'data-cat="{cat}"' not in list_html:
             fail(f"list missing data-cat={cat}")
             errors += 1
         else:
             ok(f"list has category {cat}")
 
-    for n in range(1, 10):
+    for n in range(1, detail_n + 1):
         nn = f"{n:02d}"
         path = detail_dir / f"{nn}.html"
         if not path.is_file():

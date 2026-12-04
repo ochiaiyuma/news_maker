@@ -19,26 +19,29 @@ GitHub 接続後、[cursor.com/automations](https://cursor.com/automations) の 
 6. **定点キーワード探索**
    - 変化語を最優先、なければエージェント／ハーネス／コンテキスト等の注目語を使う。
    - Qiita とウェブで検索し、**Qiita のいいね（ハート／LGTM）が高い記事**を候補にする。
-7. 効率化サービス／根幹技術／汎用技術を各3件（合計9件）選ぶ。
+7. **気になるキーワード**（根幹・汎用と並べる別枠）
+   - `sources/interest-keywords.md` を読む（キーワードの増減はこのファイルのみ。現在は OCR）。
+   - 各語で Qiita／はてな／ウェブを検索し、人気順に **3件**（詳細 10〜12、`data-cat="interest"`）。
+8. 効率化サービス／根幹技術／汎用技術を各3件＋気になるキーワード3件（**合計12件**）選ぶ。
    - 除外: 軍事・純セキュリティ単体・ハード単体
-   - **偏り防止**: 最終9件で はてな由来≥2・日経由来≥2（同一URL二重計上禁止）
+   - **偏り防止**: 効率化／根幹／汎用の9件で はてな由来≥2・日経由来≥2（気になるキーワードは別カウント）
    - 定点の変化由来は優先的に採用を検討する
-8. 直近号の HTML（CSS/JS）を流用し、次を作成・更新する。
+9. 直近号または `templates/` の HTML（CSS/JS・`interest` タグ色・`#interest` チップ）を流用し、次を作成・更新する。
    - `issues/issue-YYYY-MM-DD.html`
-   - `issues/YYYY-MM-DD/01.html`〜`09.html`
+   - `issues/YYYY-MM-DD/01.html`〜`12.html`
    - `index.html` の先頭に当日エントリ
    - 必要なら `runs/agent_log/RESEARCH_LOG.md` を更新
-9. 元記事 URL は推測しない。HTTP で実測し、タイトルが一致したものだけ使う。人気指標（はてな users／Qiita LGTM 等）を `pop` に書く。
-10. `python3 scripts/validate_issue.py YYYY-MM-DD` を実行し、失敗なら修正して再実行する。
-11. 外部 CDN・Web フォントは使わない。テーマキーは `knowledge-work-news-theme`。
+10. 元記事 URL は推測しない。HTTP で実測し、タイトルが一致したものだけ使う。人気指標（はてな users／Qiita LGTM 等）を `pop` に書く。
+11. `python3 scripts/validate_issue.py YYYY-MM-DD` を実行し、失敗なら修正して再実行する。
+12. 外部 CDN・Web フォントは使わない。テーマキーは `knowledge-work-news-theme`。
 
 ## 成果物の出し方
 
 - 変更をコミットし、PR を開く。
 - PR タイトル: `知的労働ニュース YYYY-MM-DD`
-- PR 本文: 分野ごとの9件、はてな／日経／定点由来の件数、人気指標、Radar・Gartner 差分の有無を箇条書き。
+- PR 本文: 12件の内訳、はてな／日経／定点／気になるキーワード（使用した語）、Radar・Gartner 差分の有無を箇条書き。
 - **検証が通ったら PR を `main` にマージする**（GitHub Pages https://ochiaiyuma.github.io/news_maker/ に当日号を出すため）。
-- 収集失敗で偏り防止や9件を満たせない場合は PR を開かず、不足と原因を報告して終了する。
+- 収集失敗で偏り防止や12件を満たせない場合は PR を開かず、不足と原因を報告して終了する。
 
 ---
 
