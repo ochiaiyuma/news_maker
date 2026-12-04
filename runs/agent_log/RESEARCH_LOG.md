@@ -25,7 +25,7 @@
 - **Fact**: レガシー Pages は Jekyll が噛むと失敗しやすい。静的 HTML は `.nojekyll` 必須
 
 **5. 次の計画 (Next Steps)**
-- [ ] Automations の Instructions をマージ込みプロンプトに更新（ユーザーが Web で再貼り付け）
-- [ ] 翌朝の自動実行後、Pages に当日号が出るか確認
-- [ ] Radar 新規差分が出たら調査キューから次号へ
+- [x] 情報源の使い方を変更（日次は系統別・偏り防止、定点は変化重点＋Qiitaいいね探索）
+- [ ] Automations の Instructions を新しい `ops/AUTOMATION_PROMPT.md` に差し替え
+- [ ] 次号で はてな≥2・日経≥2・定点変化時の重点調査が守られるか確認
 - [ ] 同一 URL の再掲を避ける

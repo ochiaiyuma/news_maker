@@ -30,23 +30,43 @@
 
 ## 選定基準
 
-1. **人気を優先** — はてなブックマーク数など公開指標が高いものを先に採る
-2. **Radar／Gartner の変化・注目技術を候補に入れる**
-3. 知的労働に効くものだけ残す（軍事・純セキュリティ単体・ハード単体は除外）
-4. 分野ごとに人気順で3件
-5. 一覧に人気指標を表示する（不明なら「—」）
+1. **日次は系統ごとに収集** — はてな・日経を別プールで取り、片方だけに偏らせない
+2. **プール内は人気順** — はてな users、日経の扱いやすさ／新規性など公開指標で並べる
+3. **定点に変化があれば最優先で深掘り** — Radar／Gartner の差分は「最新の可能性」として重点調査
+4. **定点キーワードで人気記事を探す** — 変化語・注目語で検索し、特に Qiita のいいね（ハート／LGTM）が高いものを候補にする
+5. 知的労働に効くものだけ残す（軍事・純セキュリティ単体・ハード単体は除外）
+6. 分野ごとに3件。一覧に人気指標を表示（不明なら「—」）
 
-## 優先情報源
+## 情報源と使い方
 
-### 日次
+### 日次（毎回・系統別に収集）
 
-1. https://b.hatena.ne.jp/hotentry/it  
-2. https://xtech.nikkei.com/top/it/?i_cid=nbpnxt_industry_top_it  
+| # | URL | 使い方 |
+| --- | --- | --- |
+| 1 | https://b.hatena.ne.jp/hotentry/it | **はてなプール**を作る。ブックマーク数で人気順 |
+| 2 | https://xtech.nikkei.com/top/it/?i_cid=nbpnxt_industry_top_it | **日経プール**を作る。ITトップから知的労働向けを拾う |
 
-### 最新技術（定点・保存）
+**偏り防止（必須）**
 
-3. https://www.thoughtworks.com/radar  
-4. https://www.gartner.co.jp/ja/articles/top-technology-trends-2027  
+- 両プールを毎回取得する（片方だけ見て選定しない）
+- 最終9件のうち、日次由来は **はてな由来 ≥2・日経由来 ≥2** を目安にする（同一URLの二重計上禁止）
+- 「はてな件数が高いから全部はてな」にしない。分野内でも可能な範囲で系統を混ぜる
+
+### 定点（保存＋キーワード探索）
+
+| # | URL | 使い方 |
+| --- | --- | --- |
+| 3 | https://www.thoughtworks.com/radar | 保存・差分。変化があれば**重点調査** |
+| 4 | https://www.gartner.co.jp/ja/articles/top-technology-trends-2027 | スナップショット更新確認。更新・新規語があれば**重点調査** |
+
+**定点の調査手順**
+
+1. `python3 scripts/update_radar.py` と Gartner ページ確認
+2. **変化あり**（Radar の New／Moved／削除以外の差分、Gartner 記事更新）→ 変化した技術・用語を最優先で調べ、号の候補にする
+3. 変化の有無にかかわらず、Radar／Gartner から知的労働向けキーワードを抜く（エージェント、ハーネス、コンテキスト、ファクトリー等）
+4. そのキーワードで **Qiita・ウェブ検索**し、盛り上がっている／人気の記事を候補にする
+5. Qiita は**いいね（ハート／LGTM）数**で絞る（高いものを優先。閾値は相対比較でよく、絶対下限は設けない）
+6. 人気指標は一覧の `pop` に書く（例: `Qiita 230 LGTM`）
 
 ## Thoughtworks Radar（必須運用）
 
@@ -63,28 +83,29 @@ python3 scripts/update_radar.py
 | `sources/thoughtworks-radar/changes/latest.md` | 前回との差分 |
 | `sources/thoughtworks-radar/changes/investigation-queue.md` | **変化した技術の調査キュー** |
 
-差分で出た **New / Moved** の技術をウェブ検索・はてな／日経で調べ、知的労働に効くものを号の候補にする。公式 PDF があれば `history/` にも置く。
+差分で出た **New / Moved** は最新候補として**重点的に**調べる（Qiita いいね・公式・解説記事）。公式 PDF があれば `history/` にも置く。
 
 ## Gartner
 
 - スナップショット: `sources/gartner/top-technology-trends-2027.md`
 - 記事が更新されたらページを再取得し、同ファイルを更新。必要なら `sources/gartner/changes/` に差分メモを残す
-- 特にエージェント・ハーネス・コンテキスト基盤（No.4〜6）を号の候補検討に使う
+- 更新があった語・エージェント／ハーネス／コンテキスト基盤（No.4〜6）をキーワード化し、Qiita 等で人気記事を探す
 
 ## 「今日の号を作って」手順
 
 日付は **Asia/Tokyo（JST）の当日** を使う。
 
 1. 既に `issues/issue-YYYY-MM-DD.html` がある日は重複作成しない（依頼が「上書き」でない限り）。
-2. `python3 scripts/update_radar.py` で Radar を最新化（変化があれば調査キューを確認）。
-3. はてな／日経から人気候補を集める（公開の人気指標を記録）。
-4. 調査キュー・Gartner スナップショットから関連技術を補完候補にする。差分が空でも、現行 Radar の New／Moved／Assess から知的労働向けを候補にしてよい。
-5. 分野ごとに上位から3件選ぶ。
-6. 直近号または `templates/` の CSS/JS を流用し、`issues/issue-YYYY-MM-DD.html` と `issues/YYYY-MM-DD/01.html`〜`09.html` を作成。
-7. 一覧の各行は詳細ページへのリンク。詳細に元記事リンク（CTA）。
-8. `index.html` の先頭に当日分を追加。
-9. `python3 scripts/validate_issue.py YYYY-MM-DD` で構成チェック。失敗なら直す。
-10. 必要なら `runs/agent_log/RESEARCH_LOG.md` を更新。
+2. `python3 scripts/update_radar.py` で Radar を最新化。`latest.md`／調査キューを読む。**変化があれば重点調査リストを作る**。
+3. Gartner スナップショットと公式ページを照合。更新があれば差し替え＋重点調査。
+4. **はてなプール**と**日経プール**をそれぞれ収集（人気指標を記録）。片方欠かさない。
+5. 定点キーワード（変化語を最優先）で Qiita／ウェブを検索し、いいね等で人気の補完候補を作る。
+6. 分野ごとに3件選ぶ。日次の偏り防止（はてな≥2・日経≥2）を満たしつつ、定点変化由来を優先的に拾う。
+7. 直近号または `templates/` の CSS/JS を流用し、`issues/issue-YYYY-MM-DD.html` と `issues/YYYY-MM-DD/01.html`〜`09.html` を作成。
+8. 一覧の各行は詳細ページへのリンク。詳細に元記事リンク（CTA）。
+9. `index.html` の先頭に当日分を追加。
+10. `python3 scripts/validate_issue.py YYYY-MM-DD` で構成チェック。失敗なら直す。
+11. 必要なら `runs/agent_log/RESEARCH_LOG.md` を更新。PR 本文に「はてなN／日経N／定点由来N・Radar差分の有無」を書く。
 
 ### URL・事実の扱い（必須）
 

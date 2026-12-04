@@ -1,5 +1,14 @@
 # 情報源スナップショット
 
+## 使い方の要約
+
+| 種別 | 源 | 運用 |
+| --- | --- | --- |
+| 日次 | はてな人気 IT／日経クロステック IT | **別プールで毎回両方**収集。最終9件ではてな≥2・日経≥2 |
+| 定点 | Thoughtworks Radar／Gartner 2027 | 保存・差分。**変化時は重点調査**。キーワードで Qiita（いいね）等の人気記事を探す |
+
+詳細はリポジトリ直下の `AGENTS.md` を正とする。
+
 ## Thoughtworks Technology Radar
 
 - 公式: https://www.thoughtworks.com/radar
@@ -9,10 +18,10 @@
 - `changes/latest.md` … 前回との差分
 - `changes/investigation-queue.md` … 変化した技術の調査キュー
 
-年2回程度の新巻発行が主。発行・データ更新のたびにコマンドを再実行し、差分技術を調査する。
+差分があるときは最新候補として Qiita／公式／解説を重点的に調べる。変化がなくても New／Assess 等からキーワード抽出してよい。
 
 ## Gartner
 
 - 公式記事: https://www.gartner.co.jp/ja/articles/top-technology-trends-2027
 - 保存: `gartner/top-technology-trends-2027.md`
-- 記事更新を確認したらスナップショットを差し替える
+- 記事更新を確認したらスナップショットを差し替え、変化語をキーワード探索に回す
