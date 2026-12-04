@@ -28,6 +28,7 @@ GitHub 接続後、[cursor.com/automations](https://cursor.com/automations) の 
 - 変更をコミットし、PR を開く。
 - PR タイトル: `知的労働ニュース YYYY-MM-DD`
 - PR 本文: 分野ごとの9件タイトル、人気指標、主な情報源、Radar 差分の有無を箇条書き。
+- **検証が通ったら PR を `main` にマージする**（GitHub Pages https://ochiaiyuma.github.io/news_maker/ に当日号を出すため）。
 - 収集失敗（サイト不通など）で9件に満たない場合は PR を開かず、不足分野と原因を報告して終了する。
 
 ---

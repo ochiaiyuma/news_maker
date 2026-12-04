@@ -101,7 +101,7 @@ python3 scripts/update_radar.py
 | [`ops/AUTOMATION_PROMPT.md`](ops/AUTOMATION_PROMPT.md) | Cursor Automations の Instructions に貼る本文 |
 | [`ops/AFTER_GITHUB.md`](ops/AFTER_GITHUB.md) | リポジトリ公開後の残チェックリスト |
 
-Automation 実行時の成果物は PR とする（タイトル例: `知的労働ニュース YYYY-MM-DD`）。9件に満たない・検証失敗のときは PR を開かず理由を報告する。
+Automation 実行時の成果物は PR とし、検証通過後は **`main` にマージ**する（タイトル例: `知的労働ニュース YYYY-MM-DD`）。スマホ向け公開は GitHub Pages（https://ochiaiyuma.github.io/news_maker/）のため、`main` 反映が必要。9件に満たない・検証失敗のときは PR を開かず理由を報告する。
 
 ## 一覧カード必須形
 

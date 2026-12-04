@@ -1,28 +1,36 @@
-# GitHub 準備後の残作業（このリポジトリ側は完了済み前提）
+# 公開・スマホ閲覧・Automation
 
-GitHub 以外の準備（`AGENTS.md`・貼り付け用プロンプト・検証スクリプト）は済んでいる。リポジトリ公開後は次だけ行う。
+## スマホで完成ページを見る（本番）
 
-## 1. リポジトリ
+公開サイト（GitHub Pages）:
 
-1. このフォルダを GitHub に push（初回コミットに `AGENTS.md`・`ops/`・`scripts/`・`issues/`・`templates/`・`sources/` を含める）。
-2. Cursor Dashboard で Cloud Agents 用に GitHub 連携する。
-3. iOS の Cursor アプリで同じアカウントにサインインし、当該リポジトリを選べることを確認する。
+- **アーカイブ**: https://ochiaiyuma.github.io/news_maker/
+- **最新号の例（2026-12-04）**: https://ochiaiyuma.github.io/news_maker/issues/issue-2026-12-04.html
 
-## 2. Automation
+Safari で上記を開き、ホーム画面に追加するとアプリのように使えます。  
+`main` にマージされた内容が数分以内に反映されます。
+
+リポジトリ: https://github.com/ochiaiyuma/news_maker  
+（Pages 利用のため **公開リポジトリ** にしています）
+
+## セットアップ状況
+
+| 項目 | 状態 |
+| --- | --- |
+| GitHub `main` | 接続済み・12/4号までマージ済み |
+| GitHub Pages | 有効（`main` / ルート、`.nojekyll` あり） |
+| サイト URL | https://ochiaiyuma.github.io/news_maker/ |
+| Automation 用プロンプト | [`AUTOMATION_PROMPT.md`](AUTOMATION_PROMPT.md) |
+
+## Automation（毎日更新を Pages に載せる）
 
 1. [cursor.com/automations](https://cursor.com/automations) を開く。
-2. Scheduled（毎日）を選ぶ。
-3. Repository にこのリポジトリを指定する。
-4. Instructions に [`AUTOMATION_PROMPT.md`](AUTOMATION_PROMPT.md) の貼り付け用本文を入れる。
-5. Pull request creation を有効化して保存・有効化。
-
-## 3. 初回確認
-
-1. 「Run now」相当で1回手動実行する（または翌朝の自動実行を待つ）。
-2. PR が開いたら iOS アプリの通知・差分を確認する。
-3. `python3 scripts/validate_issue.py YYYY-MM-DD` 相当のチェックが PR 内で通っているか見る。
+2. Scheduled（毎日）・Repository に `ochiaiyuma/news_maker`（`main`）。
+3. Instructions に [`AUTOMATION_PROMPT.md`](AUTOMATION_PROMPT.md) の貼り付け本文を入れる（**マージまで含む版**）。
+4. Pull request creation を ON → 保存・有効化。
+5. 初回は Run now。完了後、上記 Pages URL で当日号が見えるか確認。
 
 ## やらないこと
 
 - スマホアプリだけでスケジュールを組もうとしない（設定は Web）。
-- GitHub 未接続のまま Cloud Automation を本番運用しない。
+- Pages を切ったまま「スマホで完成ページ」を期待しない。
