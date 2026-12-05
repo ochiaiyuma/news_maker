@@ -7,13 +7,15 @@
 
 **2. 現在のベストスコア (Current Best State)**
 - 公開サイト: https://ochiaiyuma.github.io/news_maker/ （GitHub Pages・built 確認済み）
-- 最新号: https://ochiaiyuma.github.io/news_maker/issues/issue-2026-12-04.html
+- 公開済み最新号: https://ochiaiyuma.github.io/news_maker/issues/issue-2026-12-04.html
+- 2026-12-06号: `issues/issue-2026-12-06.html`（12件。`validate_issue.py 2026-12-06` は PASS。公開は main マージ後）
 - リポジトリ: https://github.com/ochiaiyuma/news_maker （公開・`main`）
 - Automation プロンプト: `ops/AUTOMATION_PROMPT.md`（PR 後に main マージまで指示）
 
 **3. これまでの実験記録 (Completed Steps & Observations)**
 - [2026/11/29–30] 号UI・Radar/Gartner・検証スクリプト
 - [2026/12/04] Automation が 12/4 号をブランチに作成 → `main` にマージ
+- [2026/12/06] JST 2026-12-06 号を作成。Radar 差分は追加0・移動0・削除0。Gartner ページは 2026年11月5日更新のまま（10トレンド一致）。前9件ははてな6・日経3。気になるキーワードは OCR（はてな 433 / 301）と図面読み取り（Qiita 4 LGTM）
 - [2026/12/04] GitHub Pages 有効化
   - 初回 Jekyll で Page build failed → `.nojekyll` 追加後 `built`
   - 無料 Pages のためリポジトリを **private → public** に変更
@@ -28,5 +30,6 @@
 - [x] 情報源の使い方を変更（日次は系統別・偏り防止、定点は変化重点＋Qiitaいいね探索）
 - [x] 気になるキーワード欄を追加（`interest`・3件、語は `sources/interest-keywords.md`、初期: OCR）
 - [ ] Automations の Instructions を新しい `ops/AUTOMATION_PROMPT.md` に差し替え
-- [ ] 次号で 12件構成・はてな≥2・日経≥2・OCR欄が守られるか確認
-- [ ] 同一 URL の再掲を避ける
+- [x] 2026-12-06 号で 12件・はてな6／日経3・OCR＋図面読み取りを構成（`validate_issue.py` PASS）
+- [ ] 同一 URL の再掲を避ける（12/4 の9 URL は 12/6 で未使用）
+- [ ] main マージ後に Pages の 12/6 号が HTTP 200 か確認
