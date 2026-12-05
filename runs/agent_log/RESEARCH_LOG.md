@@ -7,8 +7,8 @@
 
 **2. 現在のベストスコア (Current Best State)**
 - 公開サイト: https://ochiaiyuma.github.io/news_maker/ （GitHub Pages・built 確認済み）
-- 公開済み最新号: https://ochiaiyuma.github.io/news_maker/issues/issue-2026-12-04.html
-- 2026-12-06号: `issues/issue-2026-12-06.html`（12件。`validate_issue.py 2026-12-06` は PASS。公開は main マージ後）
+- 公開済み最新号: https://ochiaiyuma.github.io/news_maker/issues/issue-2026-12-06.html （Pages build `built`、一覧・詳細 01・12 は HTTP 200）
+- 2026-12-06号: `issues/issue-2026-12-06.html`（12件。`validate_issue.py` PASS。PR #2 を main にマージ、commit 5dbdd7d）
 - リポジトリ: https://github.com/ochiaiyuma/news_maker （公開・`main`）
 - Automation プロンプト: `ops/AUTOMATION_PROMPT.md`（PR 後に main マージまで指示）
 
@@ -32,4 +32,4 @@
 - [ ] Automations の Instructions を新しい `ops/AUTOMATION_PROMPT.md` に差し替え
 - [x] 2026-12-06 号で 12件・はてな6／日経3・OCR＋図面読み取りを構成（`validate_issue.py` PASS）
 - [ ] 同一 URL の再掲を避ける（12/4 の9 URL は 12/6 で未使用）
-- [ ] main マージ後に Pages の 12/6 号が HTTP 200 か確認
+- [x] main マージ後に Pages の 12/6 号が HTTP 200 か確認（2026-12-05T22:12:54Z built）
