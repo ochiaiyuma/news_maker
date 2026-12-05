@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-03T15:40:57Z",
+  "updated_at": "2026-12-05T22:02:33Z",
   "changed": false,
   "blip_count": 117,
   "content_hash": "6b70204a5d3e48df",
   "source": "https://raw.githubusercontent.com/setchy/thoughtworks-tech-radar-volumes/main/volumes/json/Thoughtworks%20Technology%20Radar%20Volume%2035%20(Nov%202026).json",
   "official_url": "https://www.thoughtworks.com/radar",
-  "latest_snapshot": "sources/thoughtworks-radar/history/snapshot-20261203.json"
+  "latest_snapshot": "sources/thoughtworks-radar/history/snapshot-20261205.json"
 }
