@@ -8,6 +8,7 @@
 **2. 現在のベストスコア (Current Best State)**
 - 公開サイト: https://ochiaiyuma.github.io/news_maker/ （GitHub Pages・built 確認済み）
 - 公開済み最新号: https://ochiaiyuma.github.io/news_maker/issues/issue-2026-12-06.html （Pages build `built`、一覧・詳細 01・12 は HTTP 200）
+- 2026-12-07号: `issues/issue-2026-12-07.html`（12件。`validate_issue.py` PASS。main 反映は本セッションで確認）
 - 2026-12-06号: `issues/issue-2026-12-06.html`（12件。`validate_issue.py` PASS。PR #2 を main にマージ、commit 5dbdd7d）
 - リポジトリ: https://github.com/ochiaiyuma/news_maker （公開・`main`）
 - Automation プロンプト: `ops/AUTOMATION_PROMPT.md`（PR 後に main マージまで指示）
@@ -16,6 +17,7 @@
 - [2026/11/29–30] 号UI・Radar/Gartner・検証スクリプト
 - [2026/12/04] Automation が 12/4 号をブランチに作成 → `main` にマージ
 - [2026/12/06] JST 2026-12-06 号を作成。Radar 差分は追加0・移動0・削除0。Gartner ページは 2026年11月5日更新のまま（10トレンド一致）。前9件ははてな6・日経3。気になるキーワードは OCR（はてな 433 / 301）と図面読み取り（Qiita 4 LGTM）
+- [2026/12/07] JST 2026-12-07 号を作成。`validate_issue.py` PASS。Radar 差分は追加0・移動0・削除0（比較先 snapshot-20261206、blip 117）。Gartner ページは 2026年11月5日更新のまま、10トレンドは保存と一致。前9件は日次はてな6（imozuru 291、Speee 226、仕様書 61、大型機能 17、文章 25、デザインスキル 19）・日経2（日本生命営業DX、ネットワーク図）・定点1（Qiitaハーネス 91 LGTM / はてな 202）。気になるキーワードは OCR（YomiToku 1433、NDLOCR-Lite 992）と図面読み取り（Qiita 3 LGTM）
 - [2026/12/04] GitHub Pages 有効化
   - 初回 Jekyll で Page build failed → `.nojekyll` 追加後 `built`
   - 無料 Pages のためリポジトリを **private → public** に変更
@@ -31,5 +33,7 @@
 - [x] 気になるキーワード欄を追加（`interest`・3件、語は `sources/interest-keywords.md`、初期: OCR）
 - [ ] Automations の Instructions を新しい `ops/AUTOMATION_PROMPT.md` に差し替え
 - [x] 2026-12-06 号で 12件・はてな6／日経3・OCR＋図面読み取りを構成（`validate_issue.py` PASS）
-- [ ] 同一 URL の再掲を避ける（12/4 の9 URL は 12/6 で未使用）
+- [x] 2026-12-07 号で 12件・はてな6／日経2／定点1・OCR（YomiToku、NDLOCR-Lite）＋図面読み取りを構成
+- [ ] 同一 URL の再掲を避ける（12/6 の12 URL は 12/7 で未使用）
 - [x] main マージ後に Pages の 12/6 号が HTTP 200 か確認（2026-12-05T22:12:54Z built）
+- [ ] main マージ後に Pages の 12/7 号が HTTP 200 か確認
