@@ -7,8 +7,8 @@
 
 **2. 現在のベストスコア (Current Best State)**
 - 公開サイト: https://ochiaiyuma.github.io/news_maker/ （GitHub Pages・built 確認済み）
-- 公開済み最新号: https://ochiaiyuma.github.io/news_maker/issues/issue-2026-12-07.html （Pages build `built`、一覧・詳細 01・12 は HTTP 200）
-- 2026-12-08号: `issues/issue-2026-12-08.html`（12件。`validate_issue.py` PASS。前9件ははてな6・日経3。気になるキーワードは OCR（Qiita 620 / はてな 541、Zenn 169 / はてな 306）と図面読み取り（Qiita 1 LGTM））
+- 公開済み最新号: https://ochiaiyuma.github.io/news_maker/issues/issue-2026-12-08.html （Pages build `built` 2026-12-07T22:12:13Z、一覧・詳細 01・12 は HTTP 200）
+- 2026-12-08号: `issues/issue-2026-12-08.html`（12件。`validate_issue.py` PASS。PR #4 を main にマージ、commit 48858a0。前9件ははてな6・日経3。気になるキーワードは OCR（Qiita 620 / はてな 541、Zenn 169 / はてな 306）と図面読み取り（Qiita 1 LGTM））
 - 2026-12-07号: `issues/issue-2026-12-07.html`（12件。`validate_issue.py` PASS。PR #3 を main にマージ、commit 4fcce0d）
 - 2026-12-06号: `issues/issue-2026-12-06.html`（12件。`validate_issue.py` PASS。PR #2 を main にマージ、commit 5dbdd7d）
 - リポジトリ: https://github.com/ochiaiyuma/news_maker （公開・`main`）
@@ -41,4 +41,4 @@
 - [x] 同一 URL の再掲を避ける（12/6 と 12/7 の URL は 12/8 で未使用）
 - [x] main マージ後に Pages の 12/6 号が HTTP 200 か確認（2026-12-05T22:12:54Z built）
 - [x] main マージ後に Pages の 12/7 号が HTTP 200 か確認（2026-12-06T22:13:37Z built。一覧・詳細 01・12 は HTTP 200）
-- [ ] main マージ後に Pages の 12/8 号が HTTP 200 か確認
+- [x] main マージ後に Pages の 12/8 号が HTTP 200 か確認（2026-12-07T22:12:13Z built。一覧・詳細 01・12 は HTTP 200）
