@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MySQL 8.4でINSERTが25倍遅くなった話｜詳細</title>
+<style>
+
+
+  :root {
+    --bg: #f3f6f4;
+    --bg-soft: #ffffff;
+    --surface: rgba(18, 42, 36, 0.04);
+    --surface-hover: rgba(18, 42, 36, 0.07);
+    --border: rgba(18, 42, 36, 0.12);
+    --text: #14201c;
+    --text-dim: #4a5c55;
+    --text-faint: #7a8c84;
+    --accent: #0f766e;
+    --ink-grad: linear-gradient(115deg, #0f766e 0%, #1a8f6a 48%, #c45c26 100%);
+  }
+  [data-theme="dark"] {
+    --bg: #0e1412;
+    --bg-soft: #151c19;
+    --surface: rgba(232, 244, 238, 0.05);
+    --surface-hover: rgba(232, 244, 238, 0.09);
+    --border: rgba(232, 244, 238, 0.12);
+    --text: #e8f0ec;
+    --text-dim: #a7b8b0;
+    --text-faint: #73857c;
+    --accent: #2dd4bf;
+    --ink-grad: linear-gradient(115deg, #2dd4bf 0%, #5eead4 45%, #f0a06a 100%);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background:
+      radial-gradient(900px 420px at 12% -10%, rgba(15, 118, 110, 0.14), transparent 55%),
+      var(--bg);
+    color: var(--text);
+    font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP",
+      -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    line-height: 1.8;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 0 24px; }
+  .top {
+    padding: 28px 0 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .back {
+    color: var(--text-dim);
+    text-decoration: none;
+    font-size: 0.9rem;
+  }
+  .back:hover { color: var(--text); }
+  .back::before { content: "← "; }
+  .theme-btn {
+    width: 36px; height: 36px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface);
+    color: var(--text-dim);
+    cursor: pointer;
+  }
+  article { padding: 28px 0 48px; }
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 14px;
+  }
+  .tag {
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 0.74rem;
+    font-weight: 600;
+  }
+  .tag[data-cat="service"] { background: rgba(15, 118, 110, 0.14); color: #0f766e; }
+  .tag[data-cat="core"] { background: rgba(196, 92, 38, 0.14); color: #b45309; }
+  .tag[data-cat="general"] { background: rgba(37, 99, 235, 0.12); color: #1d4ed8; }
+  .tag[data-cat="interest"] { background: rgba(71, 85, 105, 0.14); color: #334155; }
+  [data-theme="dark"] .tag[data-cat="service"] { color: #5eead4; background: rgba(45, 212, 191, 0.14); }
+  [data-theme="dark"] .tag[data-cat="core"] { color: #f0a06a; background: rgba(240, 160, 106, 0.14); }
+  [data-theme="dark"] .tag[data-cat="general"] { color: #93c5fd; background: rgba(96, 165, 250, 0.14); }
+  [data-theme="dark"] .tag[data-cat="interest"] { color: #cbd5e1; background: rgba(148, 163, 184, 0.16); }
+  .pop, .source-label { font-size: 0.8rem; color: var(--text-faint); }
+  h1 {
+    margin: 0 0 18px;
+    font-size: clamp(1.4rem, 3.5vw, 1.9rem);
+    line-height: 1.4;
+    letter-spacing: -0.02em;
+  }
+  .body {
+    margin: 0 0 28px;
+    color: var(--text-dim);
+    font-size: 1rem;
+  }
+  .body p { margin: 0 0 1em; }
+  .cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 12px 18px;
+    border-radius: 10px;
+    background: var(--accent);
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+  .cta:hover { filter: brightness(1.05); }
+  footer {
+    padding: 0 0 40px;
+    color: var(--text-faint);
+    font-size: 0.82rem;
+  }
+
+
+</style>
+</head>
+<body data-theme="light">
+  <div class="wrap top">
+    <a class="back" href="../issue-2026-12-08.html">一覧へ戻る</a>
+    <button class="theme-btn" id="theme-toggle" aria-label="配色を切り替える">◐</button>
+  </div>
+  <article class="wrap">
+    <div class="meta">
+      <span class="tag" data-cat="general">汎用技術</span>
+      <span class="pop">はてな 20 users</span>
+      <span class="source-label">every Tech Blog</span>
+    </div>
+    <h1>MySQL 8.4でINSERTが25倍遅くなった話</h1>
+    <div class="body">
+      <p>開発1部でデリッシュキッチンのプレミアム機能を開発している新卒エンジニアの野村氏の記事は、every Tech Blog Advent Calendar 2026の8日目で、2026年12月5日公開である。登録したばかりのユーザーのリクエストが週に1回ほどエラーになる問題の原因を、Amazon RDS for MySQLを8.0から8.4へ上げたときに、InnoDBのinnodb_change_bufferingの既定値がallからnoneへ変わったことに求めている。あるテーブルへの大量INSERTが1レコードあたり約25倍遅くなり、レプリカ遅延を起こした、と書いている。</p>
+      <p>記事の数字では、時間帯が重ならない同じアカウントの配信で、1レコードあたりのINSERT時間が0.069ミリ秒から1.746ミリ秒になった。約19万レコードの配信1本は、8.0ではINSERT 13秒・レプリカ遅延の最大5秒以下、8.4ではINSERT 331秒・遅延約7分、としている。メッセージBOXの配信は1本で約20万レコード、INSERTは3,000件ずつだがcommitは配信1本につき最後の1回だけ、と書いている。セカンダリインデックス2本の合計は19.6GiB、マスターのbuffer poolは11.25GiBで、ランダムなuser_idの葉がメモリに無い、と説明している。</p>
+      <p>対処は、マスターと遅延していたレプリカのパラメータグループでinnodb_change_bufferingをinsertsに変えることだった。再起動は不要で、その後の1レコードあたりのINSERT時間は0.07〜0.11ミリ秒になり、8.0のころの0.05〜0.09ミリ秒とほぼ同じに戻った、と書いている。レプリカ遅延はより大きな配信でも1秒ほどに収まった、としている。読み込み回数は減っておらず、変わったのはタイミングで、INSERTは約20秒で終わり、そのあとバックグラウンドの反映が続いた、と記事は分けて書いている。MySQL 9.5.0では既定値がallに戻ったが、8.4 LTSの既定値はnoneのままだ、ともしている。</p>
+      <p>はてなブックマークは同日取得で20 users。</p>
+    </div>
+    <a class="cta" href="https://tech.every.tv/entry/2026/12/05/120000" target="_blank" rel="noopener">元記事を開く ↗</a>
+  </article>
+  <footer class="wrap">2026年12月8日時点の要約です。数値・主張は出典をご確認ください。</footer>
+<script>
+
+  const body = document.body;
+  const toggle = document.getElementById('theme-toggle');
+  const KEY = 'knowledge-work-news-theme';
+  const saved = localStorage.getItem(KEY);
+  if (saved) body.dataset.theme = saved;
+  toggle.addEventListener('click', () => {
+    const next = body.dataset.theme === 'dark' ? 'light' : 'dark';
+    body.dataset.theme = next;
+    localStorage.setItem(KEY, next);
+  });
+
+</script>
+</body>
+</html>

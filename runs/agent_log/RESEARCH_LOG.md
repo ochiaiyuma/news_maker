@@ -8,6 +8,7 @@
 **2. 現在のベストスコア (Current Best State)**
 - 公開サイト: https://ochiaiyuma.github.io/news_maker/ （GitHub Pages・built 確認済み）
 - 公開済み最新号: https://ochiaiyuma.github.io/news_maker/issues/issue-2026-12-07.html （Pages build `built`、一覧・詳細 01・12 は HTTP 200）
+- 2026-12-08号: `issues/issue-2026-12-08.html`（12件。`validate_issue.py` PASS。前9件ははてな6・日経3。気になるキーワードは OCR（Qiita 620 / はてな 541、Zenn 169 / はてな 306）と図面読み取り（Qiita 1 LGTM））
 - 2026-12-07号: `issues/issue-2026-12-07.html`（12件。`validate_issue.py` PASS。PR #3 を main にマージ、commit 4fcce0d）
 - 2026-12-06号: `issues/issue-2026-12-06.html`（12件。`validate_issue.py` PASS。PR #2 を main にマージ、commit 5dbdd7d）
 - リポジトリ: https://github.com/ochiaiyuma/news_maker （公開・`main`）
@@ -18,6 +19,7 @@
 - [2026/12/04] Automation が 12/4 号をブランチに作成 → `main` にマージ
 - [2026/12/06] JST 2026-12-06 号を作成。Radar 差分は追加0・移動0・削除0。Gartner ページは 2026年11月5日更新のまま（10トレンド一致）。前9件ははてな6・日経3。気になるキーワードは OCR（はてな 433 / 301）と図面読み取り（Qiita 4 LGTM）
 - [2026/12/07] JST 2026-12-07 号を作成。`validate_issue.py` PASS。Radar 差分は追加0・移動0・削除0（比較先 snapshot-20261206、blip 117）。Gartner ページは 2026年11月5日更新のまま、10トレンドは保存と一致。前9件は日次はてな6（imozuru 291、Speee 226、仕様書 61、大型機能 17、文章 25、デザインスキル 19）・日経2（日本生命営業DX、ネットワーク図）・定点1（Qiitaハーネス 91 LGTM / はてな 202）。気になるキーワードは OCR（YomiToku 1433、NDLOCR-Lite 992）と図面読み取り（Qiita 3 LGTM）
+- [2026/12/08] JST 2026-12-08 号を作成。`validate_issue.py` PASS。Radar 差分は追加0・移動0・削除0（比較先 snapshot-20261207、blip 117）。Gartner ページは 2026年11月5日更新のまま、10トレンドは保存と一致。前9件ははてな6（Gemini Notebook 12、富士通PHOTON 160、ファクトリー 39、mutation testing 6、ドクセル基礎 156、MySQL 8.4 20）・日経3（日本生命営業AI、Power Apps、ネットワーク図第2回、いずれもはてな 0）。mutation testing は Radar の Adopt 移動と当日のはてな記事が一致。気になるキーワードは OCR（NDLOCR Qiita 620 LGTM / はてな 541、OnnxOCR Zenn 169 / はてな 306）と図面読み取り（Qiita 1 LGTM）
 - [2026/12/04] GitHub Pages 有効化
   - 初回 Jekyll で Page build failed → `.nojekyll` 追加後 `built`
   - 無料 Pages のためリポジトリを **private → public** に変更
@@ -27,6 +29,7 @@
 - **Fact**: 完成ページのスマホ閲覧は Cursor アプリではなく GitHub Pages URL
 - **Fact**: Automation が PR のみだと Pages に出ない。`main` マージが必要
 - **Fact**: レガシー Pages は Jekyll が噛むと失敗しやすい。静的 HTML は `.nojekyll` 必須
+- **Fact**: 2026-12-08 号はローカルで一覧12件、`#interest`、配色キー `knowledge-work-news-theme` の切り替え、詳細10の元記事リンク、一覧へ戻る、幅390pxで横あふれなしを確認した
 
 **5. 次の計画 (Next Steps)**
 - [x] 情報源の使い方を変更（日次は系統別・偏り防止、定点は変化重点＋Qiitaいいね探索）
@@ -34,6 +37,8 @@
 - [ ] Automations の Instructions を新しい `ops/AUTOMATION_PROMPT.md` に差し替え
 - [x] 2026-12-06 号で 12件・はてな6／日経3・OCR＋図面読み取りを構成（`validate_issue.py` PASS）
 - [x] 2026-12-07 号で 12件・はてな6／日経2／定点1・OCR（YomiToku、NDLOCR-Lite）＋図面読み取りを構成
-- [ ] 同一 URL の再掲を避ける（12/6 の12 URL は 12/7 で未使用）
+- [x] 2026-12-08 号で 12件・はてな6／日経3・OCR（NDLOCR、OnnxOCR）＋図面の文字pxを構成（`validate_issue.py` PASS）
+- [x] 同一 URL の再掲を避ける（12/6 と 12/7 の URL は 12/8 で未使用）
 - [x] main マージ後に Pages の 12/6 号が HTTP 200 か確認（2026-12-05T22:12:54Z built）
 - [x] main マージ後に Pages の 12/7 号が HTTP 200 か確認（2026-12-06T22:13:37Z built。一覧・詳細 01・12 は HTTP 200）
+- [ ] main マージ後に Pages の 12/8 号が HTTP 200 か確認
