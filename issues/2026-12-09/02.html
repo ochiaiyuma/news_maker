@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>「AIの成果物に責任を持つ」。それって具体的に何をすること？｜詳細</title>
+<style>
+
+
+
+  :root {
+    --bg: #f3f6f4;
+    --bg-soft: #ffffff;
+    --surface: rgba(18, 42, 36, 0.04);
+    --surface-hover: rgba(18, 42, 36, 0.07);
+    --border: rgba(18, 42, 36, 0.12);
+    --text: #14201c;
+    --text-dim: #4a5c55;
+    --text-faint: #7a8c84;
+    --accent: #0f766e;
+    --ink-grad: linear-gradient(115deg, #0f766e 0%, #1a8f6a 48%, #c45c26 100%);
+  }
+  [data-theme="dark"] {
+    --bg: #0e1412;
+    --bg-soft: #151c19;
+    --surface: rgba(232, 244, 238, 0.05);
+    --surface-hover: rgba(232, 244, 238, 0.09);
+    --border: rgba(232, 244, 238, 0.12);
+    --text: #e8f0ec;
+    --text-dim: #a7b8b0;
+    --text-faint: #73857c;
+    --accent: #2dd4bf;
+    --ink-grad: linear-gradient(115deg, #2dd4bf 0%, #5eead4 45%, #f0a06a 100%);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background:
+      radial-gradient(900px 420px at 12% -10%, rgba(15, 118, 110, 0.14), transparent 55%),
+      var(--bg);
+    color: var(--text);
+    font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP",
+      -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    line-height: 1.8;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 0 24px; }
+  .top {
+    padding: 28px 0 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .back {
+    color: var(--text-dim);
+    text-decoration: none;
+    font-size: 0.9rem;
+  }
+  .back:hover { color: var(--text); }
+  .back::before { content: "← "; }
+  .theme-btn {
+    width: 36px; height: 36px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface);
+    color: var(--text-dim);
+    cursor: pointer;
+  }
+  article { padding: 28px 0 48px; }
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 14px;
+  }
+  .tag {
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 0.74rem;
+    font-weight: 600;
+  }
+  .tag[data-cat="service"] { background: rgba(15, 118, 110, 0.14); color: #0f766e; }
+  .tag[data-cat="core"] { background: rgba(196, 92, 38, 0.14); color: #b45309; }
+  .tag[data-cat="general"] { background: rgba(37, 99, 235, 0.12); color: #1d4ed8; }
+  .tag[data-cat="interest"] { background: rgba(71, 85, 105, 0.14); color: #334155; }
+  [data-theme="dark"] .tag[data-cat="service"] { color: #5eead4; background: rgba(45, 212, 191, 0.14); }
+  [data-theme="dark"] .tag[data-cat="core"] { color: #f0a06a; background: rgba(240, 160, 106, 0.14); }
+  [data-theme="dark"] .tag[data-cat="general"] { color: #93c5fd; background: rgba(96, 165, 250, 0.14); }
+  [data-theme="dark"] .tag[data-cat="interest"] { color: #cbd5e1; background: rgba(148, 163, 184, 0.16); }
+  .pop, .source-label { font-size: 0.8rem; color: var(--text-faint); }
+  h1 {
+    margin: 0 0 18px;
+    font-size: clamp(1.4rem, 3.5vw, 1.9rem);
+    line-height: 1.4;
+    letter-spacing: -0.02em;
+  }
+  .body {
+    margin: 0 0 28px;
+    color: var(--text-dim);
+    font-size: 1rem;
+  }
+  .body p { margin: 0 0 1em; }
+  .cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 12px 18px;
+    border-radius: 10px;
+    background: var(--accent);
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+  .cta:hover { filter: brightness(1.05); }
+  footer {
+    padding: 0 0 40px;
+    color: var(--text-faint);
+    font-size: 0.82rem;
+  }
+
+
+
+</style>
+</head>
+<body data-theme="light">
+  <div class="wrap top">
+    <a class="back" href="../issue-2026-12-09.html">一覧へ戻る</a>
+    <button class="theme-btn" id="theme-toggle" aria-label="配色を切り替える">◐</button>
+  </div>
+  <article class="wrap">
+    <div class="meta">
+      <span class="tag" data-cat="service">効率化サービス</span>
+      <span class="pop">はてな 128 users</span>
+      <span class="source-label">MonotaRO Tech Blog</span>
+    </div>
+    <h1>「AIの成果物に責任を持つ」。それって具体的に何をすること？</h1>
+    <div class="body">
+      <p>MonotaROの広告システムチームの早川氏が、2026年12月8日9時に公開した。きっかけは、社内の座談会で和田卓人氏（t_wada）と、AIの成果物への責任を話したことだ、と書いている。日本語の「責任」は広すぎる、という指摘を受け、responsibility（役割を果たす）やaccountability（理由を説明する）に分けて考えた、としている。</p>
+      <p>チームが守りたい価値は、マーケターが意図どおりにWeb広告を運用し、成果を出し続けられる状態を支えることだ、と書いている。果たすべき責務は、要求に沿った機能を提供することと、提供後も運用・保守し、障害時に復旧できる状態を保つことの二つに具体化した、としている。</p>
+      <p>AIの成果物を使うときの確認は三つある、と整理している。要求に照らして、連携先の広告配信サービスへ意図どおり反映されたところまで見ること。障害時にチームで調べて復旧できること。なぜ採用したかを自分たちの言葉で説明できること。「AIがこう答えたので採用しました」だけでは根拠にならない、と書いている。はてなブックマークは同日取得で128 users。</p>
+    </div>
+    <a class="cta" href="https://tech-blog.monotaro.com/entry/2026/12/08/090000" target="_blank" rel="noopener">元記事を開く ↗</a>
+  </article>
+  <footer class="wrap">2026年12月9日時点の要約です。数値・主張は出典をご確認ください。</footer>
+<script>
+
+  const body = document.body;
+  const toggle = document.getElementById('theme-toggle');
+  const KEY = 'knowledge-work-news-theme';
+  const saved = localStorage.getItem(KEY);
+  if (saved) body.dataset.theme = saved;
+  toggle.addEventListener('click', () => {
+    const next = body.dataset.theme === 'dark' ? 'light' : 'dark';
+    body.dataset.theme = next;
+    localStorage.setItem(KEY, next);
+  });
+
+</script>
+</body>
+</html>
