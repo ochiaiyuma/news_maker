@@ -7,8 +7,8 @@
 
 **2. 現在のベストスコア (Current Best State)**
 - 公開サイト: https://ochiaiyuma.github.io/news_maker/ （GitHub Pages・built 確認済み）
-- 公開済み最新号: https://ochiaiyuma.github.io/news_maker/issues/issue-2026-12-08.html （Pages build `built` 2026-12-07T22:12:13Z、一覧・詳細 01・12 は HTTP 200）
-- 2026-12-09号: `issues/issue-2026-12-09.html`（12件。`validate_issue.py` PASS。前9件ははてな6・日経3。気になるキーワードは OCR（NDLOCR-Lite v2 はてな 87、経費申請 Qiita 130 LGTM / はてな 39）と図面読み取り（Qiita 1 LGTM））
+- 公開済み最新号: https://ochiaiyuma.github.io/news_maker/issues/issue-2026-12-09.html （Pages status `built`、commit 4ad2307。一覧・詳細 01・12 は HTTP 200）
+- 2026-12-09号: `issues/issue-2026-12-09.html`（12件。`validate_issue.py` PASS。PR #5 を main にマージ、commit 4ad2307。前9件ははてな6・日経3。気になるキーワードは OCR（NDLOCR-Lite v2 はてな 87、経費申請 Qiita 130 LGTM / はてな 39）と図面読み取り（Qiita 1 LGTM））
 - 2026-12-08号: `issues/issue-2026-12-08.html`（12件。`validate_issue.py` PASS。PR #4 を main にマージ、commit 48858a0。前9件ははてな6・日経3。気になるキーワードは OCR（Qiita 620 / はてな 541、Zenn 169 / はてな 306）と図面読み取り（Qiita 1 LGTM））
 - 2026-12-07号: `issues/issue-2026-12-07.html`（12件。`validate_issue.py` PASS。PR #3 を main にマージ、commit 4fcce0d）
 - 2026-12-06号: `issues/issue-2026-12-06.html`（12件。`validate_issue.py` PASS。PR #2 を main にマージ、commit 5dbdd7d）
@@ -33,6 +33,7 @@
 - **Fact**: レガシー Pages は Jekyll が噛むと失敗しやすい。静的 HTML は `.nojekyll` 必須
 - **Fact**: 2026-12-08 号はローカルで一覧12件、`#interest`、配色キー `knowledge-work-news-theme` の切り替え、詳細10の元記事リンク、一覧へ戻る、幅390pxで横あふれなしを確認した
 - **Fact**: 2026-12-09 の日経3本は、取得時点で冒頭以外が会員向けだった。ローカルLLM記事の「3つの工夫」の中身は本文に書けていない
+- **Fact**: 2026-12-09 号はローカルで一覧12件、`#interest`、配色キー `knowledge-work-news-theme` の切り替えが詳細ページまで残り、詳細01の元記事リンク、一覧へ戻る、幅390pxで横あふれなしを確認した。Pages は commit 4ad2307 が `built` で、一覧・詳細01・詳細12は HTTP 200
 
 **5. 次の計画 (Next Steps)**
 - [x] 情報源の使い方を変更（日次は系統別・偏り防止、定点は変化重点＋Qiitaいいね探索）
@@ -46,4 +47,4 @@
 - [x] main マージ後に Pages の 12/7 号が HTTP 200 か確認（2026-12-06T22:13:37Z built。一覧・詳細 01・12 は HTTP 200）
 - [x] main マージ後に Pages の 12/8 号が HTTP 200 か確認（2026-12-07T22:12:13Z built。一覧・詳細 01・12 は HTTP 200）
 - [x] 2026-12-09 号で 12件・はてな6／日経3・OCR（NDLOCR-Lite v2、経費申請）＋図面の線の重なりを構成（`validate_issue.py` PASS）
-- [ ] main マージ後に Pages の 12/9 号が HTTP 200 か確認
+- [x] main マージ後に Pages の 12/9 号が HTTP 200 か確認（commit 4ad2307 が `built`。一覧・詳細 01・12 は HTTP 200）
