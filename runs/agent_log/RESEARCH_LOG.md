@@ -7,8 +7,8 @@
 
 **2. 現在のベストスコア (Current Best State)**
 - 公開サイト: https://ochiaiyuma.github.io/news_maker/ （GitHub Pages・built 確認済み）
-- 公開済み最新号: https://ochiaiyuma.github.io/news_maker/issues/issue-2026-12-10.html （Pages status `built`、commit 67eb618、2026-12-09T22:14:22Z。一覧・詳細 01・12 は HTTP 200）
-- 2026-12-11号: `issues/issue-2026-12-11.html`（12件。`validate_issue.py` PASS。前9件ははてな5・日経3・定点1。気になるキーワードは OCR（Zennオフライン拡張 はてな 257、DocumentExtractionClient はてな 36）と図面読み取り（GPT-4oから3D はてな 176））
+- 公開済み最新号: https://ochiaiyuma.github.io/news_maker/issues/issue-2026-12-11.html （Pages status `built`、commit 69e119e、2026-12-10T22:11:58Z。一覧・詳細 01・12 は HTTP 200）
+- 2026-12-11号: `issues/issue-2026-12-11.html`（12件。`validate_issue.py` PASS。PR #7 を main にマージ、commit 69e119e。前9件ははてな5・日経3・定点1。気になるキーワードは OCR（Zennオフライン拡張 はてな 257、DocumentExtractionClient はてな 36）と図面読み取り（GPT-4oから3D はてな 176））
 - 2026-12-10号: `issues/issue-2026-12-10.html`（12件。`validate_issue.py` PASS。PR #6 を main にマージ、commit 67eb618。前9件ははてな7・日経2。気になるキーワードは OCR（Windows標準OCR Qiita 160 LGTM / はてな 27、PDF MARIN はてな 53）と図面読み取り（Qiita 0 LGTM））
 - 2026-12-09号: `issues/issue-2026-12-09.html`（12件。`validate_issue.py` PASS。PR #5 を main にマージ、commit 4ad2307。前9件ははてな6・日経3。気になるキーワードは OCR（NDLOCR-Lite v2 はてな 87、経費申請 Qiita 130 LGTM / はてな 39）と図面読み取り（Qiita 1 LGTM））
 - 2026-12-08号: `issues/issue-2026-12-08.html`（12件。`validate_issue.py` PASS。PR #4 を main にマージ、commit 48858a0。前9件ははてな6・日経3。気になるキーワードは OCR（Qiita 620 / はてな 541、Zenn 169 / はてな 306）と図面読み取り（Qiita 1 LGTM））
@@ -41,6 +41,7 @@
 - **Fact**: 2026-12-10 号はローカルで一覧12件、`#interest`、配色キー `knowledge-work-news-theme` の切り替え、詳細01への遷移と一覧へ戻る、詳細01・12の元記事リンク、幅390pxで横あふれなしを確認した。日経2本（日本生命の保険事務、データアーキテクチャ）は取得時点で冒頭以外が有料会員向けだった
 - **Fact**: 2026-12-10 号は commit 67eb618 が Pages `built`（2026-12-09T22:14:22Z）で、一覧・詳細01・詳細12とアーカイブは HTTP 200
 - **Fact**: 2026-12-11 号はローカルで一覧12件、`#interest`、配色キー `knowledge-work-news-theme` の切り替えが詳細01まで残り、詳細01の元記事リンク、一覧へ戻る、詳細12の元記事リンク、幅390pxで横あふれなしを確認した。日経3本（マークダウンのプロンプト、AWS AI Factories、三菱UFJのエージェンティックコマース）は取得時点で冒頭以外が有料会員向けだった
+- **Fact**: 2026-12-11 号は commit 69e119e が Pages `built`（2026-12-10T22:11:58Z）で、一覧・詳細01・詳細12とアーカイブは HTTP 200
 
 **5. 次の計画 (Next Steps)**
 - [x] 情報源の使い方を変更（日次は系統別・偏り防止、定点は変化重点＋Qiitaいいね探索）
@@ -56,4 +57,4 @@
 - [x] main マージ後に Pages の 12/8 号が HTTP 200 か確認（2026-12-07T22:12:13Z built。一覧・詳細 01・12 は HTTP 200）
 - [x] 2026-12-09 号で 12件・はてな6／日経3・OCR（NDLOCR-Lite v2、経費申請）＋図面の線の重なりを構成（`validate_issue.py` PASS）
 - [x] main マージ後に Pages の 12/9 号が HTTP 200 か確認（commit 4ad2307 が `built`。一覧・詳細 01・12 は HTTP 200）
-- [ ] 2026-12-11 号を `validate_issue.py` PASS のあと main にマージし、Pages の一覧・詳細 01・12 が HTTP 200 か確認する
+- [x] 2026-12-11 号を `validate_issue.py` PASS のあと main にマージし、Pages の一覧・詳細 01・12 が HTTP 200 か確認する（commit 69e119e、2026-12-10T22:11:58Z built）
