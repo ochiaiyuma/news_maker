@@ -8,6 +8,7 @@
 **2. 現在のベストスコア (Current Best State)**
 - 公開サイト: https://ochiaiyuma.github.io/news_maker/ （GitHub Pages・built 確認済み）
 - 公開済み最新号: https://ochiaiyuma.github.io/news_maker/issues/issue-2026-12-11.html （Pages status `built`、commit 69e119e、2026-12-10T22:11:58Z。一覧・詳細 01・12 は HTTP 200）
+- 2026-12-12号: `issues/issue-2026-12-12.html`（12件。前9件ははてな6・日経3。気になるキーワードは OCR（NDLOCR-Liteの背景 はてな 10、日本語RAG比較 Qiita 24 LGTM）と図面読み取り（野良DXF はてな 45 / Qiita 22 LGTM））。Radar差分は追加0・移動0・削除0。Gartnerは2026年11月5日更新のまま
 - 2026-12-11号: `issues/issue-2026-12-11.html`（12件。`validate_issue.py` PASS。PR #7 を main にマージ、commit 69e119e。前9件ははてな5・日経3・定点1。気になるキーワードは OCR（Zennオフライン拡張 はてな 257、DocumentExtractionClient はてな 36）と図面読み取り（GPT-4oから3D はてな 176））
 - 2026-12-10号: `issues/issue-2026-12-10.html`（12件。`validate_issue.py` PASS。PR #6 を main にマージ、commit 67eb618。前9件ははてな7・日経2。気になるキーワードは OCR（Windows標準OCR Qiita 160 LGTM / はてな 27、PDF MARIN はてな 53）と図面読み取り（Qiita 0 LGTM））
 - 2026-12-09号: `issues/issue-2026-12-09.html`（12件。`validate_issue.py` PASS。PR #5 を main にマージ、commit 4ad2307。前9件ははてな6・日経3。気になるキーワードは OCR（NDLOCR-Lite v2 はてな 87、経費申請 Qiita 130 LGTM / はてな 39）と図面読み取り（Qiita 1 LGTM））
@@ -23,6 +24,7 @@
 - [2026/12/06] JST 2026-12-06 号を作成。Radar 差分は追加0・移動0・削除0。Gartner ページは 2026年11月5日更新のまま（10トレンド一致）。前9件ははてな6・日経3。気になるキーワードは OCR（はてな 433 / 301）と図面読み取り（Qiita 4 LGTM）
 - [2026/12/07] JST 2026-12-07 号を作成。`validate_issue.py` PASS。Radar 差分は追加0・移動0・削除0（比較先 snapshot-20261206、blip 117）。Gartner ページは 2026年11月5日更新のまま、10トレンドは保存と一致。前9件は日次はてな6（imozuru 291、Speee 226、仕様書 61、大型機能 17、文章 25、デザインスキル 19）・日経2（日本生命営業DX、ネットワーク図）・定点1（Qiitaハーネス 91 LGTM / はてな 202）。気になるキーワードは OCR（YomiToku 1433、NDLOCR-Lite 992）と図面読み取り（Qiita 3 LGTM）
 - [2026/12/08] JST 2026-12-08 号を作成。`validate_issue.py` PASS。Radar 差分は追加0・移動0・削除0（比較先 snapshot-20261207、blip 117）。Gartner ページは 2026年11月5日更新のまま、10トレンドは保存と一致。前9件ははてな6（Gemini Notebook 12、富士通PHOTON 160、ファクトリー 39、mutation testing 6、ドクセル基礎 156、MySQL 8.4 20）・日経3（日本生命営業AI、Power Apps、ネットワーク図第2回、いずれもはてな 0）。mutation testing は Radar の Adopt 移動と当日のはてな記事が一致。気になるキーワードは OCR（NDLOCR Qiita 620 LGTM / はてな 541、OnnxOCR Zenn 169 / はてな 306）と図面読み取り（Qiita 1 LGTM）
+- [2026/12/12] JST 2026-12-12 号を作成。Radar 差分は追加0・移動0・削除0（比較先 snapshot-20261211、blip 117）。Gartner ページは 2026年11月5日更新のまま、10トレンドは保存と一致。前9件ははてな6（中島聡 26、Rex 22、非決定論ハーネス 118、Lean API 55、sbxサンドボックス 14、Cloudflare教科書 103）・日経3（フリーソフトちょい足し、ネットワーク図第5回、国産フロンティアAI。はてなは 0 / 1 / 1）。気になるキーワードは OCR（カレントアウェアネス-E E2891 はてな 10、Qiita日本語RAG比較 24 LGTM）と図面読み取り（野良DXFのHTML1枚、はてな 45 / Qiita 22 LGTM）。はてなプールの CodeZine ISUCON記事（110 users）は元ページが 403 でタイトルを実測できず不採用
 - [2026/12/11] JST 2026-12-11 号を作成。`validate_issue.py` PASS。Radar 差分は追加0・移動0・削除0（比較先 snapshot-20261210、blip 117）。Gartner ページは 2026年11月5日更新のまま、10トレンドは保存と一致。前9件ははてな5（シゴデキ 39、Claude探索 25、輸血ファクトリー 20、Lean SQL 19、useEffect 14）・日経3（マークダウンプロンプト、AWS AI Factories、三菱UFJのエージェンティックコマース、いずれもはてな 0）・定点1（PublickeyのGartner SDLC、はてな 195）。気になるキーワードは OCR（オフラインChrome拡張 はてな 257、DocumentExtractionClient はてな 36）と図面読み取り（GPT-4oの2Dから3D、はてな 176）
 - [2026/12/10] JST 2026-12-10 号を作成。`validate_issue.py` PASS。Radar 差分は追加0・移動0・削除0（比較先 snapshot-20261209、blip 117）。Gartner ページは 2026年11月5日更新のまま、10トレンドは保存と一致。前9件ははてな7（マニュアル 165、仕様書 80 / Qiita 12、Neuralese 123、ファクトリー 20、Muse 125、SQLite 111、トークン 12）・日経2（日本生命保険事務、データアーキテクチャ、いずれもはてな 0）。ソフトウェアファクトリー記事は当日のはてなプールと定点キーワードが一致。気になるキーワードは OCR（Windows標準OCR Qiita 160 LGTM / はてな 27、PDF MARIN はてな 53）と図面の注記（Qiita 0 LGTM）
 - [2026/12/09] JST 2026-12-09 号を作成。`validate_issue.py` PASS。Radar 差分は追加0・移動0・削除0（比較先 snapshot-20261208、blip 117）。Gartner ページは 2026年11月5日更新のまま、10トレンドは保存と一致。前9件ははてな6（RIKU 217、MonotaRO責任 128、ハーネス 11、落合エージェント 17、動画編集 44、Copilot差分 16）・日経3（日本生命全社DX、富士通階層型LLM、ローカルLLM、いずれもはてな 0）。ハーネス記事は当日のはてなプールと定点キーワードが一致。気になるキーワードは OCR（NDLOCR-Lite v2 はてな 87、経費申請 Qiita 130 LGTM / はてな 39）と図面の線の重なり（Qiita 1 LGTM）
@@ -42,6 +44,7 @@
 - **Fact**: 2026-12-10 号は commit 67eb618 が Pages `built`（2026-12-09T22:14:22Z）で、一覧・詳細01・詳細12とアーカイブは HTTP 200
 - **Fact**: 2026-12-11 号はローカルで一覧12件、`#interest`、配色キー `knowledge-work-news-theme` の切り替えが詳細01まで残り、詳細01の元記事リンク、一覧へ戻る、詳細12の元記事リンク、幅390pxで横あふれなしを確認した。日経3本（マークダウンのプロンプト、AWS AI Factories、三菱UFJのエージェンティックコマース）は取得時点で冒頭以外が有料会員向けだった
 - **Fact**: 2026-12-11 号は commit 69e119e が Pages `built`（2026-12-10T22:11:58Z）で、一覧・詳細01・詳細12とアーカイブは HTTP 200
+- **Fact**: 2026-12-12 号は `validate_issue.py` PASS。ローカルで一覧12件、`#interest`、配色キー `knowledge-work-news-theme` の切り替えが詳細01まで残り、詳細01の元記事リンク、一覧へ戻る、詳細12の元記事リンク、幅390pxと1280pxで横あふれなしを確認した。日経3本（フリーソフト、ネットワーク図第5回、国産フロンティアAI）は取得時点で冒頭以外が会員向けだった。CodeZineのISUCON記事は元ページが403で不採用
 
 **5. 次の計画 (Next Steps)**
 - [x] 情報源の使い方を変更（日次は系統別・偏り防止、定点は変化重点＋Qiitaいいね探索）
@@ -58,3 +61,4 @@
 - [x] 2026-12-09 号で 12件・はてな6／日経3・OCR（NDLOCR-Lite v2、経費申請）＋図面の線の重なりを構成（`validate_issue.py` PASS）
 - [x] main マージ後に Pages の 12/9 号が HTTP 200 か確認（commit 4ad2307 が `built`。一覧・詳細 01・12 は HTTP 200）
 - [x] 2026-12-11 号を `validate_issue.py` PASS のあと main にマージし、Pages の一覧・詳細 01・12 が HTTP 200 か確認する（commit 69e119e、2026-12-10T22:11:58Z built）
+- [ ] 2026-12-12 号を `validate_issue.py` PASS のあと main にマージし、Pages の一覧・詳細 01・12 が HTTP 200 か確認する
