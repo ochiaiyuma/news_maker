@@ -7,8 +7,8 @@
 
 **2. 現在のベストスコア (Current Best State)**
 - 公開サイト: https://ochiaiyuma.github.io/news_maker/ （GitHub Pages・built 確認済み）
-- 公開済み最新号: https://ochiaiyuma.github.io/news_maker/issues/issue-2026-12-13.html （Pages status `built`、commit 9392a17、2026-12-12T22:12:34Z。一覧・詳細 01・12 は HTTP 200）
-- 2026-12-14号: `issues/issue-2026-12-14.html`（12件。`validate_issue.py` PASS。前9件ははてな6・日経2・定点1。気になるキーワードは OCR（手書き26モデル比較 はてな 237、iPhoneショートカット はてな 408）と図面読み取り（Graph RAG はてな 3）。Radar差分は追加0・移動0・削除0。Gartnerは2026年11月5日更新のまま。main マージと Pages 確認は次）
+- 公開済み最新号: https://ochiaiyuma.github.io/news_maker/issues/issue-2026-12-14.html （Pages status `built`、commit 62f5abb、2026-12-13T22:14:55Z。一覧・詳細 01・12 は HTTP 200）
+- 2026-12-14号: `issues/issue-2026-12-14.html`（12件。`validate_issue.py` PASS。PR #10 を main にマージ、commit 62f5abb。前9件ははてな6・日経2・定点1。気になるキーワードは OCR（手書き26モデル比較 はてな 237、iPhoneショートカット はてな 408）と図面読み取り（Graph RAG はてな 3）。Radar差分は追加0・移動0・削除0。Gartnerは2026年11月5日更新のまま）
 - 2026-12-13号: `issues/issue-2026-12-13.html`（12件。`validate_issue.py` PASS。PR #9 を main にマージ、commit 9392a17。前9件ははてな6・日経2・定点1。気になるキーワードは OCR（Unlimited OCR 2 はてな 183、sonoba はてな 27）と図面読み取り（CAD図面検索 Qiita 2 LGTM））。Radar差分は追加0・移動0・削除0。Gartnerは2026年11月5日更新のまま
 - 2026-12-12号: `issues/issue-2026-12-12.html`（12件。`validate_issue.py` PASS。PR #8 を main にマージ、commit 58986af。前9件ははてな6・日経3。気になるキーワードは OCR（NDLOCR-Liteの背景 はてな 10、日本語RAG比較 Qiita 24 LGTM）と図面読み取り（野良DXF はてな 45 / Qiita 22 LGTM））。Radar差分は追加0・移動0・削除0。Gartnerは2026年11月5日更新のまま
 - 2026-12-11号: `issues/issue-2026-12-11.html`（12件。`validate_issue.py` PASS。PR #7 を main にマージ、commit 69e119e。前9件ははてな5・日経3・定点1。気になるキーワードは OCR（Zennオフライン拡張 はてな 257、DocumentExtractionClient はてな 36）と図面読み取り（GPT-4oから3D はてな 176））
@@ -53,6 +53,7 @@
 - **Fact**: 2026-12-13 号は `validate_issue.py` PASS。ローカルで一覧12件、`#interest`、配色キー `knowledge-work-news-theme` の切り替えが詳細01まで残り、詳細01の元記事リンク、一覧へ戻る、詳細12の元記事リンク、幅390pxと1280pxで横あふれなしを確認した。日経2本（Power Apps第4回、SaaSの転生）は取得時点で冒頭以外が会員向けだった
 - **Fact**: 2026-12-13 号は commit 9392a17 が Pages `built`（2026-12-12T22:12:34Z）で、一覧・詳細01・詳細12とアーカイブは HTTP 200
 - **Fact**: 2026-12-14 号は `validate_issue.py` PASS。ローカルで一覧12件、`#interest`、配色キー `knowledge-work-news-theme` の切り替えが詳細01まで残り、詳細01の元記事リンク、一覧へ戻る、詳細12の元記事リンク、幅390pxと1280pxで横あふれなしを確認した。日経2本（AI検索対策、データ移行の手切れ金）は取得時点で冒頭以外が会員向けだった。手切れ金の「2つの要因」と、AIOの4施策の列挙は無料範囲になかった
+- **Fact**: 2026-12-14 号は commit 62f5abb が Pages `built`（2026-12-13T22:14:55Z）で、一覧・詳細01・詳細12とアーカイブは HTTP 200
 
 **5. 次の計画 (Next Steps)**
 - [x] 情報源の使い方を変更（日次は系統別・偏り防止、定点は変化重点＋Qiitaいいね探索）
@@ -71,4 +72,4 @@
 - [x] 2026-12-11 号を `validate_issue.py` PASS のあと main にマージし、Pages の一覧・詳細 01・12 が HTTP 200 か確認する（commit 69e119e、2026-12-10T22:11:58Z built）
 - [x] 2026-12-12 号を `validate_issue.py` PASS のあと main にマージし、Pages の一覧・詳細 01・12 が HTTP 200 か確認する（commit 58986af、2026-12-11T22:11:15Z built）
 - [x] 2026-12-13 号を `validate_issue.py` PASS のあと main にマージし、Pages の一覧・詳細 01・12 が HTTP 200 か確認する（commit 9392a17、2026-12-12T22:12:34Z built）
-- [ ] 2026-12-14 号を `validate_issue.py` PASS のあと main にマージし、Pages の一覧・詳細 01・12 が HTTP 200 か確認する
+- [x] 2026-12-14 号を `validate_issue.py` PASS のあと main にマージし、Pages の一覧・詳細 01・12 が HTTP 200 か確認する（commit 62f5abb、2026-12-13T22:14:55Z built）
