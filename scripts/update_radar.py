@@ -135,7 +135,7 @@ def write_change_report(diff: dict, prev_label: str, curr_label: str, out: Path)
         "",
         "## 調査キュー（変化した技術）",
         "",
-        "号を作るときは、以下を優先してウェブ検索・はてな／日経で補足し、知的労働に効くものを記事候補にする。",
+        "号を作るときは、以下を優先してウェブ検索・はてな／日経で補足し、本ニュースの対象に合うものを記事候補にする。",
         "",
     ]
     if diff["added"]:
@@ -309,7 +309,7 @@ def write_investigation_queue(blips: list[dict], out: Path) -> None:
         f"- 公式: {OFFICIAL_URL}",
         f"- blip総数: {len(blips)} / New系: {len(news)}",
         "",
-        "号作成時は、まずこのキューの技術を調べ、知的労働に効くものを記事候補にする。",
+        "号作成時は、まずこのキューの技術を調べ、本ニュースの対象に合うものを記事候補にする。",
         "",
         "## 優先（エージェント／モデル／ハーネス関連）",
         "",

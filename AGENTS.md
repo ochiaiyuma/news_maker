@@ -1,6 +1,6 @@
-# 知的労働ニュース探索エージェント
+# ニュース探索エージェント
 
-個人の知的労働を簡略化するサービスと技術を探し、一覧→詳細の記事HTMLまで生成する。
+調査・執筆・図解・開発補助などに役立つニュースと技術を探し、一覧→詳細の記事HTMLまで生成する。
 
 詳細スコープは [`要件定義.md`](要件定義.md) を参照。
 
@@ -39,7 +39,7 @@
 3. **定点に変化があれば最優先で深掘り** — Radar／Gartner の差分は「最新の可能性」として重点調査
 4. **定点キーワードで人気記事を探す** — 変化語・注目語で検索し、特に Qiita のいいね（ハート／LGTM）が高いものを候補にする
 5. **気になるキーワード欄** — `sources/interest-keywords.md` の語で検索し、人気順に3件（Qiita いいねを優先指標の一つにする）
-6. 知的労働に効くものだけ残す（軍事・純セキュリティ単体・ハード単体は除外）
+6. 本ニュースの対象に合うものだけ残す（軍事・純セキュリティ単体・ハード単体は除外）
 7. 分野（＋キーワード欄）ごとに3件。一覧に人気指標を表示（不明なら「—」）
 
 ## 情報源と使い方
@@ -49,7 +49,7 @@
 | # | URL | 使い方 |
 | --- | --- | --- |
 | 1 | https://b.hatena.ne.jp/hotentry/it | **はてなプール**を作る。ブックマーク数で人気順 |
-| 2 | https://xtech.nikkei.com/top/it/?i_cid=nbpnxt_industry_top_it | **日経プール**を作る。ITトップから知的労働向けを拾う |
+| 2 | https://xtech.nikkei.com/top/it/?i_cid=nbpnxt_industry_top_it | **日経プール**を作る。ITトップから本ニュース向けを拾う |
 
 **偏り防止（必須）**
 
@@ -77,7 +77,7 @@
 
 1. `python3 scripts/update_radar.py` と Gartner ページ確認
 2. **変化あり**（Radar の New／Moved／削除以外の差分、Gartner 記事更新）→ 変化した技術・用語を最優先で調べ、号の候補にする
-3. 変化の有無にかかわらず、Radar／Gartner から知的労働向けキーワードを抜く（エージェント、ハーネス、コンテキスト、ファクトリー等）
+3. 変化の有無にかかわらず、Radar／Gartner から本ニュース向けキーワードを抜く（エージェント、ハーネス、コンテキスト、ファクトリー等）
 4. そのキーワードで **Qiita・ウェブ検索**し、盛り上がっている／人気の記事を候補にする
 5. Qiita は**いいね（ハート／LGTM）数**で絞る（高いものを優先。閾値は相対比較でよく、絶対下限は設けない）
 6. 人気指標は一覧の `pop` に書く（例: `Qiita 230 LGTM`）
@@ -137,7 +137,7 @@ python3 scripts/update_radar.py
 | [`ops/AUTOMATION_PROMPT.md`](ops/AUTOMATION_PROMPT.md) | Cursor Automations の Instructions に貼る本文 |
 | [`ops/AFTER_GITHUB.md`](ops/AFTER_GITHUB.md) | リポジトリ公開後の残チェックリスト |
 
-Automation 実行時の成果物は PR とし、検証通過後は **`main` にマージ**する（タイトル例: `知的労働ニュース YYYY-MM-DD`）。スマホ向け公開は GitHub Pages（https://ochiaiyuma.github.io/news_maker/）のため、`main` 反映が必要。9件に満たない・検証失敗のときは PR を開かず理由を報告する。
+Automation 実行時の成果物は PR とし、検証通過後は **`main` にマージ**する（タイトル例: `ニュース YYYY-MM-DD`）。スマホ向け公開は GitHub Pages（https://ochiaiyuma.github.io/news_maker/）のため、`main` 反映が必要。9件に満たない・検証失敗のときは PR を開かず理由を報告する。
 
 ## 一覧カード必須形
 

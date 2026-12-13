@@ -4,7 +4,7 @@ GitHub 接続後、[cursor.com/automations](https://cursor.com/automations) の 
 
 ---
 
-このリポジトリの `AGENTS.md` に厳密に従い、**Asia/Tokyo の今日**の知的労働ニュース号を作成する。
+このリポジトリの `AGENTS.md` に厳密に従い、**Asia/Tokyo の今日**のニュース号を作成する。
 
 ## 必須手順
 
@@ -38,7 +38,7 @@ GitHub 接続後、[cursor.com/automations](https://cursor.com/automations) の 
 ## 成果物の出し方
 
 - 変更をコミットし、PR を開く。
-- PR タイトル: `知的労働ニュース YYYY-MM-DD`
+- PR タイトル: `ニュース YYYY-MM-DD`
 - PR 本文: 12件の内訳、はてな／日経／定点／気になるキーワード（使用した語）、Radar・Gartner 差分の有無を箇条書き。
 - **検証が通ったら PR を `main` にマージする**（GitHub Pages https://ochiaiyuma.github.io/news_maker/ に当日号を出すため）。
 - 収集失敗で偏り防止や12件を満たせない場合は PR を開かず、不足と原因を報告して終了する。

@@ -1,7 +1,7 @@
 # Research Log & State Tracking
 
 **1. 最終目標 (Goal)**
-- 個人の知的労働向けニュース探索エージェント
+- 個人向けニュース探索エージェント
 - 人気ニュース＋最新技術定点（Thoughtworks Radar / Gartner）を組み合わせ、一覧→詳細の号を出す
 - Cursor Automations で毎日自動実行し、スマホから完成ページを読めるようにする
 
