@@ -7,8 +7,8 @@
 
 **2. 現在のベストスコア (Current Best State)**
 - 公開サイト: https://ochiaiyuma.github.io/news_maker/ （GitHub Pages・built 確認済み）
-- 公開済み最新号: https://ochiaiyuma.github.io/news_maker/issues/issue-2026-12-15.html （Pages status `built`、commit 950d39d、2026-12-14T22:16:34Z。一覧・詳細 01・12 とアーカイブは HTTP 200）
-- 2026-12-16号: `issues/issue-2026-12-16.html`（12件。`validate_issue.py` PASS。前9件ははてな5・日経3・定点1。気になるキーワードは OCR（Sans AI はてな 24、Textract Qiita 30 LGTM）と図面読み取り（CAD図面PDF Qiita 4 LGTM）。Radar差分は追加0・移動0・削除0。Gartnerは2026年11月5日更新のまま）
+- 公開済み最新号: https://ochiaiyuma.github.io/news_maker/issues/issue-2026-12-16.html （Pages status `built`、commit 4e3857b、2026-12-15T22:12:42Z。一覧・詳細 01・12 とアーカイブは HTTP 200）
+- 2026-12-16号: `issues/issue-2026-12-16.html`（12件。`validate_issue.py` PASS。PR #12 を main にマージ、commit 4e3857b。前9件ははてな5・日経3・定点1。気になるキーワードは OCR（Sans AI はてな 24、Textract Qiita 30 LGTM）と図面読み取り（CAD図面PDF Qiita 4 LGTM）。Radar差分は追加0・移動0・削除0。Gartnerは2026年11月5日更新のまま）
 - 2026-12-15号: `issues/issue-2026-12-15.html`（12件。`validate_issue.py` PASS。PR #11 を main にマージ、commit 950d39d。前9件ははてな6・日経2・定点1。気になるキーワードは OCR（短歌の文字起こし Qiita 16 LGTM、AI-OCRの夢と現実 Qiita 15 LGTM）と図面読み取り（エクサテック、はてな 0）。Radar差分は追加0・移動0・削除0。Gartnerは2026年11月5日更新のまま）
 - 2026-12-14号: `issues/issue-2026-12-14.html`（12件。`validate_issue.py` PASS。PR #10 を main にマージ、commit 62f5abb。前9件ははてな6・日経2・定点1。気になるキーワードは OCR（手書き26モデル比較 はてな 237、iPhoneショートカット はてな 408）と図面読み取り（Graph RAG はてな 3）。Radar差分は追加0・移動0・削除0。Gartnerは2026年11月5日更新のまま）
 - 2026-12-13号: `issues/issue-2026-12-13.html`（12件。`validate_issue.py` PASS。PR #9 を main にマージ、commit 9392a17。前9件ははてな6・日経2・定点1。気になるキーワードは OCR（Unlimited OCR 2 はてな 183、sonoba はてな 27）と図面読み取り（CAD図面検索 Qiita 2 LGTM））。Radar差分は追加0・移動0・削除0。Gartnerは2026年11月5日更新のまま
@@ -62,6 +62,7 @@
 - **Fact**: 2026-12-15 号は commit 950d39d が Pages `built`（2026-12-14T22:16:34Z）で、一覧・詳細01・詳細12とアーカイブは HTTP 200
 - **Fact**: 2026-12-16 の日経3本（Excelのスキル、伊賀市の黒塗り、AIO第3回）は、取得時点で冒頭以外が会員向けだった。Excelはスキル保存の手順、伊賀市は有料会員限定の続き、AIO第3回は3つの工夫の列挙が無料範囲になかった。伊賀市の冒頭は、作業時間の半減を見込む一方、人の判断が欠かせず定量化は難しい、と書いている
 - **Fact**: 2026-12-16 号はローカルで一覧12件、`#interest`、配色キー `knowledge-work-news-theme` の切り替えが詳細01まで残り、一覧へ戻るとダークのまま、詳細01の元記事リンク、詳細12の元記事リンク、幅390pxと1280pxで横あふれなしを確認した
+- **Fact**: 2026-12-16 号は commit 4e3857b が Pages `built`（2026-12-15T22:12:42Z）で、一覧・詳細01・詳細12とアーカイブは HTTP 200
 
 **5. 次の計画 (Next Steps)**
 - [x] 情報源の使い方を変更（日次は系統別・偏り防止、定点は変化重点＋Qiitaいいね探索）
@@ -82,4 +83,4 @@
 - [x] 2026-12-13 号を `validate_issue.py` PASS のあと main にマージし、Pages の一覧・詳細 01・12 が HTTP 200 か確認する（commit 9392a17、2026-12-12T22:12:34Z built）
 - [x] 2026-12-14 号を `validate_issue.py` PASS のあと main にマージし、Pages の一覧・詳細 01・12 が HTTP 200 か確認する（commit 62f5abb、2026-12-13T22:14:55Z built）
 - [x] 2026-12-15 号を `validate_issue.py` PASS のあと main にマージし、Pages の一覧・詳細 01・12 が HTTP 200 か確認する（commit 950d39d、2026-12-14T22:16:34Z built）
-- [ ] 2026-12-16 号を `validate_issue.py` PASS のあと main にマージし、Pages の一覧・詳細 01・12 が HTTP 200 か確認する
+- [x] 2026-12-16 号を `validate_issue.py` PASS のあと main にマージし、Pages の一覧・詳細 01・12 が HTTP 200 か確認する（commit 4e3857b、2026-12-15T22:12:42Z built）
