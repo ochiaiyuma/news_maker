@@ -7,8 +7,8 @@
 
 **2. 現在のベストスコア (Current Best State)**
 - 公開サイト: https://ochiaiyuma.github.io/news_maker/ （GitHub Pages・built 確認済み）
-- 公開済み最新号: https://ochiaiyuma.github.io/news_maker/issues/issue-2026-12-16.html （Pages status `built`、commit 4e3857b、2026-12-15T22:12:42Z。一覧・詳細 01・12 とアーカイブは HTTP 200）
-- 2026-12-17号: `issues/issue-2026-12-17.html`（12件。前9件ははてな6・日経2・定点1。気になるキーワードは OCR（新聞OCR はてな 73、Orono Tiny はてな 2）と図面読み取り（VibeBB Qiita 1 LGTM）。Radar差分は追加0・移動0・削除0。Gartnerは2026年11月5日更新のまま。Pages 確認はマージ後）
+- 公開済み最新号: https://ochiaiyuma.github.io/news_maker/issues/issue-2026-12-17.html （Pages status `built`、commit fea29da、2026-12-16T22:10:16Z。一覧・詳細 01・12 とアーカイブは HTTP 200）
+- 2026-12-17号: `issues/issue-2026-12-17.html`（12件。`validate_issue.py` PASS。PR #13 を main にマージ、commit fea29da。前9件ははてな6・日経2・定点1。気になるキーワードは OCR（新聞OCR はてな 73、Orono Tiny はてな 2）と図面読み取り（VibeBB Qiita 1 LGTM）。Radar差分は追加0・移動0・削除0。Gartnerは2026年11月5日更新のまま）
 - 2026-12-16号: `issues/issue-2026-12-16.html`（12件。`validate_issue.py` PASS。PR #12 を main にマージ、commit 4e3857b。前9件ははてな5・日経3・定点1。気になるキーワードは OCR（Sans AI はてな 24、Textract Qiita 30 LGTM）と図面読み取り（CAD図面PDF Qiita 4 LGTM）。Radar差分は追加0・移動0・削除0。Gartnerは2026年11月5日更新のまま）
 - 2026-12-15号: `issues/issue-2026-12-15.html`（12件。`validate_issue.py` PASS。PR #11 を main にマージ、commit 950d39d。前9件ははてな6・日経2・定点1。気になるキーワードは OCR（短歌の文字起こし Qiita 16 LGTM、AI-OCRの夢と現実 Qiita 15 LGTM）と図面読み取り（エクサテック、はてな 0）。Radar差分は追加0・移動0・削除0。Gartnerは2026年11月5日更新のまま）
 - 2026-12-14号: `issues/issue-2026-12-14.html`（12件。`validate_issue.py` PASS。PR #10 を main にマージ、commit 62f5abb。前9件ははてな6・日経2・定点1。気になるキーワードは OCR（手書き26モデル比較 はてな 237、iPhoneショートカット はてな 408）と図面読み取り（Graph RAG はてな 3）。Radar差分は追加0・移動0・削除0。Gartnerは2026年11月5日更新のまま）
@@ -66,6 +66,8 @@
 - **Fact**: 2026-12-16 号はローカルで一覧12件、`#interest`、配色キー `knowledge-work-news-theme` の切り替えが詳細01まで残り、一覧へ戻るとダークのまま、詳細01の元記事リンク、詳細12の元記事リンク、幅390pxと1280pxで横あふれなしを確認した
 - **Fact**: 2026-12-16 号は commit 4e3857b が Pages `built`（2026-12-15T22:12:42Z）で、一覧・詳細01・詳細12とアーカイブは HTTP 200
 - **Fact**: 2026-12-17 の日経2本（病院の現場AI、SaaSの死）は、取得時点で冒頭以外が有料会員限定だった。病院はバーティカルAIの導入例まで、SaaSの死は2026年2月に話題化した経緯と、大手が当初から否定していたところまでが無料範囲だった
+- **Fact**: 2026-12-17 号はローカルで一覧12件、`#interest`、配色キー `knowledge-work-news-theme` の切り替えが詳細01まで残り、一覧へ戻るとダークのまま、詳細01の元記事リンク、詳細12の元記事リンク、幅390pxと1280pxで横あふれなしを確認した
+- **Fact**: 2026-12-17 号は commit fea29da が Pages `built`（2026-12-16T22:10:16Z）で、一覧・詳細01・詳細12とアーカイブは HTTP 200
 - **Fact**: Orono Tiny の記事は、全27モデル比較で Orono Tiny と GPT-6.1 Terra が速度とコストのパレート最適だった、と筆者が書いている。47MB、MIT、Mac M2 CPU で 1.83頁/秒は同記事の記載
 
 **5. 次の計画 (Next Steps)**
@@ -88,4 +90,4 @@
 - [x] 2026-12-14 号を `validate_issue.py` PASS のあと main にマージし、Pages の一覧・詳細 01・12 が HTTP 200 か確認する（commit 62f5abb、2026-12-13T22:14:55Z built）
 - [x] 2026-12-15 号を `validate_issue.py` PASS のあと main にマージし、Pages の一覧・詳細 01・12 が HTTP 200 か確認する（commit 950d39d、2026-12-14T22:16:34Z built）
 - [x] 2026-12-16 号を `validate_issue.py` PASS のあと main にマージし、Pages の一覧・詳細 01・12 が HTTP 200 か確認する（commit 4e3857b、2026-12-15T22:12:42Z built）
-- [ ] 2026-12-17 号を `validate_issue.py` PASS のあと main にマージし、Pages の一覧・詳細 01・12 が HTTP 200 か確認する
+- [x] 2026-12-17 号を `validate_issue.py` PASS のあと main にマージし、Pages の一覧・詳細 01・12 が HTTP 200 か確認する（commit fea29da、2026-12-16T22:10:16Z built）
