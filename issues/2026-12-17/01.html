@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>プログラミング経験ゼロの税理士がAIで業務ツール自作　待っていたのは月100時間の“保守地獄”　……一体何が起きた？｜詳細</title>
+<style>
+
+
+
+
+
+  :root {
+    --bg: #f3f6f4;
+    --bg-soft: #ffffff;
+    --surface: rgba(18, 42, 36, 0.04);
+    --surface-hover: rgba(18, 42, 36, 0.07);
+    --border: rgba(18, 42, 36, 0.12);
+    --text: #14201c;
+    --text-dim: #4a5c55;
+    --text-faint: #7a8c84;
+    --accent: #0f766e;
+    --ink-grad: linear-gradient(115deg, #0f766e 0%, #1a8f6a 48%, #c45c26 100%);
+  }
+  [data-theme="dark"] {
+    --bg: #0e1412;
+    --bg-soft: #151c19;
+    --surface: rgba(232, 244, 238, 0.05);
+    --surface-hover: rgba(232, 244, 238, 0.09);
+    --border: rgba(232, 244, 238, 0.12);
+    --text: #e8f0ec;
+    --text-dim: #a7b8b0;
+    --text-faint: #73857c;
+    --accent: #2dd4bf;
+    --ink-grad: linear-gradient(115deg, #2dd4bf 0%, #5eead4 45%, #f0a06a 100%);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background:
+      radial-gradient(900px 420px at 12% -10%, rgba(15, 118, 110, 0.14), transparent 55%),
+      var(--bg);
+    color: var(--text);
+    font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP",
+      -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    line-height: 1.8;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 0 24px; }
+  .top {
+    padding: 28px 0 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .back {
+    color: var(--text-dim);
+    text-decoration: none;
+    font-size: 0.9rem;
+  }
+  .back:hover { color: var(--text); }
+  .back::before { content: "← "; }
+  .theme-btn {
+    width: 36px; height: 36px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface);
+    color: var(--text-dim);
+    cursor: pointer;
+  }
+  article { padding: 28px 0 48px; }
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 14px;
+  }
+  .tag {
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 0.74rem;
+    font-weight: 600;
+  }
+  .tag[data-cat="service"] { background: rgba(15, 118, 110, 0.14); color: #0f766e; }
+  .tag[data-cat="core"] { background: rgba(196, 92, 38, 0.14); color: #b45309; }
+  .tag[data-cat="general"] { background: rgba(37, 99, 235, 0.12); color: #1d4ed8; }
+  .tag[data-cat="interest"] { background: rgba(71, 85, 105, 0.14); color: #334155; }
+  [data-theme="dark"] .tag[data-cat="service"] { color: #5eead4; background: rgba(45, 212, 191, 0.14); }
+  [data-theme="dark"] .tag[data-cat="core"] { color: #f0a06a; background: rgba(240, 160, 106, 0.14); }
+  [data-theme="dark"] .tag[data-cat="general"] { color: #93c5fd; background: rgba(96, 165, 250, 0.14); }
+  [data-theme="dark"] .tag[data-cat="interest"] { color: #cbd5e1; background: rgba(148, 163, 184, 0.16); }
+  .pop, .source-label { font-size: 0.8rem; color: var(--text-faint); }
+  h1 {
+    margin: 0 0 18px;
+    font-size: clamp(1.4rem, 3.5vw, 1.9rem);
+    line-height: 1.4;
+    letter-spacing: -0.02em;
+  }
+  .body {
+    margin: 0 0 28px;
+    color: var(--text-dim);
+    font-size: 1rem;
+  }
+  .body p { margin: 0 0 1em; }
+  .cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 12px 18px;
+    border-radius: 10px;
+    background: var(--accent);
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+  .cta:hover { filter: brightness(1.05); }
+  footer {
+    padding: 0 0 40px;
+    color: var(--text-faint);
+    font-size: 0.82rem;
+  }
+
+
+
+
+
+</style>
+</head>
+<body data-theme="light">
+  <div class="wrap top">
+    <a class="back" href="../issue-2026-12-17.html">一覧へ戻る</a>
+    <button class="theme-btn" id="theme-toggle" aria-label="配色を切り替える">◐</button>
+  </div>
+  <article class="wrap">
+        <div class="meta">
+      <span class="tag" data-cat="service">効率化サービス</span>
+      <span class="pop">はてな 275 users</span>
+      <span class="source-label">はてな</span>
+    </div>
+    <h1>プログラミング経験ゼロの税理士がAIで業務ツール自作　待っていたのは月100時間の“保守地獄”　……一体何が起きた？</h1>
+    <div class="body">
+      <p>梅林日奈子、ITmedia、2026年12月16日12時01分の記事。はてなブックマークは取得時点で275 users。本文は2ページ。</p>
+      <p>プログラミング未経験の鈴木税務経営事務所（名古屋市）の鈴木昌道代表が、Claude Codeで通帳や領収書から仕訳データを作るシステムを約1カ月で自作した、と記事は書く。資料の読み取りはGeminiが担い、職員が確認・承認すると会計ソフト用の仕訳データを出す。</p>
+      <p>着手は2026年5月末ごろ。約1カ月後の6月末に「9割完成した状態」で職員に公開した。きっかけは職員の退職宣言で、採用を続けても人手不足が解消しなかったことだ、と本人は振り返る。それまでのAI利用はチャットでの質問や、PDFのCSV変換が中心だった、ともある。</p>
+      <p>転機は、録音ファイルをフォルダに入れると文字起こしがNotionに保存される仕組みをClaude Codeで動かせたことだ、と記事は書く。既存の自動仕訳は、通帳や領収書を先にCSVへ変換する作業が負担だった、ともある。</p>
+      <p>重視したのは、職員が仕訳の根拠を説明できることだ。「AIがやりました」では税務調査の説明にならない、と鈴木氏。出力の前に、職員が必ず目視で確認し、必要なら修正して承認する仕組みにした、と記事は書く。</p>
+      <p>2ページ目では、7月の保守対応の一覧に、6月25日〜7月20日の分だけで「エラー84件」「改善要望65件」「Claudeの誤った説明や指示違反など38件」とあった、と書く。7月には修正や改善に約100時間を費やしたと鈴木氏はみている。1ページ目は、7月だけで変更履歴が81本に上った、とも書く。</p>
+      <p>不具合の例として、傾ける必要のない通帳画像を約15度傾けたこと、領収書の金額欄まで切り取ったこと、同額のETCを重複とみなして外したこと、確認シートではなくごみ箱のシートを更新し続けたことを挙げる。Gemini側の混雑で読み取りが止まったときは、急ぎの資料だけ直接依頼し、ほかはバッチ処理に回した、とある。</p>
+    </div>
+    <a class="cta" href="https://www.itmedia.co.jp/news/article/2612/16/2000004051/" target="_blank" rel="noopener">元記事を開く ↗</a>
+  </article>
+  <footer class="wrap">2026年12月17日時点の要約です。数値・主張は出典をご確認ください。</footer>
+<script>
+  const body = document.body;
+  const toggle = document.getElementById('theme-toggle');
+  const KEY = 'knowledge-work-news-theme';
+  const saved = localStorage.getItem(KEY);
+  if (saved) body.dataset.theme = saved;
+  toggle.addEventListener('click', () => {
+    const next = body.dataset.theme === 'dark' ? 'light' : 'dark';
+    body.dataset.theme = next;
+    localStorage.setItem(KEY, next);
+  });
+</script>
+</body>
+</html>
