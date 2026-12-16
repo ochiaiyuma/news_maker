@@ -8,6 +8,7 @@
 **2. 現在のベストスコア (Current Best State)**
 - 公開サイト: https://ochiaiyuma.github.io/news_maker/ （GitHub Pages・built 確認済み）
 - 公開済み最新号: https://ochiaiyuma.github.io/news_maker/issues/issue-2026-12-16.html （Pages status `built`、commit 4e3857b、2026-12-15T22:12:42Z。一覧・詳細 01・12 とアーカイブは HTTP 200）
+- 2026-12-17号: `issues/issue-2026-12-17.html`（12件。前9件ははてな6・日経2・定点1。気になるキーワードは OCR（新聞OCR はてな 73、Orono Tiny はてな 2）と図面読み取り（VibeBB Qiita 1 LGTM）。Radar差分は追加0・移動0・削除0。Gartnerは2026年11月5日更新のまま。Pages 確認はマージ後）
 - 2026-12-16号: `issues/issue-2026-12-16.html`（12件。`validate_issue.py` PASS。PR #12 を main にマージ、commit 4e3857b。前9件ははてな5・日経3・定点1。気になるキーワードは OCR（Sans AI はてな 24、Textract Qiita 30 LGTM）と図面読み取り（CAD図面PDF Qiita 4 LGTM）。Radar差分は追加0・移動0・削除0。Gartnerは2026年11月5日更新のまま）
 - 2026-12-15号: `issues/issue-2026-12-15.html`（12件。`validate_issue.py` PASS。PR #11 を main にマージ、commit 950d39d。前9件ははてな6・日経2・定点1。気になるキーワードは OCR（短歌の文字起こし Qiita 16 LGTM、AI-OCRの夢と現実 Qiita 15 LGTM）と図面読み取り（エクサテック、はてな 0）。Radar差分は追加0・移動0・削除0。Gartnerは2026年11月5日更新のまま）
 - 2026-12-14号: `issues/issue-2026-12-14.html`（12件。`validate_issue.py` PASS。PR #10 を main にマージ、commit 62f5abb。前9件ははてな6・日経2・定点1。気になるキーワードは OCR（手書き26モデル比較 はてな 237、iPhoneショートカット はてな 408）と図面読み取り（Graph RAG はてな 3）。Radar差分は追加0・移動0・削除0。Gartnerは2026年11月5日更新のまま）
@@ -23,6 +24,7 @@
 - Automation プロンプト: `ops/AUTOMATION_PROMPT.md`（PR 後に main マージまで指示）
 
 **3. これまでの実験記録 (Completed Steps & Observations)**
+- [2026/12/17] JST 2026-12-17 号を作成。Radar 差分は追加0・移動0・削除0（比較先 snapshot-20261216、blip 117）。Gartner ページは 2026年11月5日更新のまま、10トレンドは保存と一致。前9件ははてな6（記帳ツールの保守 275、まつもとの開発ループ 428、Gemini Decision 2 13、E2Eの整備 45、今すぐLean 140、MuseのWindows版 169）・日経2（病院の現場AI、SaaSの死。はてなはいずれも 0。冒頭以外は有料会員限定）・定点1（PromptからHarnessへ Qiita 32 LGTM。今日のホットエントリー外）。Decision models は当日のはてなプールと Radar の Assess 項目が一致。気になるキーワードは OCR（過去新聞のOCR はてな 73、Orono Tiny はてな 2）と図面読み取り（VibeBB Qiita 1 LGTM / はてな 0）。給湯器、不正アクセス、脆弱性、個人情報漏洩、証明書失効、ドローン、攻撃記事は除外。Software Factory の Speaker Deck はスライド本文が取れず不採用
 - [2026/12/16] JST 2026-12-16 号を作成。Radar 差分は追加0・移動0・削除0（比較先 snapshot-20261215、blip 117）。Gartner ページは 2026年11月5日更新のまま、10トレンドは保存と一致。前9件ははてな5（Gmailの他社AI接続 70、Sakana Code 14、Software Factory 133、Leanをやめる 65、形式的意味論 69）・日経3（Excelのスキル、伊賀市の黒塗り、AIO第3回。はてなはいずれも 0。手順や3つの工夫の中身は会員向け）・定点1（コンテキスト腐敗、はてな 24。今日のホットエントリー外）。ハーネスとファクトリーは当日のはてなプールと一致。気になるキーワードは OCR（Sans AI はてな 24、Textract Qiita 30 LGTM / はてな 2）と図面読み取り（CAD図面のPDF、Qiita 4 LGTM / はてな 0）。情報漏えい、脆弱性、不正アクセス、証明書失効、スマートディスプレイ、改札、QUOカードは除外。`validate_issue.py` PASS。ローカルで一覧12件、`#interest`、配色キーの切り替えが詳細01まで残り、一覧へ戻るとダークのまま、詳細01と詳細12の元記事リンク、幅390pxと1280pxで横あふれなしを確認した
 - [2026/12/15] JST 2026-12-15 号を作成。Radar 差分は追加0・移動0・削除0（比較先 snapshot-20261214、blip 117）。Gartner ページは 2026年11月5日更新のまま、10トレンドは保存と一致。前9件ははてな6（GoogleドライブのHTML公開 180、Paco 21、フロントエンドの専門性 51、速く届ける 32、GPT-6.3 Astra 518、アンソロピックCEO 233）・日経2（AIO第2回、アクセンチュアの伸ばす調査。はてなはいずれも 0。冒頭以外は会員向け）・定点1（ハーネスの定義 Qiita 108 LGTM / はてな 26）。気になるキーワードは OCR（短歌 Qiita 16 LGTM / はてな 2、AI-OCRの夢と現実 Qiita 15 LGTM）と図面読み取り（エクサテック、はてな 0）。不正アクセス、証明書失効、脆弱性、5G、スマートグラス、量子、ロボット、サイバー攻撃は除外。`validate_issue.py` PASS。ローカルで一覧12件、`#interest`、配色キーの切り替えが詳細01まで残り、詳細01の元記事リンク、一覧へ戻る、詳細12の元記事リンク、幅390pxと1280pxで横あふれなしを確認した
 - [2026/12/14] JST 2026-12-14 号を作成。`validate_issue.py` PASS。Radar 差分は追加0・移動0・削除0（比較先 snapshot-20261213、blip 117）。Gartner ページは 2026年11月5日更新のまま、10トレンドは保存と一致。前9件ははてな6（Claudeの使い方 352、AIキャッチアップ会 169、リグレッション自動化 66、Alloy/TLA+/Dafny/Lean 92、Obsidian Linter 132、.web 56）・日経2（AIO入門、データ移行の手切れ金。はてなはいずれも 0。冒頭以外は会員向け）・定点1（データとコンテキスト Qiita 17 LGTM）。気になるキーワードは OCR（手書き26モデル はてな 237、iPhoneショートカット はてな 408）と図面読み取り（アーキテクチャ図の Graph RAG はてな 3）。証明書失効・不正アクセス・PQC・Wantedly・情報漏洩・ドローン・量子・工作機械は除外。ローカルで一覧12件、`#interest`、配色キーの切り替えが詳細01まで残り、詳細01の元記事リンク、一覧へ戻る、詳細12の元記事リンク、幅390pxと1280pxで横あふれなしを確認した
@@ -63,6 +65,8 @@
 - **Fact**: 2026-12-16 の日経3本（Excelのスキル、伊賀市の黒塗り、AIO第3回）は、取得時点で冒頭以外が会員向けだった。Excelはスキル保存の手順、伊賀市は有料会員限定の続き、AIO第3回は3つの工夫の列挙が無料範囲になかった。伊賀市の冒頭は、作業時間の半減を見込む一方、人の判断が欠かせず定量化は難しい、と書いている
 - **Fact**: 2026-12-16 号はローカルで一覧12件、`#interest`、配色キー `knowledge-work-news-theme` の切り替えが詳細01まで残り、一覧へ戻るとダークのまま、詳細01の元記事リンク、詳細12の元記事リンク、幅390pxと1280pxで横あふれなしを確認した
 - **Fact**: 2026-12-16 号は commit 4e3857b が Pages `built`（2026-12-15T22:12:42Z）で、一覧・詳細01・詳細12とアーカイブは HTTP 200
+- **Fact**: 2026-12-17 の日経2本（病院の現場AI、SaaSの死）は、取得時点で冒頭以外が有料会員限定だった。病院はバーティカルAIの導入例まで、SaaSの死は2026年2月に話題化した経緯と、大手が当初から否定していたところまでが無料範囲だった
+- **Fact**: Orono Tiny の記事は、全27モデル比較で Orono Tiny と GPT-6.1 Terra が速度とコストのパレート最適だった、と筆者が書いている。47MB、MIT、Mac M2 CPU で 1.83頁/秒は同記事の記載
 
 **5. 次の計画 (Next Steps)**
 - [x] 情報源の使い方を変更（日次は系統別・偏り防止、定点は変化重点＋Qiitaいいね探索）
@@ -84,3 +88,4 @@
 - [x] 2026-12-14 号を `validate_issue.py` PASS のあと main にマージし、Pages の一覧・詳細 01・12 が HTTP 200 か確認する（commit 62f5abb、2026-12-13T22:14:55Z built）
 - [x] 2026-12-15 号を `validate_issue.py` PASS のあと main にマージし、Pages の一覧・詳細 01・12 が HTTP 200 か確認する（commit 950d39d、2026-12-14T22:16:34Z built）
 - [x] 2026-12-16 号を `validate_issue.py` PASS のあと main にマージし、Pages の一覧・詳細 01・12 が HTTP 200 か確認する（commit 4e3857b、2026-12-15T22:12:42Z built）
+- [ ] 2026-12-17 号を `validate_issue.py` PASS のあと main にマージし、Pages の一覧・詳細 01・12 が HTTP 200 か確認する
