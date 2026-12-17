@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ニュース — アーカイブ</title>
-<meta name="description" content="効率化サービス・根幹技術・汎用技術のニュースまとめ一覧。">
+<meta name="description" content="ニュースまとめのアーカイブ。過去号をキーワード検索できます。">
 <style>
   :root {
     --bg: #f3f6f4;
@@ -112,11 +112,122 @@
   }
   .theme-btn:hover { color: var(--text); background: var(--surface-hover); }
 
+  .search-panel {
+    padding: 28px 0 0;
+  }
+  .search-box {
+    display: flex;
+    gap: 10px;
+    align-items: stretch;
+  }
+  .search-box input {
+    flex: 1;
+    min-width: 0;
+    padding: 14px 16px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--bg-soft);
+    color: var(--text);
+    font: inherit;
+    font-size: 1rem;
+  }
+  .search-box input:focus {
+    outline: 2px solid color-mix(in srgb, var(--accent) 45%, transparent);
+    outline-offset: 1px;
+    border-color: color-mix(in srgb, var(--accent) 50%, transparent);
+  }
+  .search-box button {
+    padding: 0 18px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--accent);
+    color: #fff;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    white-space:nowrap;
+  }
+  .search-box button.secondary {
+    background: var(--surface);
+    color: var(--text-dim);
+  }
+  .search-hint {
+    margin: 10px 0 0;
+    font-size: 0.82rem;
+    color: var(--text-faint);
+  }
+  .search-meta {
+    margin: 18px 0 0;
+    font-size: 0.85rem;
+    color: var(--text-dim);
+  }
+  .search-results {
+    display: none;
+    grid-gap: 12px;
+    padding: 16px 0 56px;
+  }
+  .search-results.active { display: grid; }
+  .search-hit {
+    display: block;
+    padding: 18px 20px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--bg-soft);
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .search-hit:hover {
+    transform: translateY(-2px);
+    border-color: color-mix(in srgb, var(--accent) 40%, transparent);
+    box-shadow: var(--shadow);
+  }
+  .search-hit-top {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+  .search-hit .tag {
+    padding: 3px 9px;
+    border-radius: 6px;
+    font-size: 0.72rem;
+    font-weight: 600;
+  }
+  .search-hit .tag[data-cat="service"] { background: rgba(15,118,110,0.14); color: #0f766e; }
+  .search-hit .tag[data-cat="core"] { background: rgba(196,92,38,0.14); color: #b45309; }
+  .search-hit .tag[data-cat="general"] { background: rgba(37,99,235,0.12); color: #1d4ed8; }
+  .search-hit .tag[data-cat="interest"] { background: rgba(71,85,105,0.14); color: #334155; }
+  [data-theme="dark"] .search-hit .tag[data-cat="service"] { color:#5eead4; background:rgba(45,212,191,0.14); }
+  [data-theme="dark"] .search-hit .tag[data-cat="core"] { color:#f0a06a; background:rgba(240,160,106,0.14); }
+  [data-theme="dark"] .search-hit .tag[data-cat="general"] { color:#93c5fd; background:rgba(96,165,250,0.14); }
+  [data-theme="dark"] .search-hit .tag[data-cat="interest"] { color:#cbd5e1; background:rgba(148,163,184,0.16); }
+  .search-hit .date, .search-hit .pop {
+    font-size: 0.78rem;
+    color: var(--text-faint);
+  }
+  .search-hit h3 {
+    margin: 0 0 6px;
+    font-size: 1.05rem;
+    line-height: 1.45;
+  }
+  .search-hit p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--text-dim);
+  }
+  .search-empty {
+    padding: 28px 8px;
+    color: var(--text-dim);
+    font-size: 0.95rem;
+  }
   .list {
     display: grid;
     gap: 12px;
     padding: 36px 0 56px;
   }
+  .list.is-hidden { display: none; }
 
   .entry {
     display: block;
@@ -198,7 +309,17 @@
 </header>
 
 <main class="wrap">
-  <div class="list">
+  <section class="search-panel" aria-label="過去ニュース検索">
+    <form class="search-box" id="search-form" role="search">
+      <input id="search-input" type="search" name="q" placeholder="キーワードで過去のニュースを検索" autocomplete="off" enterkeyhint="search">
+      <button type="submit">検索</button>
+      <button type="button" class="secondary" id="search-clear" hidden>クリア</button>
+    </form>
+    <p class="search-hint">タイトル・概要・分野・日付を横断検索します（例: OCR、ハーネス、図面）。</p>
+    <p class="search-meta" id="search-meta" hidden></p>
+  </section>
+  <div class="search-results" id="search-results" aria-live="polite"></div>
+  <div class="list" id="archive-list">
     <!-- 新しい号を先頭に追加 -->
     <a class="entry" href="issues/issue-2026-12-18.html">
       <span class="entry-date">2026-12-18</span>
@@ -391,6 +512,139 @@
     body.dataset.theme = next;
     localStorage.setItem(THEME_KEY, next);
   });
+
+  const form = document.getElementById('search-form');
+  const input = document.getElementById('search-input');
+  const clearBtn = document.getElementById('search-clear');
+  const resultsEl = document.getElementById('search-results');
+  const metaEl = document.getElementById('search-meta');
+  const archiveEl = document.getElementById('archive-list');
+  let searchItems = null;
+  let searchError = '';
+
+  function escapeHtml(s) {
+    return String(s)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  async function loadIndex() {
+    if (searchItems) return searchItems;
+    try {
+      const res = await fetch('search-index.json', { cache: 'no-cache' });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const data = await res.json();
+      searchItems = Array.isArray(data.items) ? data.items : [];
+      searchError = '';
+      return searchItems;
+    } catch (e) {
+      searchItems = [];
+      searchError = '検索インデックスを読めませんでした。';
+      return searchItems;
+    }
+  }
+
+  function tokensOf(q) {
+    return q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  }
+
+  function scoreItem(item, tokens) {
+    const hay = item.text || [
+      item.date, item.cat_label, item.title, item.pop, item.source, item.summary
+    ].join(' ').toLowerCase();
+    let score = 0;
+    for (const t of tokens) {
+      if (!hay.includes(t)) return -1;
+      if ((item.title || '').toLowerCase().includes(t)) score += 8;
+      if ((item.summary || '').toLowerCase().includes(t)) score += 3;
+      if ((item.cat_label || '').toLowerCase().includes(t)) score += 2;
+      if ((item.date || '').includes(t)) score += 2;
+      score += 1;
+    }
+    return score;
+  }
+
+  function renderResults(query, hits) {
+    const q = query.trim();
+    if (!q) {
+      resultsEl.classList.remove('active');
+      resultsEl.innerHTML = '';
+      metaEl.hidden = true;
+      clearBtn.hidden = true;
+      archiveEl.classList.remove('is-hidden');
+      return;
+    }
+    archiveEl.classList.add('is-hidden');
+    clearBtn.hidden = false;
+    metaEl.hidden = false;
+    resultsEl.classList.add('active');
+    if (searchError) {
+      metaEl.textContent = searchError;
+      resultsEl.innerHTML = '<p class="search-empty">' + escapeHtml(searchError) + '</p>';
+      return;
+    }
+    metaEl.textContent = hits.length + '件ヒット（「' + q + '」）';
+    if (!hits.length) {
+      resultsEl.innerHTML = '<p class="search-empty">該当する過去ニュースはありませんでした。</p>';
+      return;
+    }
+    resultsEl.innerHTML = hits.map((it) => {
+      return (
+        '<a class="search-hit" href="' + escapeHtml(it.href) + '">' +
+          '<div class="search-hit-top">' +
+            '<span class="tag" data-cat="' + escapeHtml(it.cat || '') + '">' + escapeHtml(it.cat_label || '') + '</span>' +
+            '<span class="date">' + escapeHtml(it.date || '') + '</span>' +
+            '<span class="pop">' + escapeHtml(it.pop || '—') + '</span>' +
+          '</div>' +
+          '<h3>' + escapeHtml(it.title || '') + '</h3>' +
+          '<p>' + escapeHtml(it.summary || '') + '</p>' +
+        '</a>'
+      );
+    }).join('');
+  }
+
+  async function runSearch(query) {
+    const items = await loadIndex();
+    const tokens = tokensOf(query);
+    if (!tokens.length) {
+      renderResults('', []);
+      return;
+    }
+    const scored = [];
+    for (const it of items) {
+      const s = scoreItem(it, tokens);
+      if (s >= 0) scored.push({ s, it });
+    }
+    scored.sort((a, b) => b.s - a.s || (b.it.date || '').localeCompare(a.it.date || ''));
+    renderResults(query, scored.map((x) => x.it));
+  }
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const q = input.value;
+    const url = new URL(location.href);
+    if (q.trim()) url.searchParams.set('q', q.trim());
+    else url.searchParams.delete('q');
+    history.replaceState(null, '', url);
+    runSearch(q);
+  });
+
+  clearBtn.addEventListener('click', () => {
+    input.value = '';
+    const url = new URL(location.href);
+    url.searchParams.delete('q');
+    history.replaceState(null, '', url);
+    renderResults('', []);
+    input.focus();
+  });
+
+  const initialQ = new URL(location.href).searchParams.get('q') || '';
+  if (initialQ) {
+    input.value = initialQ;
+    runSearch(initialQ);
+  }
 </script>
 
 </body>

@@ -8,7 +8,8 @@
 
 | パス | 役割 |
 | --- | --- |
-| `index.html` | アーカイブ一覧 |
+| `index.html` | アーカイブ一覧＋**過去ニュース検索** |
+| `search-index.json` | 検索用インデックス（詳細ページから生成） |
 | `templates/issue.html` | 号の**一覧**雛形（分野×3件、タイトル＋概要） |
 | `templates/detail.html` | **詳細**雛形 |
 | `issues/issue-YYYY-MM-DD.html` | 号の一覧ページ |
@@ -18,6 +19,7 @@
 | `sources/interest-keywords.md` | **気になるキーワード**一覧（増減はこのファイル） |
 | `scripts/update_radar.py` | Radar 取得・保存・差分 |
 | `scripts/validate_issue.py` | 号の構成チェック（一覧・詳細12・index） |
+| `scripts/build_search_index.py` | `search-index.json` を再生成 |
 | `ops/AUTOMATION_PROMPT.md` | 日次 Automation 用プロンプト |
 | `ops/AFTER_GITHUB.md` | GitHub 接続後の残手順 |
 
@@ -119,8 +121,9 @@ python3 scripts/update_radar.py
 8. 直近号または `templates/` の CSS/JS を流用し、`issues/issue-YYYY-MM-DD.html` と `issues/YYYY-MM-DD/01.html`〜`12.html` を作成（`interest` 用のタグ色を含める）。
 9. 一覧の各行は詳細ページへのリンク。詳細に元記事リンク（CTA）。ツールバーに `#interest` チップを置く。
 10. `index.html` の先頭に当日分を追加。
-11. `python3 scripts/validate_issue.py YYYY-MM-DD` で構成チェック。失敗なら直す。
-12. 必要なら `runs/agent_log/RESEARCH_LOG.md` を更新。PR 本文に「はてなN／日経N／定点／気になるキーワード（語一覧）・Radar差分」を書く。
+11. `python3 scripts/build_search_index.py` で `search-index.json` を更新（アーカイブ検索用）。
+12. `python3 scripts/validate_issue.py YYYY-MM-DD` で構成チェック。失敗なら直す。
+13. 必要なら `runs/agent_log/RESEARCH_LOG.md` を更新。PR 本文に「はてなN／日経N／定点／気になるキーワード（語一覧）・Radar差分」を書く。
 
 ### URL・事実の扱い（必須）
 

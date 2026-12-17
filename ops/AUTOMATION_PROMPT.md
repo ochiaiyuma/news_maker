@@ -31,9 +31,10 @@ GitHub 接続後、[cursor.com/automations](https://cursor.com/automations) の 
    - `issues/YYYY-MM-DD/01.html`〜`12.html`
    - `index.html` の先頭に当日エントリ
    - 必要なら `runs/agent_log/RESEARCH_LOG.md` を更新
-10. 元記事 URL は推測しない。HTTP で実測し、タイトルが一致したものだけ使う。人気指標（はてな users／Qiita LGTM 等）を `pop` に書く。
-11. `python3 scripts/validate_issue.py YYYY-MM-DD` を実行し、失敗なら修正して再実行する。
-12. 外部 CDN・Web フォントは使わない。テーマキーは `knowledge-work-news-theme`。
+10. `python3 scripts/build_search_index.py` で `search-index.json` を更新する（過去ニュース検索用）。
+11. 元記事 URL は推測しない。HTTP で実測し、タイトルが一致したものだけ使う。人気指標（はてな users／Qiita LGTM 等）を `pop` に書く。
+12. `python3 scripts/validate_issue.py YYYY-MM-DD` を実行し、失敗なら修正して再実行する。
+13. 外部 CDN・Web フォントは使わない。テーマキーは `knowledge-work-news-theme`。
 
 ## 成果物の出し方
 

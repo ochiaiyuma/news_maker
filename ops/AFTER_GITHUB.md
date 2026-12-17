@@ -4,9 +4,10 @@
 
 公開サイト（GitHub Pages）:
 
-- **アーカイブ**: https://ochiaiyuma.github.io/news_maker/
-- **最新号の例（2026-12-04）**: https://ochiaiyuma.github.io/news_maker/issues/issue-2026-12-04.html
+- **アーカイブ（検索あり）**: https://ochiaiyuma.github.io/news_maker/
+- **最新号の例**: https://ochiaiyuma.github.io/news_maker/issues/issue-2026-12-18.html
 
+アーカイブ上部の検索欄で、過去号のタイトル・概要を横断検索できます。  
 Safari で上記を開き、ホーム画面に追加するとアプリのように使えます。  
 `main` にマージされた内容が数分以内に反映されます。
 
