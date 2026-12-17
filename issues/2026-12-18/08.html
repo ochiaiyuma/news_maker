@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>⚡これ 1 本で追いつく⚡ ローカル LLM 入門＆現在地（2026 冬） - 基礎用語から Strata・グラボ高騰・自宅実測まで🚀｜詳細</title>
+<style>
+
+
+
+
+
+  :root {
+    --bg: #f3f6f4;
+    --bg-soft: #ffffff;
+    --surface: rgba(18, 42, 36, 0.04);
+    --surface-hover: rgba(18, 42, 36, 0.07);
+    --border: rgba(18, 42, 36, 0.12);
+    --text: #14201c;
+    --text-dim: #4a5c55;
+    --text-faint: #7a8c84;
+    --accent: #0f766e;
+    --ink-grad: linear-gradient(115deg, #0f766e 0%, #1a8f6a 48%, #c45c26 100%);
+  }
+  [data-theme="dark"] {
+    --bg: #0e1412;
+    --bg-soft: #151c19;
+    --surface: rgba(232, 244, 238, 0.05);
+    --surface-hover: rgba(232, 244, 238, 0.09);
+    --border: rgba(232, 244, 238, 0.12);
+    --text: #e8f0ec;
+    --text-dim: #a7b8b0;
+    --text-faint: #73857c;
+    --accent: #2dd4bf;
+    --ink-grad: linear-gradient(115deg, #2dd4bf 0%, #5eead4 45%, #f0a06a 100%);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background:
+      radial-gradient(900px 420px at 12% -10%, rgba(15, 118, 110, 0.14), transparent 55%),
+      var(--bg);
+    color: var(--text);
+    font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP",
+      -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    line-height: 1.8;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 0 24px; }
+  .top {
+    padding: 28px 0 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .back {
+    color: var(--text-dim);
+    text-decoration: none;
+    font-size: 0.9rem;
+  }
+  .back:hover { color: var(--text); }
+  .back::before { content: "← "; }
+  .theme-btn {
+    width: 36px; height: 36px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface);
+    color: var(--text-dim);
+    cursor: pointer;
+  }
+  article { padding: 28px 0 48px; }
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 14px;
+  }
+  .tag {
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 0.74rem;
+    font-weight: 600;
+  }
+  .tag[data-cat="service"] { background: rgba(15, 118, 110, 0.14); color: #0f766e; }
+  .tag[data-cat="core"] { background: rgba(196, 92, 38, 0.14); color: #b45309; }
+  .tag[data-cat="general"] { background: rgba(37, 99, 235, 0.12); color: #1d4ed8; }
+  .tag[data-cat="interest"] { background: rgba(71, 85, 105, 0.14); color: #334155; }
+  [data-theme="dark"] .tag[data-cat="service"] { color: #5eead4; background: rgba(45, 212, 191, 0.14); }
+  [data-theme="dark"] .tag[data-cat="core"] { color: #f0a06a; background: rgba(240, 160, 106, 0.14); }
+  [data-theme="dark"] .tag[data-cat="general"] { color: #93c5fd; background: rgba(96, 165, 250, 0.14); }
+  [data-theme="dark"] .tag[data-cat="interest"] { color: #cbd5e1; background: rgba(148, 163, 184, 0.16); }
+  .pop, .source-label { font-size: 0.8rem; color: var(--text-faint); }
+  h1 {
+    margin: 0 0 18px;
+    font-size: clamp(1.4rem, 3.5vw, 1.9rem);
+    line-height: 1.4;
+    letter-spacing: -0.02em;
+  }
+  .body {
+    margin: 0 0 28px;
+    color: var(--text-dim);
+    font-size: 1rem;
+  }
+  .body p { margin: 0 0 1em; }
+  .cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 12px 18px;
+    border-radius: 10px;
+    background: var(--accent);
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+  .cta:hover { filter: brightness(1.05); }
+  footer {
+    padding: 0 0 40px;
+    color: var(--text-faint);
+    font-size: 0.82rem;
+  }
+
+
+
+
+
+</style>
+</head>
+<body data-theme="light">
+  <div class="wrap top">
+    <a class="back" href="../issue-2026-12-18.html">一覧へ戻る</a>
+    <button class="theme-btn" id="theme-toggle" aria-label="配色を切り替える">◐</button>
+  </div>
+  <article class="wrap">
+        <div class="meta">
+      <span class="tag" data-cat="general">汎用技術</span>
+      <span class="pop">はてな 102 users</span>
+      <span class="source-label">はてな</span>
+    </div>
+    <h1>⚡これ 1 本で追いつく⚡ ローカル LLM 入門＆現在地（2026 冬） - 基礎用語から Strata・グラボ高騰・自宅実測まで🚀</h1>
+    <div class="body">
+      <p>やまぱん氏、Qiita。ローカル LLM Advent Calendar 2026の18日目。ページ表示はPosted 2026-12-16、Last updated 2026-12-17。本文は、2026年12月18日時点（初出は12月16日）の公開情報と自宅の検証ログに基づく、と筆者は書く。はてなブックマークは取得時点で102 users。Qiitaのいいねは取得時点で14。今日の人気エントリーに入っている。Radarの当日差分は追加0で、注目語のローカルモデルとハーネスに当たる。</p>
+      <p>ここ2〜3か月（2026年10〜12月）で、手元のPCや自宅サーバーで動かす大規模言語モデルの状況が大きく変わった、と筆者は置く。半年前や1年前は、VRAMから少しでもモデルが溢れると一気に遅くなり、コーディングエージェントや長文の業務処理には厳しい場面が多かった、と書く。</p>
+      <p>呼び出し側では、2025年末発のOpenClawに続き、DeepSeek Harness、Hermes Agent、OpenCode、PiなどのMITライセンスのOSSハーネスが広がった、と整理する。Codex CLIやClaude CodeとのAPIの違いを吸収し、VRAMの入れ替えをするために、LiteLLMやllama-swapなどのプロキシを挟む構成も定着している、とある。推論基盤では、llama.cppに加え、Strata v0.2.32や派生のBasalt v0.8.0、PolyStrata、Project Mayaが広がった、とTL;DRにある。</p>
+      <p>筆者の自宅サーバー「AI Server 01」はRTX 5080とRTX 5060 Tiだ、と書く。条件を固定するため、少し前のStrata 0.1.55で測っている。96GBのRAMとRTX 5080で、128K入力のとき223.8 tok/s、100万トークンでも149.1 tok/sだった、とTL;DRにある。RAMを64GBに絞った構成でも、4K〜256Kの計18計測を完走し、経費精算エージェントに合格し、2GPU分割で512Kを完走できた、とも書く。全検証の完了後に別記事で詳報する予定だ、とある。</p>
+      <p>記事は、予算帯ごとのランタイムとモデルの早見表、用語、価格、公開ベンチマークを長く並べている。表の知能比較は各開発元の非量子化の公表スコアに基づく位置づけで、極端な低ビット化では実用精度が大きく崩れる、と筆者は注記する。右端の速度は、入力待ちを除いた単一リクエストのDecodeだ、とも書く。導入時は各リポジトリと販売店の最新ページを確認するよう、筆者は求めている。個々の価格やスコアは、記事内の条件とセットで読む必要がある。</p>
+    </div>
+    <a class="cta" href="https://qiita.com/aktsmm/items/3e3ae684c67fb701a778" target="_blank" rel="noopener">元記事を開く ↗</a>
+  </article>
+  <footer class="wrap">2026年12月18日時点の要約です。数値・主張は出典をご確認ください。</footer>
+<script>
+  const body = document.body;
+  const toggle = document.getElementById('theme-toggle');
+  const KEY = 'knowledge-work-news-theme';
+  const saved = localStorage.getItem(KEY);
+  if (saved) body.dataset.theme = saved;
+  toggle.addEventListener('click', () => {
+    const next = body.dataset.theme === 'dark' ? 'light' : 'dark';
+    body.dataset.theme = next;
+    localStorage.setItem(KEY, next);
+  });
+</script>
+</body>
+</html>
