@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ニュース｜2026年12月18日 一覧</title>
+<meta name="description" content="効率化・根幹・汎用を各3件、気になるキーワード（OCR・図面読み取り）を3件。2026年12月18日号。">
+<style>
+
+
+
+
+
+
+  :root {
+    --bg: #f3f6f4; --bg-soft: #ffffff; --surface: rgba(18, 42, 36, 0.04);
+    --surface-hover: rgba(18, 42, 36, 0.07); --border: rgba(18, 42, 36, 0.12);
+    --text: #14201c; --text-dim: #4a5c55; --text-faint: #7a8c84; --accent: #0f766e;
+    --shadow: 0 14px 36px rgba(20, 40, 32, 0.1);
+    --ink-grad: linear-gradient(115deg, #0f766e 0%, #1a8f6a 48%, #c45c26 100%);
+  }
+  [data-theme="dark"] {
+    --bg: #0e1412; --bg-soft: #151c19; --surface: rgba(232, 244, 238, 0.05);
+    --surface-hover: rgba(232, 244, 238, 0.09); --border: rgba(232, 244, 238, 0.12);
+    --text: #e8f0ec; --text-dim: #a7b8b0; --text-faint: #73857c; --accent: #2dd4bf;
+    --shadow: 0 14px 36px rgba(0,0,0,0.4);
+    --ink-grad: linear-gradient(115deg, #2dd4bf 0%, #5eead4 45%, #f0a06a 100%);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: radial-gradient(900px 420px at 12% -10%, rgba(15,118,110,0.14), transparent 55%), var(--bg);
+    color: var(--text);
+    font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    line-height: 1.8;
+  }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 24px; }
+  a { color: inherit; }
+
+  .hero { padding: 56px 0 28px; border-bottom: 1px solid var(--border); }
+  .hero-nav { display:flex; gap:12px; flex-wrap:wrap; align-items:center; margin-bottom:16px; }
+  .back { color: var(--text-dim); text-decoration:none; font-size:0.85rem; }
+  .back::before { content:"← "; }
+  .eyebrow { font-size:0.78rem; color: var(--text-dim); padding:6px 12px; border:1px solid var(--border); border-radius:999px; background:var(--surface); }
+  h1 { margin:0 0 10px; font-size:clamp(1.7rem,4vw,2.4rem); letter-spacing:-0.02em; }
+  h1 .grad { background:var(--ink-grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .lede { margin:0; color:var(--text-dim); max-width:620px; }
+  .toolbar { position:sticky; top:0; z-index:10; padding:12px 0; background:color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter:blur(12px); border-bottom:1px solid var(--border); }
+  .toolbar-inner { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+  .chip { padding:7px 14px; border:1px solid var(--border); border-radius:999px; background:transparent; color:var(--text-dim); font:inherit; font-size:0.86rem; cursor:pointer; text-decoration:none; }
+  .chip:hover { background:var(--surface-hover); color:var(--text); }
+  .theme-btn { margin-left:auto; width:38px; height:38px; border:1px solid var(--border); border-radius:10px; background:var(--surface); color:var(--text-dim); cursor:pointer; }
+  main { padding: 28px 0 20px; display:grid; gap: 28px; }
+  .field-title { margin:0 0 12px; font-size:1.15rem; display:flex; align-items:baseline; gap:10px; }
+  .field-title span { font-size:0.8rem; color:var(--text-faint); font-weight:500; }
+  .field-list { display:grid; gap:10px; }
+  .item { display:block; padding:18px 20px; border:1px solid var(--border); border-radius:14px; background:var(--bg-soft); text-decoration:none; transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease; }
+  .item:hover { transform:translateY(-2px); border-color:color-mix(in srgb, var(--accent) 40%, transparent); box-shadow:var(--shadow); }
+  .item-top { display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-bottom:8px; }
+  .tag { padding:4px 10px; border-radius:6px; font-size:0.72rem; font-weight:600; }
+  .tag[data-cat="service"] { background:rgba(15,118,110,0.14); color:#0f766e; }
+  .tag[data-cat="core"] { background:rgba(196,92,38,0.14); color:#b45309; }
+  .tag[data-cat="general"] { background:rgba(37,99,235,0.12); color:#1d4ed8; }
+  .tag[data-cat="interest"] { background:rgba(71,85,105,0.14); color:#334155; }
+  [data-theme="dark"] .tag[data-cat="service"] { color:#5eead4; background:rgba(45,212,191,0.14); }
+  [data-theme="dark"] .tag[data-cat="core"] { color:#f0a06a; background:rgba(240,160,106,0.14); }
+  [data-theme="dark"] .tag[data-cat="general"] { color:#93c5fd; background:rgba(96,165,250,0.14); }
+  [data-theme="dark"] .tag[data-cat="interest"] { color:#cbd5e1; background:rgba(148,163,184,0.16); }
+  .pop { font-size:0.78rem; color:var(--text-faint); }
+  .item-title { margin:0 0 6px; font-size:1.05rem; line-height:1.45; }
+  .item-summary { margin:0; color:var(--text-dim); font-size:0.92rem; }
+  footer { padding: 24px 0 48px; border-top:1px solid var(--border); color:var(--text-faint); font-size:0.82rem; }
+
+
+
+
+
+</style>
+</head>
+<body data-theme="light">
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-nav">
+      <a class="back" href="../index.html">アーカイブ</a>
+      <span class="eyebrow">2026年12月18日号・一覧</span>
+    </div>
+    <h1>ニュース<br><span class="grad">タイトルと概要</span></h1>
+    <p class="lede">はてな人気エントリーと日経クロステックを分けて拾った12月18日号。Radarの当日差分は追加0・移動0・削除0。Gartnerの公式ページは2026年11月5日更新のまま。デジタル庁のガイドブック、朝の改善PR、森永製菓の要員計画を載せた。気になるキーワードはOCRと図面読み取り。</p>
+  </div>
+</header>
+<div class="toolbar">
+  <div class="wrap toolbar-inner">
+    <a class="chip" href="#service">効率化サービス</a>
+    <a class="chip" href="#core">根幹技術</a>
+    <a class="chip" href="#general">汎用技術</a>
+    <a class="chip" href="#interest">気になるキーワード</a>
+    <button class="theme-btn" id="theme-toggle" aria-label="配色を切り替える">◐</button>
+  </div>
+</div>
+<main class="wrap">
+    <section class="field" id="service">
+      <h2 class="field-title">効率化サービス <span>3件</span></h2>
+      <div class="field-list">
+      <a class="item" href="2026-12-18/01.html">
+        <div class="item-top">
+          <span class="tag" data-cat="service">効率化サービス</span>
+          <span class="pop">はてな 316 users</span>
+        </div>
+        <h3 class="item-title">AIを活用した政府情報システム開発の実践的な指針「AI駆動開発実践ガイドブック」を公表します</h3>
+        <p class="item-summary">AIに開発作業の多くを担わせ、判断と責任は人間が負う。プロンプト例は22、チェックリストは5種類。方針は安全性優先、人間中心、品質志向、継続改善。</p>
+      </a>
+      <a class="item" href="2026-12-18/02.html">
+        <div class="item-top">
+          <span class="tag" data-cat="service">効率化サービス</span>
+          <span class="pop">はてな 82 users</span>
+        </div>
+        <h3 class="item-title">朝起きたら、Claude Code が改善 PR を作っている生活を半年続けてみた</h3>
+        <p class="item-summary">2026年6月から、平日の朝8時30分にClaude Codeが改善のPRを作る。12月2日までおよそ190本。9〜11月は性能改善が全体の8割を超えた。</p>
+      </a>
+      <a class="item" href="2026-12-18/03.html">
+        <div class="item-top">
+          <span class="tag" data-cat="service">効率化サービス</span>
+          <span class="pop">はてな 0 users</span>
+        </div>
+        <h3 class="item-title">森永製菓、要員計画システムを国内7工場に導入へ 属人化の排除狙う</h3>
+        <p class="item-summary">2027年1月にも、グループを含む7拠点の工場へ導入を完了する見込み。ベテランが立てていた要員計画をシステムに落とし、入力はExcelにした。冒頭以外は会員向け。</p>
+      </a>
+      </div>
+    </section>
+    <section class="field" id="core">
+      <h2 class="field-title">根幹技術 <span>3件</span></h2>
+      <div class="field-list">
+      <a class="item" href="2026-12-18/04.html">
+        <div class="item-top">
+          <span class="tag" data-cat="core">根幹技術</span>
+          <span class="pop">はてな 81 users</span>
+        </div>
+        <h3 class="item-title">Rethinking Claude Code best practices</h3>
+        <p class="item-summary">プラクティスの重心はプロンプトから、長時間セッションのセットアップへ移った、と書く。8月以降、auto modeが既定の権限モードになった。危険なコマンドの実験では、人が気づいたのは約14%だった。</p>
+      </a>
+      <a class="item" href="2026-12-18/05.html">
+        <div class="item-top">
+          <span class="tag" data-cat="core">根幹技術</span>
+          <span class="pop">はてな 53 users</span>
+        </div>
+        <h3 class="item-title">Software Factoryも形式検証も必要ありません</h3>
+        <p class="item-summary">開発ループを工場にする流れも、形式検証で正しさを保証する流れも、解こうとしている問題の設定がずれている、と筆者は書く。なくしていい摩擦と、残すべき摩擦を分ける。</p>
+      </a>
+      <a class="item" href="2026-12-18/06.html">
+        <div class="item-top">
+          <span class="tag" data-cat="core">根幹技術</span>
+          <span class="pop">はてな 0 users</span>
+        </div>
+        <h3 class="item-title">「ループ型」Transformerの論文数が急増、11月の注目論文</h3>
+        <p class="item-summary">ループ型を主題にした論文は、2026年1〜9月で280本。2024年は年間36本、2025年は86本だった、とサーベイを引く。モデル名にloopedを含む公開モデルは、6月末の41件から12月15日に514件。論文2本の中身は会員向け。</p>
+      </a>
+      </div>
+    </section>
+    <section class="field" id="general">
+      <h2 class="field-title">汎用技術 <span>3件</span></h2>
+      <div class="field-list">
+      <a class="item" href="2026-12-18/07.html">
+        <div class="item-top">
+          <span class="tag" data-cat="general">汎用技術</span>
+          <span class="pop">はてな 106 users</span>
+        </div>
+        <h3 class="item-title">Rex というターミナルが最高だった</h3>
+        <p class="item-summary">Ghosttyの作者たちのSuperlogicalが作る無料のターミナル。12月3日にiPhoneとiPadのアプリが1.0になった。サーバーと画面が分かれ、アプリを終了してもシェルは残る。</p>
+      </a>
+      <a class="item" href="2026-12-18/08.html">
+        <div class="item-top">
+          <span class="tag" data-cat="general">汎用技術</span>
+          <span class="pop">はてな 102 users</span>
+        </div>
+        <h3 class="item-title">⚡これ 1 本で追いつく⚡ ローカル LLM 入門＆現在地（2026 冬） - 基礎用語から Strata・グラボ高騰・自宅実測まで🚀</h3>
+        <p class="item-summary">筆者の計測では、96GBのメモリとRTX 5080、Strata 0.1.55で、128K入力が223.8 tok/s、100万トークンが149.1 tok/s。ハーネスとしてDeepSeek HarnessやOpenCode、Piを挙げる。</p>
+      </a>
+      <a class="item" href="2026-12-18/09.html">
+        <div class="item-top">
+          <span class="tag" data-cat="general">汎用技術</span>
+          <span class="pop">はてな 0 users</span>
+        </div>
+        <h3 class="item-title">国が23兆円の官民投資見込む現場AI、汎用AIと異なる3つの強み</h3>
+        <p class="item-summary">政府は2027年度から、特定業務に特化した現場AIを本格的に後押しする、と書く。2040年度までの官民投資は約23兆円。3つの強みの列挙は会員向け。</p>
+      </a>
+      </div>
+    </section>
+    <section class="field" id="interest">
+      <h2 class="field-title">気になるキーワード <span>3件</span></h2>
+      <div class="field-list">
+      <a class="item" href="2026-12-18/10.html">
+        <div class="item-top">
+          <span class="tag" data-cat="interest">気になるキーワード</span>
+          <span class="pop">Qiita 2 LGTM · OCR</span>
+        </div>
+        <h3 class="item-title">Ollama + ollama-ocrで、日本語の画像・PDFをローカルだけでOCRする手順</h3>
+        <p class="item-summary">手元のMacだけで、日本語の画像とPDFを文字にする手順。モデルはqwen2.5vl:7b。レシートでは、ライブラリ既定の前処理を切ると文字誤り率が0になった。</p>
+      </a>
+      <a class="item" href="2026-12-18/11.html">
+        <div class="item-top">
+          <span class="tag" data-cat="interest">気になるキーワード</span>
+          <span class="pop">はてな 2 users · 図面読み取り</span>
+        </div>
+        <h3 class="item-title">BIM作成が300から24時間に 独自の建設特化AIで設計～施工を一貫自動化「KKG ONE」：第11回 JAPAN BUILD TOKYO（1/2 ページ）</h3>
+        <p class="item-summary">KK Generationが建設DX展で見せたKKG ONE。資料では、BIM作成が300時間から24時間。2ページ目の比較では、IFC再現性スコアがカスタマイズ後96.3点、Claude Fable 5.2は28.2点。</p>
+      </a>
+      <a class="item" href="2026-12-18/12.html">
+        <div class="item-top">
+          <span class="tag" data-cat="interest">気になるキーワード</span>
+          <span class="pop">はてな 1 users · 図面読み取り</span>
+        </div>
+        <h3 class="item-title">DNP、AIで図面や熟練者の知識を整理・データ化する新機能</h3>
+        <p class="item-summary">DNPドキュメント構造化AIサービスに、図面や技術資料、熟練者の知識をデータ化する機能を12月17日から追加した。注釈や手書きも読む、と記事は書く。2028年度までに関連サービスを含め累計50億円を目指す。</p>
+      </a>
+      </div>
+    </section>
+</main>
+<footer class="wrap">
+  <p>本ページは2026年12月18日時点の要約です。詳細は各項目のページ、または元記事を確認してください。はてな users は同日取得のブックマーク件数、Qiita LGTM は同日取得のいいね件数です。</p>
+  <p>情報源: <a href="https://b.hatena.ne.jp/hotentry/it" target="_blank" rel="noopener">はてな人気エントリー</a>／<a href="https://xtech.nikkei.com/top/it/?i_cid=nbpnxt_industry_top_it" target="_blank" rel="noopener">日経クロステック IT</a>／<a href="https://www.thoughtworks.com/radar" target="_blank" rel="noopener">Thoughtworks Radar</a>／<a href="https://www.gartner.co.jp/ja/articles/top-technology-trends-2027" target="_blank" rel="noopener">Gartner 2027</a></p>
+</footer>
+<script>
+  const body=document.body, toggle=document.getElementById('theme-toggle'), KEY='knowledge-work-news-theme';
+  const saved=localStorage.getItem(KEY); if(saved) body.dataset.theme=saved;
+  toggle.addEventListener('click',()=>{ const n=body.dataset.theme==='dark'?'light':'dark'; body.dataset.theme=n; localStorage.setItem(KEY,n); });
+</script>
+</body>
+</html>

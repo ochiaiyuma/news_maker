@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Software Factoryも形式検証も必要ありません｜詳細</title>
+<style>
+
+
+
+
+
+  :root {
+    --bg: #f3f6f4;
+    --bg-soft: #ffffff;
+    --surface: rgba(18, 42, 36, 0.04);
+    --surface-hover: rgba(18, 42, 36, 0.07);
+    --border: rgba(18, 42, 36, 0.12);
+    --text: #14201c;
+    --text-dim: #4a5c55;
+    --text-faint: #7a8c84;
+    --accent: #0f766e;
+    --ink-grad: linear-gradient(115deg, #0f766e 0%, #1a8f6a 48%, #c45c26 100%);
+  }
+  [data-theme="dark"] {
+    --bg: #0e1412;
+    --bg-soft: #151c19;
+    --surface: rgba(232, 244, 238, 0.05);
+    --surface-hover: rgba(232, 244, 238, 0.09);
+    --border: rgba(232, 244, 238, 0.12);
+    --text: #e8f0ec;
+    --text-dim: #a7b8b0;
+    --text-faint: #73857c;
+    --accent: #2dd4bf;
+    --ink-grad: linear-gradient(115deg, #2dd4bf 0%, #5eead4 45%, #f0a06a 100%);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background:
+      radial-gradient(900px 420px at 12% -10%, rgba(15, 118, 110, 0.14), transparent 55%),
+      var(--bg);
+    color: var(--text);
+    font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP",
+      -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    line-height: 1.8;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 0 24px; }
+  .top {
+    padding: 28px 0 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .back {
+    color: var(--text-dim);
+    text-decoration: none;
+    font-size: 0.9rem;
+  }
+  .back:hover { color: var(--text); }
+  .back::before { content: "← "; }
+  .theme-btn {
+    width: 36px; height: 36px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface);
+    color: var(--text-dim);
+    cursor: pointer;
+  }
+  article { padding: 28px 0 48px; }
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 14px;
+  }
+  .tag {
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 0.74rem;
+    font-weight: 600;
+  }
+  .tag[data-cat="service"] { background: rgba(15, 118, 110, 0.14); color: #0f766e; }
+  .tag[data-cat="core"] { background: rgba(196, 92, 38, 0.14); color: #b45309; }
+  .tag[data-cat="general"] { background: rgba(37, 99, 235, 0.12); color: #1d4ed8; }
+  .tag[data-cat="interest"] { background: rgba(71, 85, 105, 0.14); color: #334155; }
+  [data-theme="dark"] .tag[data-cat="service"] { color: #5eead4; background: rgba(45, 212, 191, 0.14); }
+  [data-theme="dark"] .tag[data-cat="core"] { color: #f0a06a; background: rgba(240, 160, 106, 0.14); }
+  [data-theme="dark"] .tag[data-cat="general"] { color: #93c5fd; background: rgba(96, 165, 250, 0.14); }
+  [data-theme="dark"] .tag[data-cat="interest"] { color: #cbd5e1; background: rgba(148, 163, 184, 0.16); }
+  .pop, .source-label { font-size: 0.8rem; color: var(--text-faint); }
+  h1 {
+    margin: 0 0 18px;
+    font-size: clamp(1.4rem, 3.5vw, 1.9rem);
+    line-height: 1.4;
+    letter-spacing: -0.02em;
+  }
+  .body {
+    margin: 0 0 28px;
+    color: var(--text-dim);
+    font-size: 1rem;
+  }
+  .body p { margin: 0 0 1em; }
+  .cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 12px 18px;
+    border-radius: 10px;
+    background: var(--accent);
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+  .cta:hover { filter: brightness(1.05); }
+  footer {
+    padding: 0 0 40px;
+    color: var(--text-faint);
+    font-size: 0.82rem;
+  }
+
+
+
+
+
+</style>
+</head>
+<body data-theme="light">
+  <div class="wrap top">
+    <a class="back" href="../issue-2026-12-18.html">一覧へ戻る</a>
+    <button class="theme-btn" id="theme-toggle" aria-label="配色を切り替える">◐</button>
+  </div>
+  <article class="wrap">
+        <div class="meta">
+      <span class="tag" data-cat="core">根幹技術</span>
+      <span class="pop">はてな 53 users</span>
+      <span class="source-label">はてな</span>
+    </div>
+    <h1>Software Factoryも形式検証も必要ありません</h1>
+    <div class="body">
+      <p>Shu Yamani、shuymn.me、2026年12月17日。はてなブックマークは取得時点で53 users。今日の人気エントリーに入っている。Radarの当日差分は追加0・移動0・削除0で、注目語のSoftware Factoryとハーネスに当たる。</p>
+      <p>開発ループ全体をクラウド基盤やハーネスで自律化するSoftware Factoryと、LLMが書くコードの正しさを機械的に保証しようとする形式検証が、よく目に入る、と筆者は書く。個々の技術としては面白いが、ソフトウェアエンジニアリング全体がそちらへ向かう空気には納得していない。解こうとしている問題の設定自体がずれているように見える、と置く。手がかりに挙げるのは、Peter NaurのProgramming as Theory Building（1985）、Frederick P. Brooks Jr.のNo Silver Bullet（1987）、Robert A. BjorkのDesirable Difficulties（1994）だ。学術的な解説ではなく、自分がどう腹落ちしたかだと断っている。</p>
+      <p>プロダクトは、人間の側に作りたいものがあるから始まるのであって、LLMに作りたいものがあるわけではない、と書く。Naurを、コードだけでなくプロダクト全体に広げて受け取り、誰が何を誰のために何のために作りたいのかという意志のない機能は死んでいて、むしろ保守と次に読む人やLLMのコンテキストを汚す分、害になる、と解釈している。</p>
+      <p>多くのSoftware Factoryの事例も、完全無人で機能を作るとは主張していない、と筆者は認める。ただ、整うのは下流を自動化する環境であって、上流の仕様検討や監督そのものではない、と書く。自動で成果物が流れてくると、人は出てきたものをそのまま承認する工場の一部になりやすい、とも置く。Vibe Codingでノリのまま受け入れるのと、精緻なハーネスを通した工場から誰の心も動かさない機能が出てくるのは、作り手の中に理解がないままもっともらしい出力に流される点で根が同じではないか、と書く。</p>
+      <p>Brooksの偶発的な複雑さと本質的な複雑さに、Bjorkの望ましい困難を重ねると、なくしていい摩擦と、なくしてはいけない摩擦がある、と整理する。環境構築や定型実装のような手間は自動化してよい。何を作らないかを決めることや、動かして違和感の正体を確かめることは、残すべき摩擦だ、と書く。コードを得るコストが下がった今は、捨てることを厭わない前提に切り替えてよい。垂直に動くものを作り、違ったら捨て、納得してから水平に投資する、と筆者は置く。理解を手放していないなら、バグや考慮漏れがあってもよい。型やテストや形式検証やハーネスは、通ったかどうかを機械的に判定できるので解きがいのあるパズルになりやすいが、すでに解けつつある偶発的な複雑さの周りで盛り上がりすぎている、と書く。</p>
+    </div>
+    <a class="cta" href="https://shuymn.me/posts/2026-12-17-rethinking-software-factory" target="_blank" rel="noopener">元記事を開く ↗</a>
+  </article>
+  <footer class="wrap">2026年12月18日時点の要約です。数値・主張は出典をご確認ください。</footer>
+<script>
+  const body = document.body;
+  const toggle = document.getElementById('theme-toggle');
+  const KEY = 'knowledge-work-news-theme';
+  const saved = localStorage.getItem(KEY);
+  if (saved) body.dataset.theme = saved;
+  toggle.addEventListener('click', () => {
+    const next = body.dataset.theme === 'dark' ? 'light' : 'dark';
+    body.dataset.theme = next;
+    localStorage.setItem(KEY, next);
+  });
+</script>
+</body>
+</html>

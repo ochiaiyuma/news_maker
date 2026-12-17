@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AIを活用した政府情報システム開発の実践的な指針「AI駆動開発実践ガイドブック」を公表します｜詳細</title>
+<style>
+
+
+
+
+
+  :root {
+    --bg: #f3f6f4;
+    --bg-soft: #ffffff;
+    --surface: rgba(18, 42, 36, 0.04);
+    --surface-hover: rgba(18, 42, 36, 0.07);
+    --border: rgba(18, 42, 36, 0.12);
+    --text: #14201c;
+    --text-dim: #4a5c55;
+    --text-faint: #7a8c84;
+    --accent: #0f766e;
+    --ink-grad: linear-gradient(115deg, #0f766e 0%, #1a8f6a 48%, #c45c26 100%);
+  }
+  [data-theme="dark"] {
+    --bg: #0e1412;
+    --bg-soft: #151c19;
+    --surface: rgba(232, 244, 238, 0.05);
+    --surface-hover: rgba(232, 244, 238, 0.09);
+    --border: rgba(232, 244, 238, 0.12);
+    --text: #e8f0ec;
+    --text-dim: #a7b8b0;
+    --text-faint: #73857c;
+    --accent: #2dd4bf;
+    --ink-grad: linear-gradient(115deg, #2dd4bf 0%, #5eead4 45%, #f0a06a 100%);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background:
+      radial-gradient(900px 420px at 12% -10%, rgba(15, 118, 110, 0.14), transparent 55%),
+      var(--bg);
+    color: var(--text);
+    font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP",
+      -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    line-height: 1.8;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 0 24px; }
+  .top {
+    padding: 28px 0 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .back {
+    color: var(--text-dim);
+    text-decoration: none;
+    font-size: 0.9rem;
+  }
+  .back:hover { color: var(--text); }
+  .back::before { content: "← "; }
+  .theme-btn {
+    width: 36px; height: 36px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface);
+    color: var(--text-dim);
+    cursor: pointer;
+  }
+  article { padding: 28px 0 48px; }
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 14px;
+  }
+  .tag {
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 0.74rem;
+    font-weight: 600;
+  }
+  .tag[data-cat="service"] { background: rgba(15, 118, 110, 0.14); color: #0f766e; }
+  .tag[data-cat="core"] { background: rgba(196, 92, 38, 0.14); color: #b45309; }
+  .tag[data-cat="general"] { background: rgba(37, 99, 235, 0.12); color: #1d4ed8; }
+  .tag[data-cat="interest"] { background: rgba(71, 85, 105, 0.14); color: #334155; }
+  [data-theme="dark"] .tag[data-cat="service"] { color: #5eead4; background: rgba(45, 212, 191, 0.14); }
+  [data-theme="dark"] .tag[data-cat="core"] { color: #f0a06a; background: rgba(240, 160, 106, 0.14); }
+  [data-theme="dark"] .tag[data-cat="general"] { color: #93c5fd; background: rgba(96, 165, 250, 0.14); }
+  [data-theme="dark"] .tag[data-cat="interest"] { color: #cbd5e1; background: rgba(148, 163, 184, 0.16); }
+  .pop, .source-label { font-size: 0.8rem; color: var(--text-faint); }
+  h1 {
+    margin: 0 0 18px;
+    font-size: clamp(1.4rem, 3.5vw, 1.9rem);
+    line-height: 1.4;
+    letter-spacing: -0.02em;
+  }
+  .body {
+    margin: 0 0 28px;
+    color: var(--text-dim);
+    font-size: 1rem;
+  }
+  .body p { margin: 0 0 1em; }
+  .cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 12px 18px;
+    border-radius: 10px;
+    background: var(--accent);
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+  .cta:hover { filter: brightness(1.05); }
+  footer {
+    padding: 0 0 40px;
+    color: var(--text-faint);
+    font-size: 0.82rem;
+  }
+
+
+
+
+
+</style>
+</head>
+<body data-theme="light">
+  <div class="wrap top">
+    <a class="back" href="../issue-2026-12-18.html">一覧へ戻る</a>
+    <button class="theme-btn" id="theme-toggle" aria-label="配色を切り替える">◐</button>
+  </div>
+  <article class="wrap">
+        <div class="meta">
+      <span class="tag" data-cat="service">効率化サービス</span>
+      <span class="pop">はてな 316 users</span>
+      <span class="source-label">はてな</span>
+    </div>
+    <h1>AIを活用した政府情報システム開発の実践的な指針「AI駆動開発実践ガイドブック」を公表します</h1>
+    <div class="body">
+      <p>デジタル庁、2026年12月17日の発表。はてなブックマークは取得時点で316 users。同じ日に公開されたガイドブック本体のPDFも人気エントリーに入っている（取得時点で214 users）。こちらは発表ページを出典にする。</p>
+      <p>デジタル庁は、政府情報システムをAIで開発するための指針「AI駆動開発実践ガイドブック」（DS-930）を、デジタル社会推進標準ガイドライン群の一つとして公表した。AIに開発作業の多くを担わせ、判断と責任は人間が負う、という考え方だと発表は書く。行政機関の職員と受託事業者が対象で、どなたでも見られる。</p>
+      <p>背景として、要件定義書や設計書、プログラムの作成・修正・テストまで行う「AIコーディングエージェント」の利用が広がっている、とある。一方で、入力した情報の取扱い、生成物の正確性、著作権、セキュリティ、説明責任が課題だ、とも書く。令和8年7月に閣議決定された「デジタル社会の実現に向けた重点計画」や「規制改革実施計画」でも、AI駆動開発の導入・推進が位置付けられている、とある。知見は、開発業務での実践からまとめた、と発表は書く。</p>
+      <p>構成は2部だ。「考え方とルール」では、定義と4つの基本方針（安全性優先・人間中心・品質志向・継続改善）、機密性に応じたAIへの入力の可否と利用できるツール、発注者と受託者の役割、調達仕様書や契約で定める事項、利用の記録、成果物の管理と品質保証、セキュリティを扱う。「実践のための参考例とチェックリスト」では、工程別のプロンプト例が22、設定ファイルのテンプレート、権限やサンドボックスの設定例、開始前・リリース前・インシデント発生時などのチェックリストが5種類ある、と書く。</p>
+      <p>品質については、テスト駆動開発やテストの自動化をAIで効率的に行い、正しさの基準は人間が決め、実装したAIとは別の仕組みで検証し、変更の重要度に応じて確認方法を変える、とある。セキュリティについては、脅威の洗い出し、変更のたびの脆弱性確認、SBOMやCBOMの作成・確認を早い段階から行い、第三者による脆弱性診断と組み合わせ、AIの権限を技術的に制限し、本番環境から切り離す、と書く。</p>
+      <p>政府情報システム以外でも、プロンプト例や設定例を参考にできる、と民間のエンジニア向けに書いている。特定の製品やサービスの利用を推奨するものではなく、製品名や設定は例だ、ともある。技術の進展や関連する指針の改定に合わせて定期的に見直し、チェックリスト等は順次、別添として示す予定だ、と今後の予定にある。公表資料のPDFは2,909KB。</p>
+    </div>
+    <a class="cta" href="https://www.digital.go.jp/press/f6c7d91a-85ac-48ce-b5d8-c6dbb2495c79" target="_blank" rel="noopener">元記事を開く ↗</a>
+  </article>
+  <footer class="wrap">2026年12月18日時点の要約です。数値・主張は出典をご確認ください。</footer>
+<script>
+  const body = document.body;
+  const toggle = document.getElementById('theme-toggle');
+  const KEY = 'knowledge-work-news-theme';
+  const saved = localStorage.getItem(KEY);
+  if (saved) body.dataset.theme = saved;
+  toggle.addEventListener('click', () => {
+    const next = body.dataset.theme === 'dark' ? 'light' : 'dark';
+    body.dataset.theme = next;
+    localStorage.setItem(KEY, next);
+  });
+</script>
+</body>
+</html>
