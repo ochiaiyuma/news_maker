@@ -7,8 +7,8 @@
 
 **2. 現在のベストスコア (Current Best State)**
 - 公開サイト: https://ochiaiyuma.github.io/news_maker/ （GitHub Pages・built 確認済み）
-- 公開済み最新号: https://ochiaiyuma.github.io/news_maker/issues/issue-2026-12-17.html （Pages status `built`、commit fea29da、2026-12-16T22:10:16Z。一覧・詳細 01・12 とアーカイブは HTTP 200）。2026-12-18号は作成済みで、main 反映後に Pages を確認する
-- 2026-12-18号: `issues/issue-2026-12-18.html`（12件。`validate_issue.py` PASS。前9件ははてな6・日経3。気になるキーワードは OCR（Ollama OCR、Qiita 2 LGTM）と図面読み取り（KKG ONE はてな 2、DNP はてな 1）。Radar差分は追加0・移動0・削除0（比較先 snapshot-20261217、blip 117）。Gartnerは2026年11月5日更新のまま）
+- 公開済み最新号: https://ochiaiyuma.github.io/news_maker/issues/issue-2026-12-18.html （Pages status `built`、commit b787d75、2026-12-17T22:14:06Z。一覧・詳細 01・12 とアーカイブは HTTP 200）
+- 2026-12-18号: `issues/issue-2026-12-18.html`（12件。`validate_issue.py` PASS。PR #14 を main にマージ、commit b787d75。前9件ははてな6・日経3。気になるキーワードは OCR（Ollama OCR、Qiita 2 LGTM）と図面読み取り（KKG ONE はてな 2、DNP はてな 1）。Radar差分は追加0・移動0・削除0（比較先 snapshot-20261217、blip 117）。Gartnerは2026年11月5日更新のまま）
 - 2026-12-17号: `issues/issue-2026-12-17.html`（12件。`validate_issue.py` PASS。PR #13 を main にマージ、commit fea29da。前9件ははてな6・日経2・定点1。気になるキーワードは OCR（新聞OCR はてな 73、Orono Tiny はてな 2）と図面読み取り（VibeBB Qiita 1 LGTM）。Radar差分は追加0・移動0・削除0。Gartnerは2026年11月5日更新のまま）
 - 2026-12-16号: `issues/issue-2026-12-16.html`（12件。`validate_issue.py` PASS。PR #12 を main にマージ、commit 4e3857b。前9件ははてな5・日経3・定点1。気になるキーワードは OCR（Sans AI はてな 24、Textract Qiita 30 LGTM）と図面読み取り（CAD図面PDF Qiita 4 LGTM）。Radar差分は追加0・移動0・削除0。Gartnerは2026年11月5日更新のまま）
 - 2026-12-15号: `issues/issue-2026-12-15.html`（12件。`validate_issue.py` PASS。PR #11 を main にマージ、commit 950d39d。前9件ははてな6・日経2・定点1。気になるキーワードは OCR（短歌の文字起こし Qiita 16 LGTM、AI-OCRの夢と現実 Qiita 15 LGTM）と図面読み取り（エクサテック、はてな 0）。Radar差分は追加0・移動0・削除0。Gartnerは2026年11月5日更新のまま）
@@ -73,6 +73,7 @@
 - **Fact**: Orono Tiny の記事は、全27モデル比較で Orono Tiny と GPT-6.1 Terra が速度とコストのパレート最適だった、と筆者が書いている。47MB、MIT、Mac M2 CPU で 1.83頁/秒は同記事の記載
 - **Fact**: 2026-12-18 の日経3本（森永製菓の要員計画、ループ型Transformer、現場AIの23兆円）は、取得時点で冒頭以外が有料会員限定だった。ループ型はサーベイの本数、Hugging Faceの件数、GLM-5.4とInkling 2 Miniの構造までが無料範囲。現場AIの3つの強みの列挙と、森永製菓の整備の中身は無料範囲になかった
 - **Fact**: 2026-12-18 号はローカルで一覧12件、`#interest`、配色キー `knowledge-work-news-theme` の切り替えが詳細01まで残り、一覧へ戻るとダークのまま、詳細01の元記事リンク、詳細12の元記事リンク、幅390pxと1280pxで横あふれなしを確認した。404は favicon.ico のみ
+- **Fact**: 2026-12-18 号は commit b787d75 が Pages `built`（2026-12-17T22:14:06Z）で、一覧・詳細01・詳細12とアーカイブは HTTP 200。アーカイブ先頭は 2026-12-18
 
 **5. 次の計画 (Next Steps)**
 - [x] 情報源の使い方を変更（日次は系統別・偏り防止、定点は変化重点＋Qiitaいいね探索）
@@ -95,4 +96,4 @@
 - [x] 2026-12-15 号を `validate_issue.py` PASS のあと main にマージし、Pages の一覧・詳細 01・12 が HTTP 200 か確認する（commit 950d39d、2026-12-14T22:16:34Z built）
 - [x] 2026-12-16 号を `validate_issue.py` PASS のあと main にマージし、Pages の一覧・詳細 01・12 が HTTP 200 か確認する（commit 4e3857b、2026-12-15T22:12:42Z built）
 - [x] 2026-12-17 号を `validate_issue.py` PASS のあと main にマージし、Pages の一覧・詳細 01・12 が HTTP 200 か確認する（commit fea29da、2026-12-16T22:10:16Z built）
-- [ ] 2026-12-18 号を `validate_issue.py` PASS のあと main にマージし、Pages の一覧・詳細 01・12 が HTTP 200 か確認する
+- [x] 2026-12-18 号を `validate_issue.py` PASS のあと main にマージし、Pages の一覧・詳細 01・12 が HTTP 200 か確認する（commit b787d75、2026-12-17T22:14:06Z built）
