@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>30分でわかるデータ指向アプリケーションデザイン 第2版｜詳細</title>
+<style>
+
+
+
+
+
+  :root {
+    --bg: #f3f6f4;
+    --bg-soft: #ffffff;
+    --surface: rgba(18, 42, 36, 0.04);
+    --surface-hover: rgba(18, 42, 36, 0.07);
+    --border: rgba(18, 42, 36, 0.12);
+    --text: #14201c;
+    --text-dim: #4a5c55;
+    --text-faint: #7a8c84;
+    --accent: #0f766e;
+    --ink-grad: linear-gradient(115deg, #0f766e 0%, #1a8f6a 48%, #c45c26 100%);
+  }
+  [data-theme="dark"] {
+    --bg: #0e1412;
+    --bg-soft: #151c19;
+    --surface: rgba(232, 244, 238, 0.05);
+    --surface-hover: rgba(232, 244, 238, 0.09);
+    --border: rgba(232, 244, 238, 0.12);
+    --text: #e8f0ec;
+    --text-dim: #a7b8b0;
+    --text-faint: #73857c;
+    --accent: #2dd4bf;
+    --ink-grad: linear-gradient(115deg, #2dd4bf 0%, #5eead4 45%, #f0a06a 100%);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background:
+      radial-gradient(900px 420px at 12% -10%, rgba(15, 118, 110, 0.14), transparent 55%),
+      var(--bg);
+    color: var(--text);
+    font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP",
+      -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    line-height: 1.8;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 0 24px; }
+  .top {
+    padding: 28px 0 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .back {
+    color: var(--text-dim);
+    text-decoration: none;
+    font-size: 0.9rem;
+  }
+  .back:hover { color: var(--text); }
+  .back::before { content: "← "; }
+  .theme-btn {
+    width: 36px; height: 36px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface);
+    color: var(--text-dim);
+    cursor: pointer;
+  }
+  article { padding: 28px 0 48px; }
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 14px;
+  }
+  .tag {
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 0.74rem;
+    font-weight: 600;
+  }
+  .tag[data-cat="service"] { background: rgba(15, 118, 110, 0.14); color: #0f766e; }
+  .tag[data-cat="core"] { background: rgba(196, 92, 38, 0.14); color: #b45309; }
+  .tag[data-cat="general"] { background: rgba(37, 99, 235, 0.12); color: #1d4ed8; }
+  .tag[data-cat="interest"] { background: rgba(71, 85, 105, 0.14); color: #334155; }
+  [data-theme="dark"] .tag[data-cat="service"] { color: #5eead4; background: rgba(45, 212, 191, 0.14); }
+  [data-theme="dark"] .tag[data-cat="core"] { color: #f0a06a; background: rgba(240, 160, 106, 0.14); }
+  [data-theme="dark"] .tag[data-cat="general"] { color: #93c5fd; background: rgba(96, 165, 250, 0.14); }
+  [data-theme="dark"] .tag[data-cat="interest"] { color: #cbd5e1; background: rgba(148, 163, 184, 0.16); }
+  .pop, .source-label { font-size: 0.8rem; color: var(--text-faint); }
+  h1 {
+    margin: 0 0 18px;
+    font-size: clamp(1.4rem, 3.5vw, 1.9rem);
+    line-height: 1.4;
+    letter-spacing: -0.02em;
+  }
+  .body {
+    margin: 0 0 28px;
+    color: var(--text-dim);
+    font-size: 1rem;
+  }
+  .body p { margin: 0 0 1em; }
+  .cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 12px 18px;
+    border-radius: 10px;
+    background: var(--accent);
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+  .cta:hover { filter: brightness(1.05); }
+  footer {
+    padding: 0 0 40px;
+    color: var(--text-faint);
+    font-size: 0.82rem;
+  }
+
+
+
+
+
+</style>
+</head>
+<body data-theme="light">
+  <div class="wrap top">
+    <a class="back" href="../issue-2026-12-19.html">一覧へ戻る</a>
+    <button class="theme-btn" id="theme-toggle" aria-label="配色を切り替える">◐</button>
+  </div>
+  <article class="wrap">
+        <div class="meta">
+      <span class="tag" data-cat="core">根幹技術</span>
+      <span class="pop">はてな 106 users</span>
+      <span class="source-label">はてな</span>
+    </div>
+    <h1>30分でわかるデータ指向アプリケーションデザイン 第2版</h1>
+    <div class="body">
+      <p>Taro L. Saito、2026年12月17日のスライド。はてなブックマークは取得時点で106 users。第2版の訳者として、2023年の「30分でわかるデータ指向アプリケーションデザイン」の第2版版だと書く。</p>
+      <p>原著の初版は2017年3月、日本語版の初版は2019年7月。原著の第2版は2026年2月、日本語版の第2版は2026年11月発売だ、と年表にある。第2版は10年分の変化に合わせて全面的に書き直した、とある。一貫性と合意の章（第10章）はほぼ全面的で、原書は約60ページ増えた、と書く。</p>
+      <p>追加された話題として、同期エンジンとローカルファースト、ワークフローエンジンと耐久性のある実行、形式手法とランダム化テスト、GraphQLを挙げる。法的な文脈ではGDPRと関連法を拡充し、AIのためのデータ構造としてベクトルインデックスやデータフレームを追加した、とある。ほぼ廃れたMapReduceは削った、とも書く。共著者はChris Riccomini。Martin Kleppmannはケンブリッジ大学准教授で、ローカルファーストを提唱した、とスライドは紹介する。</p>
+      <p>下訳にはClaude Opus 4.6を使った、とある。新しいモデルのOpus 5.5は、日本語がやや弱い印象だ、と発表者の感想を置く。訳者あとがきとして、翻訳の仕方もこの7年で変わり、本書ではLLMを翻訳の支援に積極的に使った、と引く。</p>
+      <p>翻訳では、約300語の辞書で用語を管理し、英語併記のルールや文体をスキルに書き出して全章を同じ基準で確認した、と書く。使ったスキルの例として、/convert-asciidoc、/translate、/check-keywords、/review-translation、/iterative-review、/translate-imagesを挙げる。用語辞書はglossary/terms.yml。最終確認は人間の仕事で、約600ページは内容を知る訳者でも1日では読み切れない、とある。</p>
+      <p>訳語も変えた。faultは「フォールト」から「障害」、failureは「障害」から「機能不全」、race conditionは「競合状態」、rolling upgradeは「逐次更新」にした、と表にある。データ指向は、データの量、複雑さ、変化の速度から設計を考える視点だ、と説明する。マネージドサービスに任せてもトレードオフは消えず、レプリケーションが同期か、分離レベルでどの異常が起きうるか、応答時間をパーセンタイルで保証しているかを知る必要がある、と書く。</p>
+      <p>障害の数字もスライドにある。HDDの年間故障率は2〜5%で、1万台あれば平均して毎日どれかが故障する、とある。誤った計算結果を返すCPUコアを持つマシンは1,000台に1台、SSDの年間故障率は約0.5〜1%、と書く。中規模のデータセンターでもネットワーク障害は月に約12件で、リクエストが失われたのかノードが止まったのか応答が失われたのかは区別できない、ともある。</p>
+    </div>
+    <a class="cta" href="https://xerial.org/slides/2026-12-17-ddia2-in-30min/" target="_blank" rel="noopener">元記事を開く ↗</a>
+  </article>
+  <footer class="wrap">2026年12月19日時点の要約です。数値・主張は出典をご確認ください。</footer>
+<script>
+  const body = document.body;
+  const toggle = document.getElementById('theme-toggle');
+  const KEY = 'knowledge-work-news-theme';
+  const saved = localStorage.getItem(KEY);
+  if (saved) body.dataset.theme = saved;
+  toggle.addEventListener('click', () => {
+    const next = body.dataset.theme === 'dark' ? 'light' : 'dark';
+    body.dataset.theme = next;
+    localStorage.setItem(KEY, next);
+  });
+</script>
+</body>
+</html>

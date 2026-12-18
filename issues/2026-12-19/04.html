@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>デザインハーネスの設計パターン｜詳細</title>
+<style>
+
+
+
+
+
+  :root {
+    --bg: #f3f6f4;
+    --bg-soft: #ffffff;
+    --surface: rgba(18, 42, 36, 0.04);
+    --surface-hover: rgba(18, 42, 36, 0.07);
+    --border: rgba(18, 42, 36, 0.12);
+    --text: #14201c;
+    --text-dim: #4a5c55;
+    --text-faint: #7a8c84;
+    --accent: #0f766e;
+    --ink-grad: linear-gradient(115deg, #0f766e 0%, #1a8f6a 48%, #c45c26 100%);
+  }
+  [data-theme="dark"] {
+    --bg: #0e1412;
+    --bg-soft: #151c19;
+    --surface: rgba(232, 244, 238, 0.05);
+    --surface-hover: rgba(232, 244, 238, 0.09);
+    --border: rgba(232, 244, 238, 0.12);
+    --text: #e8f0ec;
+    --text-dim: #a7b8b0;
+    --text-faint: #73857c;
+    --accent: #2dd4bf;
+    --ink-grad: linear-gradient(115deg, #2dd4bf 0%, #5eead4 45%, #f0a06a 100%);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background:
+      radial-gradient(900px 420px at 12% -10%, rgba(15, 118, 110, 0.14), transparent 55%),
+      var(--bg);
+    color: var(--text);
+    font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP",
+      -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    line-height: 1.8;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 0 24px; }
+  .top {
+    padding: 28px 0 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .back {
+    color: var(--text-dim);
+    text-decoration: none;
+    font-size: 0.9rem;
+  }
+  .back:hover { color: var(--text); }
+  .back::before { content: "← "; }
+  .theme-btn {
+    width: 36px; height: 36px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface);
+    color: var(--text-dim);
+    cursor: pointer;
+  }
+  article { padding: 28px 0 48px; }
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 14px;
+  }
+  .tag {
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 0.74rem;
+    font-weight: 600;
+  }
+  .tag[data-cat="service"] { background: rgba(15, 118, 110, 0.14); color: #0f766e; }
+  .tag[data-cat="core"] { background: rgba(196, 92, 38, 0.14); color: #b45309; }
+  .tag[data-cat="general"] { background: rgba(37, 99, 235, 0.12); color: #1d4ed8; }
+  .tag[data-cat="interest"] { background: rgba(71, 85, 105, 0.14); color: #334155; }
+  [data-theme="dark"] .tag[data-cat="service"] { color: #5eead4; background: rgba(45, 212, 191, 0.14); }
+  [data-theme="dark"] .tag[data-cat="core"] { color: #f0a06a; background: rgba(240, 160, 106, 0.14); }
+  [data-theme="dark"] .tag[data-cat="general"] { color: #93c5fd; background: rgba(96, 165, 250, 0.14); }
+  [data-theme="dark"] .tag[data-cat="interest"] { color: #cbd5e1; background: rgba(148, 163, 184, 0.16); }
+  .pop, .source-label { font-size: 0.8rem; color: var(--text-faint); }
+  h1 {
+    margin: 0 0 18px;
+    font-size: clamp(1.4rem, 3.5vw, 1.9rem);
+    line-height: 1.4;
+    letter-spacing: -0.02em;
+  }
+  .body {
+    margin: 0 0 28px;
+    color: var(--text-dim);
+    font-size: 1rem;
+  }
+  .body p { margin: 0 0 1em; }
+  .cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 12px 18px;
+    border-radius: 10px;
+    background: var(--accent);
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+  .cta:hover { filter: brightness(1.05); }
+  footer {
+    padding: 0 0 40px;
+    color: var(--text-faint);
+    font-size: 0.82rem;
+  }
+
+
+
+
+
+</style>
+</head>
+<body data-theme="light">
+  <div class="wrap top">
+    <a class="back" href="../issue-2026-12-19.html">一覧へ戻る</a>
+    <button class="theme-btn" id="theme-toggle" aria-label="配色を切り替える">◐</button>
+  </div>
+  <article class="wrap">
+        <div class="meta">
+      <span class="tag" data-cat="core">根幹技術</span>
+      <span class="pop">はてな 33 users</span>
+      <span class="source-label">はてな</span>
+    </div>
+    <h1>デザインハーネスの設計パターン</h1>
+    <div class="body">
+      <p>こぎそ、note、2026年12月18日17時12分。はてなブックマークは取得時点で33 users。当日のはてな人気エントリーに入っていた。Radarの当日差分は追加0・移動0・削除0で、Gartnerの公式ページも2026年11月5日更新のままだった。エージェント・コーディング・ハーネスは、その保存済み10トレンドのNo.5のまま。この記事は、その語で当日の人気エントリーに入ったものを採用した。</p>
+      <p>デザインハーネスは、AIの出力品質を保つために「制約する・コンテキストを渡す・検証する・フィードバックする」の4層で組む仕組みを指す、と筆者は定義する。UXの5段階で見ると、いま主に解いているのは表層と骨格だ、と書く。構造や要件、戦略に寄るほど正解が一意に定まらず、自動化は難しい、ともある。</p>
+      <p>現場の手法を7パターンに分ける。基準の置き方は、DESIGN.mdに方針を書くドキュメント駆動、既存画面のコードを参照する模倣、デザインシステムとLint・型で止める静的検査、Figmaやコード直結ツールにつなぐデザインツール起点、テンプレートや専用ツールに収めるツール内包、の5つ。検証と展開は、実ブラウザで見て指摘を書き戻す自動レビュー循環と、SKILL.mdや共通ルールを配るスキル配布、の2つだ、と整理する。</p>
+      <p>ドキュメント駆動は導入が速い一方、強制力がなく肥大化しやすい、と書く。既存画面の模倣は設計書がなくても始められるが、負債や例外も量産する、とある。静的検査は生のカラーコードや非推奨コンポーネントを機械的に止められるが、レイアウトの崩れや操作の不自然さは素通りする、とも書く。色や余白の具体値はコード側に持ち、薄いDESIGN.mdは部品の使い分けと禁止事項だけを補う、と役割を分ける。</p>
+      <p>自動レビュー循環は3段だ、と筆者は書く。Playwrightで画面を描き、VRTやaxe-coreを回し、書いたAIとは別のレビュー用AIに点検させる。繰り返しの指摘はAGENTS.mdやDESIGN.md、スキル、検査ルールへ戻す。それでも繰り返す違反はLintやテストへ移し、役目を終えた記述は削る、とある。トークンコストが増えるので、重要な画面や崩れやすい導線から入れる、とも書く。</p>
+      <p>継続して開発するプロダクトでは、静的検査を基盤に、薄いドキュメント駆動と自動レビュー循環を重ねる構成が最も妥当だ、と筆者は考える。最初から全部を組まず、探索では制約を緩め、本番へ収束する段階で検査を厳しくする、とも書く。筆者は株式会社Lumilinks代表で、デザインハーネスの提唱者だ、とプロフィールにある。</p>
+    </div>
+    <a class="cta" href="https://note.com/kgsi/n/n39ef074ef515" target="_blank" rel="noopener">元記事を開く ↗</a>
+  </article>
+  <footer class="wrap">2026年12月19日時点の要約です。数値・主張は出典をご確認ください。</footer>
+<script>
+  const body = document.body;
+  const toggle = document.getElementById('theme-toggle');
+  const KEY = 'knowledge-work-news-theme';
+  const saved = localStorage.getItem(KEY);
+  if (saved) body.dataset.theme = saved;
+  toggle.addEventListener('click', () => {
+    const next = body.dataset.theme === 'dark' ? 'light' : 'dark';
+    body.dataset.theme = next;
+    localStorage.setItem(KEY, next);
+  });
+</script>
+</body>
+</html>
