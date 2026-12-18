@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ドキュメント解析入門 ── OCRとの違いと4つの技術要素｜詳細</title>
+<style>
+
+
+
+
+
+  :root {
+    --bg: #f3f6f4;
+    --bg-soft: #ffffff;
+    --surface: rgba(18, 42, 36, 0.04);
+    --surface-hover: rgba(18, 42, 36, 0.07);
+    --border: rgba(18, 42, 36, 0.12);
+    --text: #14201c;
+    --text-dim: #4a5c55;
+    --text-faint: #7a8c84;
+    --accent: #0f766e;
+    --ink-grad: linear-gradient(115deg, #0f766e 0%, #1a8f6a 48%, #c45c26 100%);
+  }
+  [data-theme="dark"] {
+    --bg: #0e1412;
+    --bg-soft: #151c19;
+    --surface: rgba(232, 244, 238, 0.05);
+    --surface-hover: rgba(232, 244, 238, 0.09);
+    --border: rgba(232, 244, 238, 0.12);
+    --text: #e8f0ec;
+    --text-dim: #a7b8b0;
+    --text-faint: #73857c;
+    --accent: #2dd4bf;
+    --ink-grad: linear-gradient(115deg, #2dd4bf 0%, #5eead4 45%, #f0a06a 100%);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background:
+      radial-gradient(900px 420px at 12% -10%, rgba(15, 118, 110, 0.14), transparent 55%),
+      var(--bg);
+    color: var(--text);
+    font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP",
+      -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    line-height: 1.8;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 0 24px; }
+  .top {
+    padding: 28px 0 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .back {
+    color: var(--text-dim);
+    text-decoration: none;
+    font-size: 0.9rem;
+  }
+  .back:hover { color: var(--text); }
+  .back::before { content: "← "; }
+  .theme-btn {
+    width: 36px; height: 36px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface);
+    color: var(--text-dim);
+    cursor: pointer;
+  }
+  article { padding: 28px 0 48px; }
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 14px;
+  }
+  .tag {
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 0.74rem;
+    font-weight: 600;
+  }
+  .tag[data-cat="service"] { background: rgba(15, 118, 110, 0.14); color: #0f766e; }
+  .tag[data-cat="core"] { background: rgba(196, 92, 38, 0.14); color: #b45309; }
+  .tag[data-cat="general"] { background: rgba(37, 99, 235, 0.12); color: #1d4ed8; }
+  .tag[data-cat="interest"] { background: rgba(71, 85, 105, 0.14); color: #334155; }
+  [data-theme="dark"] .tag[data-cat="service"] { color: #5eead4; background: rgba(45, 212, 191, 0.14); }
+  [data-theme="dark"] .tag[data-cat="core"] { color: #f0a06a; background: rgba(240, 160, 106, 0.14); }
+  [data-theme="dark"] .tag[data-cat="general"] { color: #93c5fd; background: rgba(96, 165, 250, 0.14); }
+  [data-theme="dark"] .tag[data-cat="interest"] { color: #cbd5e1; background: rgba(148, 163, 184, 0.16); }
+  .pop, .source-label { font-size: 0.8rem; color: var(--text-faint); }
+  h1 {
+    margin: 0 0 18px;
+    font-size: clamp(1.4rem, 3.5vw, 1.9rem);
+    line-height: 1.4;
+    letter-spacing: -0.02em;
+  }
+  .body {
+    margin: 0 0 28px;
+    color: var(--text-dim);
+    font-size: 1rem;
+  }
+  .body p { margin: 0 0 1em; }
+  .cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 12px 18px;
+    border-radius: 10px;
+    background: var(--accent);
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+  .cta:hover { filter: brightness(1.05); }
+  footer {
+    padding: 0 0 40px;
+    color: var(--text-faint);
+    font-size: 0.82rem;
+  }
+
+
+
+
+
+</style>
+</head>
+<body data-theme="light">
+  <div class="wrap top">
+    <a class="back" href="../issue-2026-12-19.html">一覧へ戻る</a>
+    <button class="theme-btn" id="theme-toggle" aria-label="配色を切り替える">◐</button>
+  </div>
+  <article class="wrap">
+        <div class="meta">
+      <span class="tag" data-cat="interest">気になるキーワード</span>
+      <span class="pop">Zenn 12 いいね · OCR</span>
+      <span class="source-label">Zenn</span>
+    </div>
+    <h1>ドキュメント解析入門 ── OCRとの違いと4つの技術要素</h1>
+    <div class="body">
+      <p>中谷亮太、ソフトバンク テックブログ、2026年12月10日公開。Zennのいいねは取得時点で12。はてなブックマークは5 users。気になるキーワードはOCR。全4回の第1回で、第2回はベンチマーク、第3回はモデルアーキテクチャ、第4回はレイアウト解析の検証、と予告する。</p>
+      <p>ドキュメント解析は、PDFや画像やPowerPointなどの非構造化ドキュメントから、テキストだけでなくタイトルや見出し、図、表などの構造を認識し、MarkdownやHTMLやJSONへ変換する技術だ、と筆者は定義する。RAGの前処理に使う、とある。</p>
+      <p>OCRは、PDFや画像に含まれる文字を認識し、テキストとして抽出する技術だ、と書く。ドキュメント解析は、文字に加え、見出しや段落、図、表、レイアウト、読み順といった構造や要素の関係を保ったデータへ変換する、と違いを置く。ドキュメント解析はスキャン画像から文字を取るためにOCRを使う場合があり、PDFに埋め込まれたテキストを直接抜く場合はOCRを使わない、とも書く。</p>
+      <p>主要な技術要素を4つに分ける。レイアウト解析は、要素の位置と種類を特定する。代表的な出力は、Bounding Box、Class、Confidence Scoreだ、とある。Classの例として、Title、Section Header、Paragraph、List、Table、Figure、Caption、Formula、Header、Footer、Page Numberを挙げる。信頼度スコアは実際の正解確率とは限らない、と書く。</p>
+      <p>読み順推定は、検出した要素を人間が読む順に並べる、と説明する。2カラムの文書をY座標だけで並べると、左右の要素が交互になり、意味のつながりが失われる、と例を置く。読み順が崩れたままチャンクに分けると、RAGの検索や回答の品質が下がる可能性がある、と書く。</p>
+      <p>要素の認識では、本文は文字をテキストにし、表は行・列・セルの構造を取り、図は内容を解析し、数式はLaTeXなどへ変換する、とある。最後に、見出しの階層や図表とキャプションの対応をまとめて、ドキュメント全体をMarkdown、HTML、JSONとして再構築する、と書く。</p>
+    </div>
+    <a class="cta" href="https://zenn.dev/softbank/articles/722124283b422e" target="_blank" rel="noopener">元記事を開く ↗</a>
+  </article>
+  <footer class="wrap">2026年12月19日時点の要約です。数値・主張は出典をご確認ください。</footer>
+<script>
+  const body = document.body;
+  const toggle = document.getElementById('theme-toggle');
+  const KEY = 'knowledge-work-news-theme';
+  const saved = localStorage.getItem(KEY);
+  if (saved) body.dataset.theme = saved;
+  toggle.addEventListener('click', () => {
+    const next = body.dataset.theme === 'dark' ? 'light' : 'dark';
+    body.dataset.theme = next;
+    localStorage.setItem(KEY, next);
+  });
+</script>
+</body>
+</html>

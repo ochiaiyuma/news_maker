@@ -1,6 +1,6 @@
 # Thoughtworks Radar 調査キュー
 
-- 生成: 2026-12-17T22:01:52Z
+- 生成: 2026-12-18T22:04:47Z
 - 公式: https://www.thoughtworks.com/radar
 - blip総数: 117 / New系: 105
 

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>全国のジャーナリスト、歴史研究者に知ってもらいたい！ 明治・大正・昭和の新聞検索システムとそれを作る人たち【歴史的オープンデータ活用術⑤】｜詳細</title>
+<style>
+
+
+
+
+
+  :root {
+    --bg: #f3f6f4;
+    --bg-soft: #ffffff;
+    --surface: rgba(18, 42, 36, 0.04);
+    --surface-hover: rgba(18, 42, 36, 0.07);
+    --border: rgba(18, 42, 36, 0.12);
+    --text: #14201c;
+    --text-dim: #4a5c55;
+    --text-faint: #7a8c84;
+    --accent: #0f766e;
+    --ink-grad: linear-gradient(115deg, #0f766e 0%, #1a8f6a 48%, #c45c26 100%);
+  }
+  [data-theme="dark"] {
+    --bg: #0e1412;
+    --bg-soft: #151c19;
+    --surface: rgba(232, 244, 238, 0.05);
+    --surface-hover: rgba(232, 244, 238, 0.09);
+    --border: rgba(232, 244, 238, 0.12);
+    --text: #e8f0ec;
+    --text-dim: #a7b8b0;
+    --text-faint: #73857c;
+    --accent: #2dd4bf;
+    --ink-grad: linear-gradient(115deg, #2dd4bf 0%, #5eead4 45%, #f0a06a 100%);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background:
+      radial-gradient(900px 420px at 12% -10%, rgba(15, 118, 110, 0.14), transparent 55%),
+      var(--bg);
+    color: var(--text);
+    font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP",
+      -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    line-height: 1.8;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 0 24px; }
+  .top {
+    padding: 28px 0 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .back {
+    color: var(--text-dim);
+    text-decoration: none;
+    font-size: 0.9rem;
+  }
+  .back:hover { color: var(--text); }
+  .back::before { content: "← "; }
+  .theme-btn {
+    width: 36px; height: 36px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface);
+    color: var(--text-dim);
+    cursor: pointer;
+  }
+  article { padding: 28px 0 48px; }
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 14px;
+  }
+  .tag {
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 0.74rem;
+    font-weight: 600;
+  }
+  .tag[data-cat="service"] { background: rgba(15, 118, 110, 0.14); color: #0f766e; }
+  .tag[data-cat="core"] { background: rgba(196, 92, 38, 0.14); color: #b45309; }
+  .tag[data-cat="general"] { background: rgba(37, 99, 235, 0.12); color: #1d4ed8; }
+  .tag[data-cat="interest"] { background: rgba(71, 85, 105, 0.14); color: #334155; }
+  [data-theme="dark"] .tag[data-cat="service"] { color: #5eead4; background: rgba(45, 212, 191, 0.14); }
+  [data-theme="dark"] .tag[data-cat="core"] { color: #f0a06a; background: rgba(240, 160, 106, 0.14); }
+  [data-theme="dark"] .tag[data-cat="general"] { color: #93c5fd; background: rgba(96, 165, 250, 0.14); }
+  [data-theme="dark"] .tag[data-cat="interest"] { color: #cbd5e1; background: rgba(148, 163, 184, 0.16); }
+  .pop, .source-label { font-size: 0.8rem; color: var(--text-faint); }
+  h1 {
+    margin: 0 0 18px;
+    font-size: clamp(1.4rem, 3.5vw, 1.9rem);
+    line-height: 1.4;
+    letter-spacing: -0.02em;
+  }
+  .body {
+    margin: 0 0 28px;
+    color: var(--text-dim);
+    font-size: 1rem;
+  }
+  .body p { margin: 0 0 1em; }
+  .cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 12px 18px;
+    border-radius: 10px;
+    background: var(--accent);
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+  .cta:hover { filter: brightness(1.05); }
+  footer {
+    padding: 0 0 40px;
+    color: var(--text-faint);
+    font-size: 0.82rem;
+  }
+
+
+
+
+
+</style>
+</head>
+<body data-theme="light">
+  <div class="wrap top">
+    <a class="back" href="../issue-2026-12-19.html">一覧へ戻る</a>
+    <button class="theme-btn" id="theme-toggle" aria-label="配色を切り替える">◐</button>
+  </div>
+  <article class="wrap">
+        <div class="meta">
+      <span class="tag" data-cat="interest">気になるキーワード</span>
+      <span class="pop">はてな 20 users · OCR</span>
+      <span class="source-label">はてな</span>
+    </div>
+    <h1>全国のジャーナリスト、歴史研究者に知ってもらいたい！ 明治・大正・昭和の新聞検索システムとそれを作る人たち【歴史的オープンデータ活用術⑤】</h1>
+    <div class="body">
+      <p>山本竜也、SlowNews、2026年12月14日11時30分。はてなブックマークは取得時点で20 users。気になるキーワード「OCR」の最近の検索で、未使用の記事のなかではブックマークが多かった。同じ連載の第6回（別URL）は12月17日号で扱った。今回は、システムを作った側へのインタビューである第5回。</p>
+      <p>明治・大正・昭和の新聞は検索しづらい、と筆者は書く。創刊以来の紙面をテキスト検索できる新聞として、北海道新聞、岩手日報、佐賀新聞を挙げる。北海道新聞は札幌市図書・情報館と室蘭市図書館、岩手日報は岩手県立図書館、佐賀新聞は佐賀県立図書館と唐津市近代図書館で利用できる、とある。</p>
+      <p>全国紙の例として、朝日新聞クロスサーチは1985年以降の記事を全文検索できるが、それ以前はのちに付加したキーワードでしか検索できない、と筆者は書く。読売と毎日も同様だ、とある。一方、OCRでデジタル画像のなかのすべての文字をテキスト検索できるシステムが現れ、新聞では札幌市図書・情報館の北海道新聞が、創刊の1887年（明治20年、当時は北海新聞）以降を検索できる、と書く。文字のかすれや汚れのため、完璧な検索ではない、ともある。</p>
+      <p>開発したのは株式会社マイクロフィッシュだと、同館の入札情報から筆者は掴んだ、と書く。東京営業所長の清山巧一氏と、札幌営業グループの佐藤弘樹氏に話を聞いた、とある。同社は1971年創業で、紙の資料をマイクロフィルムに撮影し、約30年前からマイクロフィルムスキャナーでデジタル画像化してきた、と清山氏は話す。</p>
+      <p>道新のMFビューアは2003年に作り、当時は日付検索だけだった、と清山氏は言う。OCR検索は2012年に導入し、これ以降にデジタル画像化した新聞にはOCR検索を付けられるようになった、とある。さらに昨年、AI-OCRという高精細なOCR検索を開発し、近年の新聞なら90%以上の精度で読み取れる、と話す。従来のOCRより高額なため、契約にはなかなか結びつかない、とも言う。新聞社は、商品価値があるのは過去20年くらいの記事だと考えている、と清山氏は見ている、と記事は書く。</p>
+    </div>
+    <a class="cta" href="https://slownews.com/n/n94307ead218b" target="_blank" rel="noopener">元記事を開く ↗</a>
+  </article>
+  <footer class="wrap">2026年12月19日時点の要約です。数値・主張は出典をご確認ください。</footer>
+<script>
+  const body = document.body;
+  const toggle = document.getElementById('theme-toggle');
+  const KEY = 'knowledge-work-news-theme';
+  const saved = localStorage.getItem(KEY);
+  if (saved) body.dataset.theme = saved;
+  toggle.addEventListener('click', () => {
+    const next = body.dataset.theme === 'dark' ? 'light' : 'dark';
+    body.dataset.theme = next;
+    localStorage.setItem(KEY, next);
+  });
+</script>
+</body>
+</html>
