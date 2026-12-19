@@ -5,7 +5,7 @@
 | 種別 | 源 | 運用 |
 | --- | --- | --- |
 | 日次 | はてな人気 IT／日経クロステック IT | **別プールで毎回両方**収集。効率化／根幹／汎用の9件ではてな≥2・日経≥2 |
-| 定点 | Thoughtworks Radar／Gartner 2027 | 保存・差分。**変化時は重点調査**。キーワードで Qiita（いいね）等の人気記事を探す |
+| 定点 | Thoughtworks Radar／Gartner 2027／トップカンファレンス | 保存・差分。**変化時は重点調査**。キーワードで Qiita（いいね）等の人気記事を探す |
 | 気になる | [`interest-keywords.md`](interest-keywords.md) | 一覧の第4欄（3件）。語の増減はこのファイルのみ |
 
 詳細はリポジトリ直下の `AGENTS.md` を正とする。
@@ -26,3 +26,10 @@
 - 公式記事: https://www.gartner.co.jp/ja/articles/top-technology-trends-2027
 - 保存: `gartner/top-technology-trends-2027.md`
 - 記事更新を確認したらスナップショットを差し替え、変化語をキーワード探索に回す
+
+## トップカンファレンス
+
+- 採用リスト（第1＋第2候補）: [`conferences/venues.md`](conferences/venues.md)
+- 前回確認: [`conferences/status.md`](conferences/status.md)
+- 新しい proceedings が出たら重点調査し、status を更新する
+- 日次の はてな／日経カウントには含めない

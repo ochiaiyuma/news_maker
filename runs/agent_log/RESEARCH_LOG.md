@@ -2,7 +2,7 @@
 
 **1. 最終目標 (Goal)**
 - 個人向けニュース探索エージェント
-- 人気ニュース＋最新技術定点（Thoughtworks Radar / Gartner）を組み合わせ、一覧→詳細の号を出す
+- 人気ニュース＋最新技術定点（Thoughtworks Radar / Gartner / トップカンファレンス）を組み合わせ、一覧→詳細の号を出す
 - Cursor Automations で毎日自動実行し、スマホから完成ページを読めるようにする
 
 **2. 現在のベストスコア (Current Best State)**
@@ -83,7 +83,8 @@
 **5. 次の計画 (Next Steps)**
 - [x] 情報源の使い方を変更（日次は系統別・偏り防止、定点は変化重点＋Qiitaいいね探索）
 - [x] 気になるキーワード欄を追加（`interest`・3件、語は `sources/interest-keywords.md`、初期: OCR）
-- [ ] Automations の Instructions を新しい `ops/AUTOMATION_PROMPT.md` に差し替え
+- [x] トップカンファレンス第1・第2候補を定点情報源に追加（`sources/conferences/`）
+- [ ] Automations の Instructions を新しい `ops/AUTOMATION_PROMPT.md` に差し替え（学会確認を含む）
 - [x] 2026-12-10 号を `validate_issue.py` PASS のあと main にマージし、Pages の一覧・詳細 01・12 が HTTP 200 か確認する（commit 67eb618、2026-12-09T22:14:22Z built）
 - [x] 2026-12-06 号で 12件・はてな6／日経3・OCR＋図面読み取りを構成（`validate_issue.py` PASS）
 - [x] 2026-12-07 号で 12件・はてな6／日経2／定点1・OCR（YomiToku、NDLOCR-Lite）＋図面読み取りを構成
