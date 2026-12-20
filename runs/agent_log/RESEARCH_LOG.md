@@ -7,8 +7,8 @@
 
 **2. 現在のベストスコア (Current Best State)**
 - 公開サイト: https://ochiaiyuma.github.io/news_maker/ （GitHub Pages・built 確認済み）
-- 公開済み最新号: https://ochiaiyuma.github.io/news_maker/issues/issue-2026-12-20.html （Pages status `built`、commit 6c83d41、2026-12-19T22:06:10Z。一覧・詳細 01・12 とアーカイブは HTTP 200）
-- 2026-12-21号: `issues/issue-2026-12-21.html`（12件。`validate_issue.py` PASS。前9件ははてな6・日経3。気になるキーワードは OCR（Clipboard History Qiita 2 LGTM、OCR専用APIの値段 Qiita 1 LGTM）と図面読み取り（GenDrawer 作図AI はてな 0）。Radar差分は追加0・移動0・削除0（比較先 snapshot-20261220、blip 117）。Gartnerは2026年11月5日更新のまま。main 反映はこれから）
+- 公開済み最新号: https://ochiaiyuma.github.io/news_maker/issues/issue-2026-12-21.html （Pages status `built`、commit fbfc1bf、2026-12-20T22:10:18Z。一覧・詳細 01・12 とアーカイブは HTTP 200）
+- 2026-12-21号: `issues/issue-2026-12-21.html`（12件。`validate_issue.py` PASS。PR #18 を main にマージ、commit fbfc1bf。前9件ははてな6・日経3。気になるキーワードは OCR（Clipboard History Qiita 2 LGTM、OCR専用APIの値段 Qiita 1 LGTM）と図面読み取り（GenDrawer 作図AI はてな 0）。Radar差分は追加0・移動0・削除0（比較先 snapshot-20261220、blip 117）。Gartnerは2026年11月5日更新のまま）
 - 2026-12-20号: `issues/issue-2026-12-20.html`（12件。`validate_issue.py` PASS。PR #16 を main にマージ、commit 6c83d41。前9件ははてな6・日経3。気になるキーワードは OCR（紙タイムカード Qiita 3 LGTM、縦書きOCR比較 Qiita 1 LGTM）と図面読み取り（ジンベイ GenDrawer はてな 0）。Radar差分は追加0・移動0・削除0（比較先 snapshot-20261219、blip 117）。Gartnerは2026年11月5日更新のまま）
 - 2026-12-19号: `issues/issue-2026-12-19.html`（12件。`validate_issue.py` PASS。PR #15 を main にマージ、commit 538bec6。前9件ははてな6・日経3。気になるキーワードは OCR（新聞検索 はてな 20、ドキュメント解析 Zenn 12 いいね / はてな 5）と図面読み取り（業務システム.com はてな 0、2026-12-18更新）。Radar差分は追加0・移動0・削除0（比較先 snapshot-20261218、blip 117）。Gartnerは2026年11月5日更新のまま）
 - 2026-12-18号: `issues/issue-2026-12-18.html`（12件。`validate_issue.py` PASS。PR #14 を main にマージ、commit b787d75。前9件ははてな6・日経3。気になるキーワードは OCR（Ollama OCR、Qiita 2 LGTM）と図面読み取り（KKG ONE はてな 2、DNP はてな 1）。Radar差分は追加0・移動0・削除0（比較先 snapshot-20261217、blip 117）。Gartnerは2026年11月5日更新のまま）
@@ -88,13 +88,14 @@
 - **Fact**: 2026-12-20 号は commit 6c83d41 が Pages `built`（2026-12-19T22:06:10Z）で、一覧・詳細01・詳細12とアーカイブは HTTP 200。アーカイブに 2026-12-20 のリンクがある
 - **Fact**: 2026-12-21 の日経3本（LINEヤフーの Agent i、AIエージェントの万年PoC、動画生成の自己回帰）は、取得時点で冒頭以外が有料会員限定だった。Agent i はトークルーム新機能と2027年のキャラクター支援まで、万年PoCは業務評価項目の3分類の見出しまで、動画生成は自己回帰と Genie 3 までが無料範囲だった
 - **Fact**: 2026-12-21 号は `validate_issue.py` PASS。ローカルで一覧12件、`#interest`、配色キー `knowledge-work-news-theme` の切り替えが詳細01まで残り、一覧へ戻るとダークのまま、詳細01の元記事リンク、詳細12の元記事リンク、幅390pxと1280pxで横あふれなしを確認した。アーカイブの「OCR」検索は33件、クリアで一覧先頭が2026-12-21、存在しない語は0件だった
+- **Fact**: 2026-12-21 号は commit fbfc1bf が Pages `built`（2026-12-20T22:10:18Z）で、一覧・詳細01・詳細12とアーカイブは HTTP 200。アーカイブに 2026-12-21 のリンクがある
 
 **5. 次の計画 (Next Steps)**
 - [x] 情報源の使い方を変更（日次は系統別・偏り防止、定点は変化重点＋Qiitaいいね探索）
 - [x] 気になるキーワード欄を追加（`interest`・3件、語は `sources/interest-keywords.md`、初期: OCR）
 - [x] トップカンファレンス第1・第2候補を定点情報源に追加（`sources/conferences/`）
 - [ ] Automations の Instructions を新しい `ops/AUTOMATION_PROMPT.md` に差し替え（学会確認を含む）
-- [ ] 2026-12-21 号を `validate_issue.py` PASS のあと main にマージし、Pages の一覧・詳細 01・12 が HTTP 200 か確認する
+- [x] 2026-12-21 号を `validate_issue.py` PASS のあと main にマージし、Pages の一覧・詳細 01・12 が HTTP 200 か確認する（commit fbfc1bf、2026-12-20T22:10:18Z built）
 - [x] 2026-12-10 号を `validate_issue.py` PASS のあと main にマージし、Pages の一覧・詳細 01・12 が HTTP 200 か確認する（commit 67eb618、2026-12-09T22:14:22Z built）
 - [x] 2026-12-06 号で 12件・はてな6／日経3・OCR＋図面読み取りを構成（`validate_issue.py` PASS）
 - [x] 2026-12-07 号で 12件・はてな6／日経2／定点1・OCR（YomiToku、NDLOCR-Lite）＋図面読み取りを構成
