@@ -8,6 +8,7 @@
 **2. 現在のベストスコア (Current Best State)**
 - 公開サイト: https://ochiaiyuma.github.io/news_maker/ （GitHub Pages・built 確認済み）
 - 公開済み最新号: https://ochiaiyuma.github.io/news_maker/issues/issue-2026-12-20.html （Pages status `built`、commit 6c83d41、2026-12-19T22:06:10Z。一覧・詳細 01・12 とアーカイブは HTTP 200）
+- 2026-12-21号: `issues/issue-2026-12-21.html`（12件。`validate_issue.py` PASS。前9件ははてな6・日経3。気になるキーワードは OCR（Clipboard History Qiita 2 LGTM、OCR専用APIの値段 Qiita 1 LGTM）と図面読み取り（GenDrawer 作図AI はてな 0）。Radar差分は追加0・移動0・削除0（比較先 snapshot-20261220、blip 117）。Gartnerは2026年11月5日更新のまま。main 反映はこれから）
 - 2026-12-20号: `issues/issue-2026-12-20.html`（12件。`validate_issue.py` PASS。PR #16 を main にマージ、commit 6c83d41。前9件ははてな6・日経3。気になるキーワードは OCR（紙タイムカード Qiita 3 LGTM、縦書きOCR比較 Qiita 1 LGTM）と図面読み取り（ジンベイ GenDrawer はてな 0）。Radar差分は追加0・移動0・削除0（比較先 snapshot-20261219、blip 117）。Gartnerは2026年11月5日更新のまま）
 - 2026-12-19号: `issues/issue-2026-12-19.html`（12件。`validate_issue.py` PASS。PR #15 を main にマージ、commit 538bec6。前9件ははてな6・日経3。気になるキーワードは OCR（新聞検索 はてな 20、ドキュメント解析 Zenn 12 いいね / はてな 5）と図面読み取り（業務システム.com はてな 0、2026-12-18更新）。Radar差分は追加0・移動0・削除0（比較先 snapshot-20261218、blip 117）。Gartnerは2026年11月5日更新のまま）
 - 2026-12-18号: `issues/issue-2026-12-18.html`（12件。`validate_issue.py` PASS。PR #14 を main にマージ、commit b787d75。前9件ははてな6・日経3。気になるキーワードは OCR（Ollama OCR、Qiita 2 LGTM）と図面読み取り（KKG ONE はてな 2、DNP はてな 1）。Radar差分は追加0・移動0・削除0（比較先 snapshot-20261217、blip 117）。Gartnerは2026年11月5日更新のまま）
@@ -27,6 +28,7 @@
 - Automation プロンプト: `ops/AUTOMATION_PROMPT.md`（PR 後に main マージまで指示）
 
 **3. これまでの実験記録 (Completed Steps & Observations)**
+- [2026/12/21] JST 2026-12-21 号を作成。Radar 差分は追加0・移動0・削除0（比較先 snapshot-20261220、blip 117）。Gartner ページは 2026年11月5日更新のまま、10トレンドは保存と一致。前9件ははてな6（AI漫画キット 443、Intelligent UI 92、形式言語比較 101、What Comes After Agentic Coding 91、きしだの知識差 317、日本語音声合成の読み 99）・日経3（LINEヤフーの Agent i、AIエージェントの万年PoC、動画生成の自己回帰。はてなはいずれも 0。3本とも冒頭以外が有料会員限定）。形式言語比較は当日のはてなプールと Radar の Quint が一致。Agentic Coding の次は当日のはてなプールとハーネスの定点キーワードが一致。気になるキーワードは OCR（Clipboard History Qiita 2 LGTM、OCR専用APIの値段 Qiita 1 LGTM）と図面読み取り（GenDrawer 作図AI、はてな 0）。DPoP、銀行アプリ、1Password、偽ショッピング、情報漏えい、脆弱性、5G、ドローン、ハード単体は除外。学会は NeurIPS 2025、ICML 2026、CVPR 2026、ICCV 2025、ACL 2026、EMNLP 2026 が前回と同じ。AAAI と ICLR は取得時 403。当日号には学会論文そのものは入れていない
 - [2026/12/20] JST 2026-12-20 号を作成。Radar 差分は追加0・移動0・削除0（比較先 snapshot-20261219、blip 117）。Gartner ページは 2026年11月5日更新のまま、10トレンドは保存と一致。前9件ははてな6（共有スキル 209、iOSアプリ内MCP 37、Rattle GitHub 177、Lean入門 27、chibi-tts 115、AIコスト 48）・日経3（Everything、報酬ハッキング、PwCのAI活用調査。はてなは 0 / 1 / 0。Everything以外の2本は冒頭以外が有料会員限定）。気になるキーワードは OCR（紙タイムカード Qiita 3 LGTM、縦書きOCR比較 Qiita 1 LGTM）と図面読み取り（ジンベイ GenDrawer、はてな 0）。銀行アプリ停止、不正アクセス、情報漏えい、WAF、脆弱性、テスラバルブ、5G、ドローン、ハード単体は除外。Gemini Helium は 12/19 号で使用済みのため再掲しない。学会は NeurIPS 2025、ICML 2026、CVPR 2026、ICCV 2025 が前回と同じ。EMNLP 2026 proceedings のページは実測できた。当日号には学会論文そのものは入れていない。`validate_issue.py` PASS。ローカルで一覧12件、`#interest`、配色キーの切り替えが詳細01まで残り、一覧へ戻るとダークのまま、詳細01と詳細12の元記事リンク、幅390pxと1280pxで横あふれなし、アーカイブ検索の「OCR」で31件、クリアで先頭が当日号、該当なしの文言を確認した
 - [2026/12/19] JST 2026-12-19 号を作成。Radar 差分は追加0・移動0・削除0（比較先 snapshot-20261218、blip 117）。Gartner ページは 2026年11月5日更新のまま、10トレンドは保存と一致。前9件ははてな6（Claude Code Projects 34、認知負荷 30、デザインハーネス 33、DDIA第2版 106、Gemini Helium 8、ローカルLLMまとめ 245）・日経3（京都市の基幹系係争、AIクローラー、三菱UFJのBizMO。はてなはいずれも 0。冒頭以外は会員向け）。デザインハーネスは当日のはてなプールと Gartner No.5 が一致。Qiitaの未使用ハーネス記事はいいね6で、当日のはてな記事（33 users）より低かった。気になるキーワードは OCR（マイクロフィッシュの新聞検索 はてな 20、ドキュメント解析 Zenn 12 いいね / はてな 5）と図面読み取り（自作図面20枚、はてな 0。ページはプロモーションを含むと明記）。不正アクセス、情報漏えい、証明書失効、脆弱性、5G、ドローン、ハード単体、生物学仮説の速報は除外。`validate_issue.py` PASS。ローカルで一覧12件、`#interest`、配色キーの切り替えが詳細01まで残り、一覧へ戻るとダークのまま、詳細01と詳細12の元記事リンク、幅390pxと1280pxで横あふれなし、アーカイブ検索の「OCR」で当日2件、クリアで先頭が当日号、該当なしの文言を確認した
 - [2026/12/18] JST 2026-12-18 号を作成。Radar 差分は追加0・移動0・削除0（比較先 snapshot-20261217、blip 117）。Gartner ページは 2026年11月5日更新のまま、10トレンドは保存と一致。前9件ははてな6（デジタル庁ガイドブック 316、朝の改善PR 82、Claude Codeのセットアップ 81、Software Factoryへの疑問 53、Rex 106、ローカルLLM 102 / Qiita 14 LGTM）・日経3（森永製菓の要員計画、ループ型Transformer、現場AIの23兆円。はてなはいずれも 0。冒頭以外は有料会員限定）。ハーネスとローカルモデルは当日のはてなプールと一致。Qiitaの未使用ハーネス記事はいいね6や3で、当日のはてな記事より低かった。気になるキーワードは OCR（Ollama + ollama-ocr、Qiita 2 LGTM / はてな 0）と図面読み取り（KKG ONE はてな 2、DNP はてな 1）。不正アクセス、脆弱性、半導体盗難、SSD値下げ、5G、ドローン、攻撃記事は除外。`validate_issue.py` PASS。ローカルで一覧12件、`#interest`、配色キーの切り替えが詳細01まで残り、一覧へ戻るとダークのまま、詳細01と詳細12の元記事リンク、幅390pxと1280pxで横あふれなしを確認した
@@ -84,12 +86,15 @@
 - **Fact**: 2026-12-20 の日経のうち、報酬ハッキングとPwC調査は取得時点で冒頭以外が有料会員限定だった。Everything は導入まで読めた。縦書きOCRのQiita記事は、筆者がベンチマークを管理し有料APIも提供していると本文に書いてある
 - **Fact**: 2026-12-20 号はローカルで一覧12件、`#interest`、配色キー `knowledge-work-news-theme` の切り替えが詳細01まで残り、一覧へ戻るとダークのまま、詳細01の元記事リンク、詳細12の元記事リンク、幅390pxと1280pxで横あふれなしを確認した。アーカイブの「OCR」検索は31件、クリアで一覧先頭が2026-12-20、存在しない語は0件だった
 - **Fact**: 2026-12-20 号は commit 6c83d41 が Pages `built`（2026-12-19T22:06:10Z）で、一覧・詳細01・詳細12とアーカイブは HTTP 200。アーカイブに 2026-12-20 のリンクがある
+- **Fact**: 2026-12-21 の日経3本（LINEヤフーの Agent i、AIエージェントの万年PoC、動画生成の自己回帰）は、取得時点で冒頭以外が有料会員限定だった。Agent i はトークルーム新機能と2027年のキャラクター支援まで、万年PoCは業務評価項目の3分類の見出しまで、動画生成は自己回帰と Genie 3 までが無料範囲だった
+- **Fact**: 2026-12-21 号は `validate_issue.py` PASS。ローカルで一覧12件、`#interest`、配色キー `knowledge-work-news-theme` の切り替えが詳細01まで残り、一覧へ戻るとダークのまま、詳細01の元記事リンク、詳細12の元記事リンク、幅390pxと1280pxで横あふれなしを確認した。アーカイブの「OCR」検索は33件、クリアで一覧先頭が2026-12-21、存在しない語は0件だった
 
 **5. 次の計画 (Next Steps)**
 - [x] 情報源の使い方を変更（日次は系統別・偏り防止、定点は変化重点＋Qiitaいいね探索）
 - [x] 気になるキーワード欄を追加（`interest`・3件、語は `sources/interest-keywords.md`、初期: OCR）
 - [x] トップカンファレンス第1・第2候補を定点情報源に追加（`sources/conferences/`）
 - [ ] Automations の Instructions を新しい `ops/AUTOMATION_PROMPT.md` に差し替え（学会確認を含む）
+- [ ] 2026-12-21 号を `validate_issue.py` PASS のあと main にマージし、Pages の一覧・詳細 01・12 が HTTP 200 か確認する
 - [x] 2026-12-10 号を `validate_issue.py` PASS のあと main にマージし、Pages の一覧・詳細 01・12 が HTTP 200 か確認する（commit 67eb618、2026-12-09T22:14:22Z built）
 - [x] 2026-12-06 号で 12件・はてな6／日経3・OCR＋図面読み取りを構成（`validate_issue.py` PASS）
 - [x] 2026-12-07 号で 12件・はてな6／日経2／定点1・OCR（YomiToku、NDLOCR-Lite）＋図面読み取りを構成
