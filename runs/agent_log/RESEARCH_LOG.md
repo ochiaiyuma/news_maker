@@ -7,8 +7,8 @@
 
 **2. 現在のベストスコア (Current Best State)**
 - 公開サイト: https://ochiaiyuma.github.io/news_maker/ （GitHub Pages・built 確認済み）
-- 公開済み最新号: https://ochiaiyuma.github.io/news_maker/issues/issue-2026-12-21.html （Pages status `built`、commit fbfc1bf、2026-12-20T22:10:18Z。一覧・詳細 01・12 とアーカイブは HTTP 200）
-- 2026-12-22号（ローカル、main 反映前）: `issues/issue-2026-12-22.html`（12件。前9件ははてな6・日経3。気になるキーワードは OCR（Roboflow Playground Qiita 6 LGTM、名刺1000枚 Qiita 3 LGTM）と図面読み取り（Zenn 9 いいね）。Radar差分は追加0・移動0・削除0（比較先 snapshot-20261221、blip 117）。Gartnerは2026年11月5日更新のまま）
+- 公開済み最新号: https://ochiaiyuma.github.io/news_maker/issues/issue-2026-12-22.html （Pages status `built`、commit 2607d5f、2026-12-21T22:17:23Z。一覧・詳細 01・12 とアーカイブは HTTP 200）
+- 2026-12-22号: `issues/issue-2026-12-22.html`（12件。`validate_issue.py` PASS。PR #20 を main にマージ、commit 2607d5f。前9件ははてな6・日経3。気になるキーワードは OCR（Roboflow Playground Qiita 6 LGTM、名刺1000枚 Qiita 3 LGTM）と図面読み取り（Zenn 9 いいね）。Radar差分は追加0・移動0・削除0（比較先 snapshot-20261221、blip 117）。Gartnerは2026年11月5日更新のまま）
 - 2026-12-21号: `issues/issue-2026-12-21.html`（12件。`validate_issue.py` PASS。PR #18 を main にマージ、commit fbfc1bf。前9件ははてな6・日経3。気になるキーワードは OCR（Clipboard History Qiita 2 LGTM、OCR専用APIの値段 Qiita 1 LGTM）と図面読み取り（GenDrawer 作図AI はてな 0）。Radar差分は追加0・移動0・削除0（比較先 snapshot-20261220、blip 117）。Gartnerは2026年11月5日更新のまま）
 - 2026-12-20号: `issues/issue-2026-12-20.html`（12件。`validate_issue.py` PASS。PR #16 を main にマージ、commit 6c83d41。前9件ははてな6・日経3。気になるキーワードは OCR（紙タイムカード Qiita 3 LGTM、縦書きOCR比較 Qiita 1 LGTM）と図面読み取り（ジンベイ GenDrawer はてな 0）。Radar差分は追加0・移動0・削除0（比較先 snapshot-20261219、blip 117）。Gartnerは2026年11月5日更新のまま）
 - 2026-12-19号: `issues/issue-2026-12-19.html`（12件。`validate_issue.py` PASS。PR #15 を main にマージ、commit 538bec6。前9件ははてな6・日経3。気になるキーワードは OCR（新聞検索 はてな 20、ドキュメント解析 Zenn 12 いいね / はてな 5）と図面読み取り（業務システム.com はてな 0、2026-12-18更新）。Radar差分は追加0・移動0・削除0（比較先 snapshot-20261218、blip 117）。Gartnerは2026年11月5日更新のまま）
@@ -94,9 +94,10 @@
 - **Fact**: 2026-12-22 の日経3本（限界稼働、AIエージェントの精度の壁、業務遂行能力の1年）は、取得時点で冒頭以外が会員向けだった。限界稼働は定義まで、精度の壁は隣に座って使ってもらうところまで、業務遂行能力は2月・4月・9月の分野までが無料範囲だった。Nazunaの記事は2ページまで取得し、給与引き上げの背景と「今でトントンぐらい」は2ページ目の記載
 - **Fact**: edama-petit の「国内フルスクラッチで最も高い」は、Third Intelligenceの記事が2026年12月時点の比較として書いた主張。Noetraとの8種類の比較と約48分の1の計算コストも同記事の記載
 - **Fact**: 2026-12-22 号は `validate_issue.py` PASS。ローカルで一覧12件、`#interest`、配色キー `knowledge-work-news-theme` の切り替えが詳細01まで残り、一覧へ戻るとダークのまま、詳細01と詳細12の元記事リンク、幅390pxと1280pxで横あふれなしを確認した。直した検索インデックスでは「OCR」が36件で当日分のタグは気になるキーワード、「ハーネス」は25件で4分野のタグが出た
+- **Fact**: 2026-12-22 号は commit 2607d5f が Pages `built`（2026-12-21T22:17:23Z）で、一覧・詳細01・詳細12とアーカイブは HTTP 200。アーカイブに 2026-12-22 のリンクがある
 
 **5. 次の計画 (Next Steps)**
-- [ ] 2026-12-22 号を `validate_issue.py` PASS のあと main にマージし、Pages の一覧・詳細 01・12 が HTTP 200 か確認する
+- [x] 2026-12-22 号を `validate_issue.py` PASS のあと main にマージし、Pages の一覧・詳細 01・12 が HTTP 200 か確認する（commit 2607d5f、2026-12-21T22:17:23Z built）
 - [x] 情報源の使い方を変更（日次は系統別・偏り防止、定点は変化重点＋Qiitaいいね探索）
 - [x] 気になるキーワード欄を追加（`interest`・3件、語は `sources/interest-keywords.md`、初期: OCR）
 - [x] トップカンファレンス第1・第2候補を定点情報源に追加（`sources/conferences/`）
