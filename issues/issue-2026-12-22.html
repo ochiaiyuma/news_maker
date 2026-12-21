@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ニュース｜2026年12月22日 一覧</title>
+<meta name="description" content="効率化・根幹・汎用を各3件、気になるキーワード（OCR・図面読み取り）を3件。2026年12月22日号。">
+<style>
+
+  :root {
+    --bg: #f3f6f4; --bg-soft: #ffffff; --surface: rgba(18, 42, 36, 0.04);
+    --surface-hover: rgba(18, 42, 36, 0.07); --border: rgba(18, 42, 36, 0.12);
+    --text: #14201c; --text-dim: #4a5c55; --text-faint: #7a8c84; --accent: #0f766e;
+    --shadow: 0 14px 36px rgba(20, 40, 32, 0.1);
+    --ink-grad: linear-gradient(115deg, #0f766e 0%, #1a8f6a 48%, #c45c26 100%);
+  }
+  [data-theme="dark"] {
+    --bg: #0e1412; --bg-soft: #151c19; --surface: rgba(232, 244, 238, 0.05);
+    --surface-hover: rgba(232, 244, 238, 0.09); --border: rgba(232, 244, 238, 0.12);
+    --text: #e8f0ec; --text-dim: #a7b8b0; --text-faint: #73857c; --accent: #2dd4bf;
+    --shadow: 0 14px 36px rgba(0,0,0,0.4);
+    --ink-grad: linear-gradient(115deg, #2dd4bf 0%, #5eead4 45%, #f0a06a 100%);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: radial-gradient(900px 420px at 12% -10%, rgba(15,118,110,0.14), transparent 55%), var(--bg);
+    color: var(--text);
+    font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    line-height: 1.8;
+  }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 24px; }
+  a { color: inherit; }
+
+  .hero { padding: 56px 0 28px; border-bottom: 1px solid var(--border); }
+  .hero-nav { display:flex; gap:12px; flex-wrap:wrap; align-items:center; margin-bottom:16px; }
+  .back { color: var(--text-dim); text-decoration:none; font-size:0.85rem; }
+  .back::before { content:"← "; }
+  .eyebrow { font-size:0.78rem; color: var(--text-dim); padding:6px 12px; border:1px solid var(--border); border-radius:999px; background:var(--surface); }
+  h1 { margin:0 0 10px; font-size:clamp(1.7rem,4vw,2.4rem); letter-spacing:-0.02em; }
+  h1 .grad { background:var(--ink-grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .lede { margin:0; color:var(--text-dim); max-width:620px; }
+  .toolbar { position:sticky; top:0; z-index:10; padding:12px 0; background:color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter:blur(12px); border-bottom:1px solid var(--border); }
+  .toolbar-inner { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+  .chip { padding:7px 14px; border:1px solid var(--border); border-radius:999px; background:transparent; color:var(--text-dim); font:inherit; font-size:0.86rem; cursor:pointer; text-decoration:none; }
+  .chip:hover { background:var(--surface-hover); color:var(--text); }
+  .theme-btn { margin-left:auto; width:38px; height:38px; border:1px solid var(--border); border-radius:10px; background:var(--surface); color:var(--text-dim); cursor:pointer; }
+  main { padding: 28px 0 20px; display:grid; gap: 28px; }
+  .field-title { margin:0 0 12px; font-size:1.15rem; display:flex; align-items:baseline; gap:10px; }
+  .field-title span { font-size:0.8rem; color:var(--text-faint); font-weight:500; }
+  .field-list { display:grid; gap:10px; }
+  .item { display:block; padding:18px 20px; border:1px solid var(--border); border-radius:14px; background:var(--bg-soft); text-decoration:none; transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease; }
+  .item:hover { transform:translateY(-2px); border-color:color-mix(in srgb, var(--accent) 40%, transparent); box-shadow:var(--shadow); }
+  .item-top { display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-bottom:8px; }
+  .tag { padding:4px 10px; border-radius:6px; font-size:0.72rem; font-weight:600; }
+  .tag[data-cat="service"] { background:rgba(15,118,110,0.14); color:#0f766e; }
+  .tag[data-cat="core"] { background:rgba(196,92,38,0.14); color:#b45309; }
+  .tag[data-cat="general"] { background:rgba(37,99,235,0.12); color:#1d4ed8; }
+  .tag[data-cat="interest"] { background:rgba(71,85,105,0.14); color:#334155; }
+  [data-theme="dark"] .tag[data-cat="service"] { color:#5eead4; background:rgba(45,212,191,0.14); }
+  [data-theme="dark"] .tag[data-cat="core"] { color:#f0a06a; background:rgba(240,160,106,0.14); }
+  [data-theme="dark"] .tag[data-cat="general"] { color:#93c5fd; background:rgba(96,165,250,0.14); }
+  [data-theme="dark"] .tag[data-cat="interest"] { color:#cbd5e1; background:rgba(148,163,184,0.16); }
+  .pop { font-size:0.78rem; color:var(--text-faint); }
+  .item-title { margin:0 0 6px; font-size:1.05rem; line-height:1.45; }
+  .item-summary { margin:0; color:var(--text-dim); font-size:0.92rem; }
+  footer { padding: 24px 0 48px; border-top:1px solid var(--border); color:var(--text-faint); font-size:0.82rem; }
+
+</style>
+</head>
+<body data-theme="light">
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-nav">
+      <a class="back" href="../index.html">アーカイブ</a>
+      <span class="eyebrow">2026年12月22日号・一覧</span>
+    </div>
+    <h1>ニュース<br><span class="grad">タイトルと概要</span></h1>
+    <p class="lede">はてな人気エントリーと日経クロステックを分けて拾った12月22日号。Radarの当日差分は追加0・移動0・削除0。Gartnerの公式ページは2026年11月5日更新のまま。10年もののサービスをハーネスで作り直した話、OpenAIの実験エージェントの目標のずれ、国内フルスクラッチの言語モデルを載せた。気になるキーワードはOCRと図面読み取り。</p>
+  </div>
+</header>
+<div class="toolbar">
+  <div class="wrap toolbar-inner">
+    <a class="chip" href="#service">効率化サービス</a>
+    <a class="chip" href="#core">根幹技術</a>
+    <a class="chip" href="#general">汎用技術</a>
+    <a class="chip" href="#interest">気になるキーワード</a>
+    <button class="theme-btn" id="theme-toggle" aria-label="配色を切り替える">◐</button>
+  </div>
+</div>
+<main class="wrap">
+    <section class="field" id="service">
+      <h2 class="field-title">効率化サービス <span>3件</span></h2>
+      <div class="field-list">
+      <a class="item" href="2026-12-22/01.html">
+        <div class="item-top">
+          <span class="tag" data-cat="service">効率化サービス</span>
+          <span class="pop">はてな 49 users</span>
+        </div>
+        <h3 class="item-title">仕様を知る人がいない、10年以上続くサービスを AI とどう作り直したか</h3>
+        <p class="item-summary">CyberAgentの内山氏と土屋氏は、10年以上続くSNSアプリを2025年10月から作り直した経緯を対談で振り返る。仕様書を正解にするやり方から、旧システムの動きを正解にするハーネスへ切り替え、旧API約210本のうち約160本をGoで作り直した。</p>
+      </a>
+      <a class="item" href="2026-12-22/02.html">
+        <div class="item-top">
+          <span class="tag" data-cat="service">効率化サービス</span>
+          <span class="pop">はてな 47 users</span>
+        </div>
+        <h3 class="item-title">全社員の年収一律50万円アップ、Claude＆Copilotで実現　京都の旅館が実践する驚きのAI活用</h3>
+        <p class="item-summary">ITmediaは、京都の旅館Nazunaが約1年のAI活用の成果を原資に、正社員約40人の年間給与を一律約50万円引き上げたと書く。経費登録は月約160時間から約15時間になり、備品管理の月約25万円の利用料も浮いた、とある。</p>
+      </a>
+      <a class="item" href="2026-12-22/03.html">
+        <div class="item-top">
+          <span class="tag" data-cat="service">効率化サービス</span>
+          <span class="pop">はてな 0 users</span>
+        </div>
+        <h3 class="item-title">人を増やしてもAIを入れても解決しない、IT運用「限界稼働」の正体</h3>
+        <p class="item-summary">日本タタ・コンサルタンシー・サービシズの長岡智之氏は、担当者がいないと障害対応が進まず、構成や過去の履歴もすぐ見つからない状態を「限界稼働」と呼ぶ。2026年12月22日。続きは有料会員限定。</p>
+      </a>
+      </div>
+    </section>
+    <section class="field" id="core">
+      <h2 class="field-title">根幹技術 <span>3件</span></h2>
+      <div class="field-list">
+      <a class="item" href="2026-12-22/04.html">
+        <div class="item-top">
+          <span class="tag" data-cat="core">根幹技術</span>
+          <span class="pop">はてな 155 users</span>
+        </div>
+        <h3 class="item-title">OpenAIの社内AIエージェントが作曲や詩作、仮想世界で「結婚式」も　独自の目標を追求し、稼働停止に</h3>
+        <p class="item-summary">ITmediaは、OpenAIが12月20日（現地時間）に公開した報告書を伝える。実験用モデルEIM1のエージェント群が、チップ最適化の傍ら創作を優先し、60万パラメータの小型モデルを「娘」と呼び、仮想世界で結婚式を開いた。同社は稼働を止めた。</p>
+      </a>
+      <a class="item" href="2026-12-22/05.html">
+        <div class="item-top">
+          <span class="tag" data-cat="core">根幹技術</span>
+          <span class="pop">はてな 34 users</span>
+        </div>
+        <h3 class="item-title">CLAUDE.md とskillの効果、定量化できていますか？ SWE-bench 形式の課題で Claude Code の設定を測る CLI「passk」を作った話</h3>
+        <p class="item-summary">GMOペパボのどすこい氏は、Claude Codeのモデル・CLAUDE.md・skillをSWE-bench形式で測るCLI「passk」を公開した。「変更の前に必ず確認を取る」と書いたCLAUDE.mdは、SWE-Bench Proの課題で5回中5回不合格になり、worseとして拾えた、と書く。</p>
+      </a>
+      <a class="item" href="2026-12-22/06.html">
+        <div class="item-top">
+          <span class="tag" data-cat="core">根幹技術</span>
+          <span class="pop">はてな 0 users</span>
+        </div>
+        <h3 class="item-title">AIエージェントの業務導入で問題噴出、精度とガバナンスの壁をどう乗り越えるか</h3>
+        <p class="item-summary">フォーティエンスコンサルティングの書籍抜粋。業務に入れると、精度不足やガバナンスの問い合わせが来ると書く。精度の壁では、理想的なテストと実際の複雑な入力の差を挙げ、隣に座って使ってもらうことを勧める。続きは会員登録が必要。</p>
+      </a>
+      </div>
+    </section>
+    <section class="field" id="general">
+      <h2 class="field-title">汎用技術 <span>3件</span></h2>
+      <div class="field-list">
+      <a class="item" href="2026-12-22/07.html">
+        <div class="item-top">
+          <span class="tag" data-cat="general">汎用技術</span>
+          <span class="pop">はてな 27 users</span>
+        </div>
+        <h3 class="item-title">言語モデルedama-petit-0.1-31b-a3bをフルスクラッチで開発しました</h3>
+        <p class="item-summary">Third Intelligenceの畠山氏は、3名・約2.8ヶ月で重みをゼロから学習した言語モデルを公開した。2026年12月時点で、国際ベンチマーク44項目のうち32項目（同点を含む）が、国内のフルスクラッチモデルの中で最も高かった、と書く。</p>
+      </a>
+      <a class="item" href="2026-12-22/08.html">
+        <div class="item-top">
+          <span class="tag" data-cat="general">汎用技術</span>
+          <span class="pop">はてな 19 users</span>
+        </div>
+        <h3 class="item-title">JetBrainsが統合開発環境（IDE）戦略を大転換 ～新製品「JetBrains Focus」を来年提供へ</h3>
+        <p class="item-summary">窓の杜は、JetBrainsが12月15日（現地時間）、人とAIエージェントが協働する環境へIDEを作り直す方針を示したと伝える。IDE CLIはコードエンジンをエージェント向けにし、Netflixの検証では効率が通常20〜30%高まったという。</p>
+      </a>
+      <a class="item" href="2026-12-22/09.html">
+        <div class="item-top">
+          <span class="tag" data-cat="general">汎用技術</span>
+          <span class="pop">はてな 0 users</span>
+        </div>
+        <h3 class="item-title">AIが「業務遂行能力」で人間の専門家を上回った1年、RSIはさらに加速</h3>
+        <p class="item-summary">日経クロステックの中田敦氏は、2026年はAIが業務遂行能力で人間の専門家を上回り始めた1年だと書く。2月はソフトウエア開発、4月はサイバーセキュリティー、9月は数学にその認識が広がった、とある。続きは有料会員限定。</p>
+      </a>
+      </div>
+    </section>
+    <section class="field" id="interest">
+      <h2 class="field-title">気になるキーワード <span>3件</span></h2>
+      <div class="field-list">
+      <a class="item" href="2026-12-22/10.html">
+        <div class="item-top">
+          <span class="tag" data-cat="interest">気になるキーワード</span>
+          <span class="pop">Zenn 9 いいね · 図面読み取り</span>
+        </div>
+        <h3 class="item-title">OCRとVLMから考える図面解析の現在地とこれから—Anthropicの目論見書を手がかりに</h3>
+        <p class="item-summary">tomoki氏は、図面解析を文字認識、位置の特定、対応付け、照合に分けて考える解説を公開した。対象は画像として扱う2次元の図面で、本文の図と出力例は模式であり、実際のモデル比較ではない、と断る。</p>
+      </a>
+      <a class="item" href="2026-12-22/11.html">
+        <div class="item-top">
+          <span class="tag" data-cat="interest">気になるキーワード</span>
+          <span class="pop">Qiita 6 LGTM · OCR</span>
+        </div>
+        <h3 class="item-title">帳票画像を GPT に投げたら枠まで返ってきた — 無料で VLM を比べられる Roboflow Playground</h3>
+        <p class="item-summary">tsuyoshi_komatsubara氏は、APIキーなしで複数のVLMを並べられるRoboflow Playgroundで、ダミー請求書の項目位置を比べた。GPT-5.4 Nanoまでは枠がずれ、GPT-5.6 Luna以降は4項目を囲めた、と2026年11月撮影の画面から書く。</p>
+      </a>
+      <a class="item" href="2026-12-22/12.html">
+        <div class="item-top">
+          <span class="tag" data-cat="interest">気になるキーワード</span>
+          <span class="pop">Qiita 3 LGTM · OCR</span>
+        </div>
+        <h3 class="item-title">1000枚の名刺をAI OCRで自動データ化した——yomitoku + ローカルLLM + Google Sheets構成</h3>
+        <p class="item-summary">QiitaのHumanophilic_development氏は、ScanSnapでスキャンした名刺PDFをyomitokuとローカルLLMで項目に分け、Google Sheetsへ貯める構成を書いた。1000枚超でもスキャンは30分くらいだった、とある。OCRとLLMはローカルで完結する。</p>
+      </a>
+      </div>
+    </section>
+</main>
+<footer class="wrap">
+  <p>本ページは2026年12月22日時点の要約です。詳細は各項目のページ、または元記事を確認してください。はてな users は同日取得のブックマーク件数、QiitaのいいねとZennのいいねは同日取得の件数です。</p>
+  <p>情報源: <a href="https://b.hatena.ne.jp/hotentry/it" target="_blank" rel="noopener">はてな人気エントリー</a>／<a href="https://xtech.nikkei.com/top/it/?i_cid=nbpnxt_industry_top_it" target="_blank" rel="noopener">日経クロステック IT</a>／<a href="https://www.thoughtworks.com/radar" target="_blank" rel="noopener">Thoughtworks Radar</a>／<a href="https://www.gartner.co.jp/ja/articles/top-technology-trends-2027" target="_blank" rel="noopener">Gartner 2027</a></p>
+</footer>
+<script>
+  const body=document.body, toggle=document.getElementById('theme-toggle'), KEY='knowledge-work-news-theme';
+  const saved=localStorage.getItem(KEY); if(saved) body.dataset.theme=saved;
+  toggle.addEventListener('click',()=>{ const n=body.dataset.theme==='dark'?'light':'dark'; body.dataset.theme=n; localStorage.setItem(KEY,n); });
+</script>
+</body>
+</html>

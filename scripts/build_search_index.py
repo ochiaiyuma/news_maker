@@ -41,7 +41,12 @@ def first(pattern: str, text: str, flags: int = 0) -> str:
 
 def parse_detail(path: Path, day: str, nn: str) -> dict | None:
     raw = path.read_text(encoding="utf-8", errors="replace")
-    cat = first(r'data-cat="([^"]+)"', raw)
+    # CSSにも data-cat="service" がある。本文のタグだけを見る。
+    visible = re.sub(r"<style\b[^>]*>.*?</style>", " ", raw, flags=re.I | re.S)
+    visible = re.sub(r"<script\b[^>]*>.*?</script>", " ", visible, flags=re.I | re.S)
+    cat = first(r'class="tag"[^>]*data-cat="([^"]+)"', visible) or first(
+        r'data-cat="([^"]+)"', visible
+    )
     title = first(r"<h1[^>]*>(.*?)</h1>", raw, re.S)
     title = strip_tags(title)
     if not title:
