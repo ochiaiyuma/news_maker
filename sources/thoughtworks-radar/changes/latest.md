@@ -1,7 +1,7 @@
 # Thoughtworks Radar 差分
 
-- 比較: `current.json(previous)` → `snapshot-20261220.json`
-- 生成: 2026-12-20T22:04:24Z
+- 比較: `current.json(previous)` → `snapshot-20261221.json`
+- 生成: 2026-12-21T22:01:12Z
 - 追加: 0 / 移動: 0 / 削除: 0 / 変化なし: 117
 
 ## 調査キュー（変化した技術）
