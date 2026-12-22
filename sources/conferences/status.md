@@ -1,6 +1,6 @@
 # カンファレンス確認スナップショット
 
-- 確認日: 2026-12-22（JST）
+- 確認日: 2026-12-23（JST）
 - 対象: [`venues.md`](venues.md) の第1・第2候補
 - このファイルは「前回どこまで見たか」の基準。新しい proceedings が出たら上書きする
 
@@ -14,7 +14,7 @@
 | IJCAI | IJCAI-ECAI 2026（Bremen） | https://www.ijcai.org/proceedings/ |
 | CVPR | CVPR 2026（2026-05-23 公開） | https://openaccess.thecvf.com/menu |
 | ICCV | ICCV 2025（2025-10-14 公開） | https://openaccess.thecvf.com/menu |
-| ICLR | OpenReview は取得時 403。会場ページは未取得 | https://openreview.net/ |
+| ICLR | ICLR 2026 proceedings | https://proceedings.iclr.cc/ |
 | ACL | ACL 2026（第64回）proceedings | https://aclanthology.org/venues/acl/ |
 | EMNLP | EMNLP 2026 proceedings（Budapest、2026-10-24〜29） | https://aclanthology.org/events/emnlp-2026/ |
 | NAACL | NAACL 2025 proceedings | https://aclanthology.org/venues/naacl/ |
@@ -31,5 +31,6 @@
 
 - 号作成時に各置き場を開き、この表より新しい年・巻が出ていれば差分メモを残して重点調査する
 - 論文タイトル・URLは推測しない
+- 2026-12-23 確認: NeurIPS は 2025 のまま（ページに 2026 の proceedings は見えず）。ICML は PMLR Volume 306 のまま。PMLR の新しい巻として Volume 362（AfriLang 2026）などが見えたが、venues.md の対象外。IJCAI は IJCAI-ECAI 2026 のまま。CVPR 2026 と ICCV 2025 は前回と同じ。CVF メニューの WACV 2027（2026-12-21 公開）と ACCV 2026（2026-12-07 公開）は対象外。ACL 2026、EMNLP 2026、NAACL 2025、ECCV 2024、CHI 2026、ICSE 2026、WWW 2026、OSDI 2026、SOSP 2026、PVLDB VOL 20 は前回と同じ最新年。AAAI は取得時に bot 確認の壁で年を読めず、前回記録の AAAI-26 を維持。**変化あり:** proceedings.iclr.cc に ICLR 2026 の proceedings が見えた。OpenReview の ICLR 2026 ページは curl では題が取れ、WebFetch は 403。当日号の気になるキーワードに ICLR 2026 の OCR-Reasoning Benchmark を入れた
 - 2026-12-22 確認: NeurIPS は 2025 のまま（ページに 2026 の proceedings は見えず）。ICML は PMLR Volume 306 のまま。PMLR の新しい巻として Volume 362（AfriLang 2026）、Volume 337（UAI 2026）、Volume 336（COLT 2026）などが見えたが、venues.md の対象外。IJCAI は IJCAI 2026 proceedings のまま。CVPR 2026（2026-05-23 公開）と ICCV 2025（2025-10-14 公開）は前回と同じ。CVF メニューの ACCV 2026（2026-12-07 公開）は対象外。ACL 2026、EMNLP 2026、NAACL 2025、ECCV 2024、CHI 2026、ICSE 2026、WWW 2026、OSDI 2026、SOSP 2026、PVLDB VOL 20 は前回と同じ最新年。AAAI は取得時に bot 確認の壁で年を読めず、前回記録の AAAI-26 を維持。OpenReview は HTML の殻だけで proceedings の年は見えず。当日号の12件には学会論文そのものは入れていない
 - 2026-12-21 確認: NeurIPS / ICML / IJCAI / CVPR / ICCV / ACL / EMNLP / NAACL / ECCV / CHI / ICSE / WWW / OSDI / SOSP / VLDB は前回と同じ最新年。AAAI と ICLR は取得時 403。CVF メニューに ACCV 2026（2026-12-07 公開）が見えたが、venues.md の対象外。当日号の12件には学会論文そのものは入れていない
