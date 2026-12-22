@@ -7,8 +7,8 @@
 
 **2. 現在のベストスコア (Current Best State)**
 - 公開サイト: https://ochiaiyuma.github.io/news_maker/ （GitHub Pages・built 確認済み）
-- 公開済み最新号（作業開始時点）: https://ochiaiyuma.github.io/news_maker/issues/issue-2026-12-22.html （Pages status `built`、commit 2607d5f、2026-12-21T22:17:23Z。一覧・詳細 01・12 とアーカイブは HTTP 200）
-- 2026-12-23号: `issues/issue-2026-12-23.html`（12件。`validate_issue.py` PASS。前9件ははてな5・日経4。気になるキーワードは図面読み取り（Zenn 7 いいね）と OCR（ICLR 2026、Azure Document Intelligence Qiita 2 LGTM）。Radar差分は追加0・移動0・削除0（比較先 snapshot-20261222、blip 117）。Gartnerは更新表示が2026年12月22日に変わり、10トレンドの名称は同じ。ICLR 2026 proceedings が proceedings.iclr.cc で見えた）
+- 公開済み最新号: https://ochiaiyuma.github.io/news_maker/issues/issue-2026-12-23.html （Pages status `built`、commit f898f49、2026-12-22T22:19:20Z。一覧・詳細 01・12 とアーカイブは HTTP 200）
+- 2026-12-23号: `issues/issue-2026-12-23.html`（12件。`validate_issue.py` PASS。PR #22 を main にマージ、commit f898f49。前9件ははてな5・日経4。気になるキーワードは図面読み取り（Zenn 7 いいね）と OCR（ICLR 2026、Azure Document Intelligence Qiita 2 LGTM）。Radar差分は追加0・移動0・削除0（比較先 snapshot-20261222、blip 117）。Gartnerは更新表示が2026年12月22日に変わり、10トレンドの名称は同じ。ICLR 2026 proceedings が proceedings.iclr.cc で見えた）
 - 2026-12-22号: `issues/issue-2026-12-22.html`（12件。`validate_issue.py` PASS。PR #20 を main にマージ、commit 2607d5f。前9件ははてな6・日経3。気になるキーワードは OCR（Roboflow Playground Qiita 6 LGTM、名刺1000枚 Qiita 3 LGTM）と図面読み取り（Zenn 9 いいね）。Radar差分は追加0・移動0・削除0（比較先 snapshot-20261221、blip 117）。Gartnerは2026年11月5日更新のまま）
 - 2026-12-21号: `issues/issue-2026-12-21.html`（12件。`validate_issue.py` PASS。PR #18 を main にマージ、commit fbfc1bf。前9件ははてな6・日経3。気になるキーワードは OCR（Clipboard History Qiita 2 LGTM、OCR専用APIの値段 Qiita 1 LGTM）と図面読み取り（GenDrawer 作図AI はてな 0）。Radar差分は追加0・移動0・削除0（比較先 snapshot-20261220、blip 117）。Gartnerは2026年11月5日更新のまま）
 - 2026-12-20号: `issues/issue-2026-12-20.html`（12件。`validate_issue.py` PASS。PR #16 を main にマージ、commit 6c83d41。前9件ははてな6・日経3。気になるキーワードは OCR（紙タイムカード Qiita 3 LGTM、縦書きOCR比較 Qiita 1 LGTM）と図面読み取り（ジンベイ GenDrawer はてな 0）。Radar差分は追加0・移動0・削除0（比較先 snapshot-20261219、blip 117）。Gartnerは2026年11月5日更新のまま）
@@ -100,9 +100,10 @@
 - **Fact**: 2026-12-23 の日経4本（PoC止まりにしない運用再設計、ITインフラAWARD、AIエージェントのROI、脱メインフレーム）は、取得時点で冒頭以外が会員向け、または途中までしか読めなかった。運用再設計は4ステップの中身、AWARDは議論の中身、脱メインフレームは撤退時期と FDE の説明が無料範囲になかった。ROI は KPIツリーの説明の途中まで読めた
 - **Fact**: 図面3D化の Zenn 記事は、途中に自社デモと30分の無料相談の案内がある
 - **Fact**: 2026-12-23 号は `validate_issue.py` PASS。ローカルで一覧12件、`#interest`、配色キー `knowledge-work-news-theme` の切り替えが詳細01まで残り、一覧へ戻るとダークのまま、詳細01と詳細12の元記事リンク、幅390pxと1280pxで横あふれなしを確認した。アーカイブの「OCR」検索は38件、「ハーネス」は26件、クリアで一覧先頭が2026-12-23、存在しない語は0件だった
+- **Fact**: 2026-12-23 号は commit f898f49 が Pages `built`（2026-12-22T22:19:20Z）で、一覧・詳細01・詳細12とアーカイブは HTTP 200。アーカイブに 2026-12-23 のリンクがある
 
 **5. 次の計画 (Next Steps)**
-- [ ] 2026-12-23 号を `validate_issue.py` PASS のあと main にマージし、Pages の一覧・詳細 01・12 が HTTP 200 か確認する
+- [x] 2026-12-23 号を `validate_issue.py` PASS のあと main にマージし、Pages の一覧・詳細 01・12 が HTTP 200 か確認する（commit f898f49、2026-12-22T22:19:20Z built）
 - [x] 2026-12-22 号を `validate_issue.py` PASS のあと main にマージし、Pages の一覧・詳細 01・12 が HTTP 200 か確認する（commit 2607d5f、2026-12-21T22:17:23Z built）
 - [x] 情報源の使い方を変更（日次は系統別・偏り防止、定点は変化重点＋Qiitaいいね探索）
 - [x] 気になるキーワード欄を追加（`interest`・3件、語は `sources/interest-keywords.md`、初期: OCR）
