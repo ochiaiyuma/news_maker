@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ニュース｜2026年12月25日 一覧</title>
+<meta name="description" content="効率化・根幹・汎用を各3件、気になるキーワード（OCR・図面読み取り）を3件。2026年12月25日号。">
+<style>
+
+
+  :root {
+    --bg: #f3f6f4; --bg-soft: #ffffff; --surface: rgba(18, 42, 36, 0.04);
+    --surface-hover: rgba(18, 42, 36, 0.07); --border: rgba(18, 42, 36, 0.12);
+    --text: #14201c; --text-dim: #4a5c55; --text-faint: #7a8c84; --accent: #0f766e;
+    --shadow: 0 14px 36px rgba(20, 40, 32, 0.1);
+    --ink-grad: linear-gradient(115deg, #0f766e 0%, #1a8f6a 48%, #c45c26 100%);
+  }
+  [data-theme="dark"] {
+    --bg: #0e1412; --bg-soft: #151c19; --surface: rgba(232, 244, 238, 0.05);
+    --surface-hover: rgba(232, 244, 238, 0.09); --border: rgba(232, 244, 238, 0.12);
+    --text: #e8f0ec; --text-dim: #a7b8b0; --text-faint: #73857c; --accent: #2dd4bf;
+    --shadow: 0 14px 36px rgba(0,0,0,0.4);
+    --ink-grad: linear-gradient(115deg, #2dd4bf 0%, #5eead4 45%, #f0a06a 100%);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: radial-gradient(900px 420px at 12% -10%, rgba(15,118,110,0.14), transparent 55%), var(--bg);
+    color: var(--text);
+    font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    line-height: 1.8;
+  }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 24px; }
+  a { color: inherit; }
+
+  .hero { padding: 56px 0 28px; border-bottom: 1px solid var(--border); }
+  .hero-nav { display:flex; gap:12px; flex-wrap:wrap; align-items:center; margin-bottom:16px; }
+  .back { color: var(--text-dim); text-decoration:none; font-size:0.85rem; }
+  .back::before { content:"← "; }
+  .eyebrow { font-size:0.78rem; color: var(--text-dim); padding:6px 12px; border:1px solid var(--border); border-radius:999px; background:var(--surface); }
+  h1 { margin:0 0 10px; font-size:clamp(1.7rem,4vw,2.4rem); letter-spacing:-0.02em; }
+  h1 .grad { background:var(--ink-grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .lede { margin:0; color:var(--text-dim); max-width:620px; }
+  .toolbar { position:sticky; top:0; z-index:10; padding:12px 0; background:color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter:blur(12px); border-bottom:1px solid var(--border); }
+  .toolbar-inner { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+  .chip { padding:7px 14px; border:1px solid var(--border); border-radius:999px; background:transparent; color:var(--text-dim); font:inherit; font-size:0.86rem; cursor:pointer; text-decoration:none; }
+  .chip:hover { background:var(--surface-hover); color:var(--text); }
+  .theme-btn { margin-left:auto; width:38px; height:38px; border:1px solid var(--border); border-radius:10px; background:var(--surface); color:var(--text-dim); cursor:pointer; }
+  main { padding: 28px 0 20px; display:grid; gap: 28px; }
+  .field-title { margin:0 0 12px; font-size:1.15rem; display:flex; align-items:baseline; gap:10px; }
+  .field-title span { font-size:0.8rem; color:var(--text-faint); font-weight:500; }
+  .field-list { display:grid; gap:10px; }
+  .item { display:block; padding:18px 20px; border:1px solid var(--border); border-radius:14px; background:var(--bg-soft); text-decoration:none; transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease; }
+  .item:hover { transform:translateY(-2px); border-color:color-mix(in srgb, var(--accent) 40%, transparent); box-shadow:var(--shadow); }
+  .item-top { display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-bottom:8px; }
+  .tag { padding:4px 10px; border-radius:6px; font-size:0.72rem; font-weight:600; }
+  .tag[data-cat="service"] { background:rgba(15,118,110,0.14); color:#0f766e; }
+  .tag[data-cat="core"] { background:rgba(196,92,38,0.14); color:#b45309; }
+  .tag[data-cat="general"] { background:rgba(37,99,235,0.12); color:#1d4ed8; }
+  .tag[data-cat="interest"] { background:rgba(71,85,105,0.14); color:#334155; }
+  [data-theme="dark"] .tag[data-cat="service"] { color:#5eead4; background:rgba(45,212,191,0.14); }
+  [data-theme="dark"] .tag[data-cat="core"] { color:#f0a06a; background:rgba(240,160,106,0.14); }
+  [data-theme="dark"] .tag[data-cat="general"] { color:#93c5fd; background:rgba(96,165,250,0.14); }
+  [data-theme="dark"] .tag[data-cat="interest"] { color:#cbd5e1; background:rgba(148,163,184,0.16); }
+  .pop { font-size:0.78rem; color:var(--text-faint); }
+  .item-title { margin:0 0 6px; font-size:1.05rem; line-height:1.45; }
+  .item-summary { margin:0; color:var(--text-dim); font-size:0.92rem; }
+  footer { padding: 24px 0 48px; border-top:1px solid var(--border); color:var(--text-faint); font-size:0.82rem; }
+
+
+</style>
+</head>
+<body data-theme="light">
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-nav">
+      <a class="back" href="../index.html">アーカイブ</a>
+      <span class="eyebrow">2026年12月25日号・一覧</span>
+    </div>
+    <h1>ニュース<br><span class="grad">タイトルと概要</span></h1>
+    <p class="lede">はてな人気エントリーと日経クロステックを分けて拾った12月25日号。Radarの当日差分は追加0・移動0・削除0。Gartnerの公式ページは2026年12月22日更新のまま。Claude Codeの定期実行によるタスク管理、Macを音声で操作するHover、AIエージェント導入でIT部門を巻き込む理由。食べログのハーネス実践、重みを直接編集するWSP、エージェント時代の設計。CrystalDisk作者の法人化、AIが多用する「正本」という語、Speeeの新卒2年目が手放さなかった理解と判断。キーワードは積算SaaSの実図面回帰、pdf_asのOCR更新、Bedrockナレッジベースで無視されていた画像内文字。</p>
+  </div>
+</header>
+<div class="toolbar">
+  <div class="wrap toolbar-inner">
+    <a class="chip" href="#service">効率化サービス</a>
+    <a class="chip" href="#core">根幹技術</a>
+    <a class="chip" href="#general">汎用技術</a>
+    <a class="chip" href="#interest">気になるキーワード</a>
+    <button class="theme-btn" id="theme-toggle" aria-label="配色を切り替える">◐</button>
+  </div>
+</div>
+<main class="wrap">
+    <section class="field" id="service">
+      <h2 class="field-title">効率化サービス <span>3件</span></h2>
+      <div class="field-list">
+      <a class="item" href="2026-12-25/01.html">
+        <div class="item-top">
+          <span class="tag" data-cat="service">効率化サービス</span>
+          <span class="pop">はてな 20 users</span>
+        </div>
+        <h3 class="item-title">Claude Code の定期実行にタスク管理から実行まで任せて、人は判断だけする</h3>
+        <p class="item-summary">MIXIのkotapjp氏は、Claude Codeを平日9〜19時台に5分ごと定期実行し、Jira・Confluence・GitHub・Slackを見てタスクを整理し、進められるものを進める仕組みを書いた。人は管理ボードの判断待ちカードに答える。同時に開く機能は1つ、多くても2つ、とある。</p>
+      </a>
+      <a class="item" href="2026-12-25/02.html">
+        <div class="item-top">
+          <span class="tag" data-cat="service">効率化サービス</span>
+          <span class="pop">はてな 25 users</span>
+        </div>
+        <h3 class="item-title">音声指示でMacを自動操作できるAIツール「Hover」が登場、人間の代わりにマウス操作や文字入力を実行可能</h3>
+        <p class="item-summary">GIGAZINEは、H CompanyがMac自動操作ツール「Hover」を発表したと伝える。画面を認識するモデル Holo4-27B を使い、音声や文字で指示するとマウス操作や文字入力を行う。M1以降のAppleシリコン搭載Mac向け。2026年12月31日までは無料キャンペーン、とある。</p>
+      </a>
+      <a class="item" href="2026-12-25/03.html">
+        <div class="item-top">
+          <span class="tag" data-cat="service">効率化サービス</span>
+          <span class="pop">はてな 1 users</span>
+        </div>
+        <h3 class="item-title">AIエージェントの導入プロジェクト、なぜIT部門を巻き込む必要があるのか</h3>
+        <p class="item-summary">フォーティエンスコンサルティングの書籍抜粋。AIエージェント導入は現場の「使ってみよう」から始まりやすく、IT部門を後回しにすると非機能要件やシステム連携が抜けやすい、と書く。遅くとも有効性検証でめどが立ち始めた段階で、責任範囲を議論し始める必要がある、とある。2026年12月25日。</p>
+      </a>
+      </div>
+    </section>
+    <section class="field" id="core">
+      <h2 class="field-title">根幹技術 <span>3件</span></h2>
+      <div class="field-list">
+      <a class="item" href="2026-12-25/04.html">
+        <div class="item-top">
+          <span class="tag" data-cat="core">根幹技術</span>
+          <span class="pop">はてな 23 users</span>
+        </div>
+        <h3 class="item-title">コードを書くAIから、正しさを検証できるAIへ ― レガシーシステム刷新におけるハーネスエンジニアリングの実践</h3>
+        <p class="item-summary">食べログの洪氏は、口コミ投稿まわりをイベント駆動へ移す刷新で、AIに正しいコードを書かせることより、AIが自分の変更の正しさを検証できる環境（ハーネス）を作った、と書く。TLA+、Property-based Testing、ミューテーションテストなどを組み合わせ、POCの段階で問題を6件見つけた、とある。</p>
+      </a>
+      <a class="item" href="2026-12-25/05.html">
+        <div class="item-top">
+          <span class="tag" data-cat="core">根幹技術</span>
+          <span class="pop">はてな 1 users</span>
+        </div>
+        <h3 class="item-title">AIの重みを直接編集する「Weight-Space Programming」、数学の正答率6倍に</h3>
+        <p class="item-summary">日経クロステックは、ニューラルネットワークの重みをプログラミングのように編集する「Weight-Space Programming（WSP）」が注目を集めていると伝える。2026年11月の米MITのブログを皮切りに後続研究が相次ぐ。実験では0.016％の重みを編集し、数学ベンチマークの正答率を7.9％から48.1％に引き上げた、とある。続きは会員向けの範囲がある。</p>
+      </a>
+      <a class="item" href="2026-12-25/06.html">
+        <div class="item-top">
+          <span class="tag" data-cat="core">根幹技術</span>
+          <span class="pop">はてな 54 users / Qiita 14 LGTM</span>
+        </div>
+        <h3 class="item-title">設計の重要性、むしろ高まっていませんか？</h3>
+        <p class="item-summary">CyberAgentのIshita Takeshi氏は、エージェントがコードを書くようになっても、継続運用するシステムや大規模システムの「設計不要論」は誤りだ、と書く。プロトタイピングが容易になった一方、内部の複雑さの制御は難しくなった。状態ごとに型を分け、ありえない状態を表現できなくする古典的な設計が、いまこそ重要だ、とある。</p>
+      </a>
+      </div>
+    </section>
+    <section class="field" id="general">
+      <h2 class="field-title">汎用技術 <span>3件</span></h2>
+      <div class="field-list">
+      <a class="item" href="2026-12-25/07.html">
+        <div class="item-top">
+          <span class="tag" data-cat="general">汎用技術</span>
+          <span class="pop">はてな 248 users</span>
+        </div>
+        <h3 class="item-title">「有償化は考えてない」はずの世界標準ソフト「CrystalDisk」作者が会社を作った理由</h3>
+        <p class="item-summary">レバテックLABは、CrystalDiskMarkとCrystalDiskInfoの作者 hiyohiyo（宮崎典行）氏に、2025年2月のCrystalMark株式会社設立の理由を聞いた。2本のソフトは今後も無料で出し続ける、と本人は話す。法人化の理由には、法人向けサポート、長期サポートの覚悟、EVコードサイニング証明書、個人では越えにくい提案の壁を挙げる。</p>
+      </a>
+      <a class="item" href="2026-12-25/08.html">
+        <div class="item-top">
+          <span class="tag" data-cat="general">汎用技術</span>
+          <span class="pop">はてな 127 users</span>
+        </div>
+        <h3 class="item-title">なぜ正本という表現は好ましくないか</h3>
+        <p class="item-summary">ZennのAtsushi Nakamura氏は、生成AIが会話や文書で「正本」と書きがちなことについて、ユビキタス言語を消し、性質の違う関係を一語に混ぜ、運用ルールの未決定を覆い隠す、と書く。対象名を使い、何を直接編集し、何から生成し、不一致時にどう扱うかを具体的に書け、と勧める。</p>
+      </a>
+      <a class="item" href="2026-12-25/09.html">
+        <div class="item-top">
+          <span class="tag" data-cat="general">汎用技術</span>
+          <span class="pop">はてな 87 users</span>
+        </div>
+        <h3 class="item-title">新卒2年目が失敗から学んだ、AI時代にエンジニアとして手放してはいけないもの</h3>
+        <p class="item-summary">Speeeの田中一城氏は、実装をAIに任せられるようになった2年目に、要件整理や設計でも同じようにAIを使って失敗した2場面を書いた。事業目的とデータの実態を見ずに移行を進めたこと、仕組みを理解せずAIの指摘を際限なく調べたこと。手放してはいけなかったのは理解と判断だ、とまとめる。</p>
+      </a>
+      </div>
+    </section>
+    <section class="field" id="interest">
+      <h2 class="field-title">気になるキーワード <span>3件</span></h2>
+      <div class="field-list">
+      <a class="item" href="2026-12-25/10.html">
+        <div class="item-top">
+          <span class="tag" data-cat="interest">気になるキーワード</span>
+          <span class="pop">Qiita 1 LGTM · 図面読み取り</span>
+        </div>
+        <h3 class="item-title">Claude Code で積算SaaSの運用フェーズを支える「AI費用管理・版管理精度向上・実図面での回帰確認」実装記録</h3>
+        <p class="item-summary">Qiitaの山田英紀氏は、建設積算SaaS「ハカリエ」の運用直前に踏んだ落とし穴を書いた。検証スクリプトの既定がOpusのまま $147 の請求になったこと、白黒スキャン図面が本番だけ真っ白になったこと、住宅実図面11件を Sonnet と Opus で読み直したこと。読み取りの既定は Sonnet のまま、とある。</p>
+      </a>
+      <a class="item" href="2026-12-25/11.html">
+        <div class="item-top">
+          <span class="tag" data-cat="interest">気になるキーワード</span>
+          <span class="pop">はてな 13 users · OCR</span>
+        </div>
+        <h3 class="item-title">老舗・無償の定番PDF加工ソフト「pdf_as」がメジャー更新、Rust/Tauri 2で全面刷新／OCR、MCPサーバー機能も拡充、デザインもモダンに</h3>
+        <p class="item-summary">窓の杜は、PDF加工ソフト「pdf_as」が12月11日に v2.00、12月20日に v2.01 になったと伝える。Rust と Tauri 2 で全面的に作り直した。OCRには RapidOCR が加わり、Windows標準OCRと Tesseract OCR を合わせた3系統になった。処理はPC内で完結し、MCPサーバーは21のツールに対応する、とある。</p>
+      </a>
+      <a class="item" href="2026-12-25/12.html">
+        <div class="item-top">
+          <span class="tag" data-cat="interest">気になるキーワード</span>
+          <span class="pop">Qiita 2 LGTM · OCR</span>
+        </div>
+        <h3 class="item-title">RAGに入れたPDFやExcel内の画像が無視されていた（Bedrock Knowledge Bases）</h3>
+        <p class="item-summary">QiitaのMURAMASA2470氏は、Amazon Bedrock のナレッジベースで、PDF内のスクリーンショットの文字が検索に当たらなかった原因を書いた。標準の読み取りは文字データだけを取り出し、画像の中の文字は取り込まない。同じ6ファイルで基盤モデルの読み取りを比べ、Opus 4.6 は正しい値が100%入っていた、と表に書く。</p>
+      </a>
+      </div>
+    </section>
+</main>
+<footer class="wrap">
+  <p>本ページは2026年12月25日時点の要約です。詳細は各項目のページ、または元記事を確認してください。はてな users は同日取得のブックマーク件数、Qiitaのいいねは同日取得の件数です。</p>
+  <p>情報源: <a href="https://b.hatena.ne.jp/hotentry/it" target="_blank" rel="noopener">はてな人気エントリー</a>／<a href="https://xtech.nikkei.com/top/it/?i_cid=nbpnxt_industry_top_it" target="_blank" rel="noopener">日経クロステック IT</a>／<a href="https://www.thoughtworks.com/radar" target="_blank" rel="noopener">Thoughtworks Radar</a>／<a href="https://www.gartner.co.jp/ja/articles/top-technology-trends-2027" target="_blank" rel="noopener">Gartner 2027</a></p>
+</footer>
+<script>
+
+  const body=document.body, toggle=document.getElementById('theme-toggle'), KEY='knowledge-work-news-theme';
+  const saved=localStorage.getItem(KEY); if(saved) body.dataset.theme=saved;
+  toggle.addEventListener('click',()=>{ const n=body.dataset.theme==='dark'?'light':'dark'; body.dataset.theme=n; localStorage.setItem(KEY,n); });
+</script>
+</body>
+</html>
