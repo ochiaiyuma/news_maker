@@ -7,8 +7,8 @@
 
 **2. 現在のベストスコア (Current Best State)**
 - 公開サイト: https://ochiaiyuma.github.io/news_maker/ （GitHub Pages・built 確認済み）
-- 公開済み最新号: https://ochiaiyuma.github.io/news_maker/issues/issue-2026-12-24.html （Pages status `built`、commit bff1e05、2026-12-23T22:05:38Z。一覧・詳細 01・12 とアーカイブは HTTP 200）
-- 2026-12-25号: `issues/issue-2026-12-25.html`（12件。`validate_issue.py` PASS。前9件ははてな7・日経2。気になるキーワードは図面読み取り（積算SaaSの実図面回帰 Qiita 1 LGTM）と OCR（pdf_as はてな 13、Bedrock 画像内文字 Qiita 2 LGTM）。Radar差分は追加0・移動0・削除0（比較先 snapshot-20261224、blip 117）。Gartnerは2026年12月22日更新のまま。学会は status より新しい対象 proceedings なし）
+- 公開済み最新号: https://ochiaiyuma.github.io/news_maker/issues/issue-2026-12-25.html （Pages status `built`、commit 6cae3ea、2026-12-24T22:09:54Z。一覧・詳細 01・12 とアーカイブは HTTP 200）
+- 2026-12-25号: `issues/issue-2026-12-25.html`（12件。`validate_issue.py` PASS。PR #26 を main にマージ、commit 6cae3ea。前9件ははてな7・日経2。気になるキーワードは図面読み取り（積算SaaSの実図面回帰 Qiita 1 LGTM）と OCR（pdf_as はてな 13、Bedrock 画像内文字 Qiita 2 LGTM）。Radar差分は追加0・移動0・削除0（比較先 snapshot-20261224、blip 117）。Gartnerは2026年12月22日更新のまま。学会は status より新しい対象 proceedings なし）
 - 2026-12-24号: `issues/issue-2026-12-24.html`（12件。`validate_issue.py` PASS。PR #24 を main にマージ、commit bff1e05。前9件ははてな7・日経2。気になるキーワードは図面読み取り（製造図PDF Qiita 2 LGTM）と OCR（Stockmark-OCR はてな 1、メーター画像 Qiita 2 LGTM）。Radar差分は追加0・移動0・削除0（比較先 snapshot-20261223、blip 117）。Gartnerは2026年12月22日更新のまま。学会は status より新しい対象 proceedings なし）
 - 2026-12-23号: `issues/issue-2026-12-23.html`（12件。`validate_issue.py` PASS。PR #22 を main にマージ、commit f898f49。前9件ははてな5・日経4。気になるキーワードは図面読み取り（Zenn 7 いいね）と OCR（ICLR 2026、Azure Document Intelligence Qiita 2 LGTM）。Radar差分は追加0・移動0・削除0（比較先 snapshot-20261222、blip 117）。Gartnerは更新表示が2026年12月22日に変わり、10トレンドの名称は同じ。ICLR 2026 proceedings が proceedings.iclr.cc で見えた）
 - 2026-12-22号: `issues/issue-2026-12-22.html`（12件。`validate_issue.py` PASS。PR #20 を main にマージ、commit 2607d5f。前9件ははてな6・日経3。気になるキーワードは OCR（Roboflow Playground Qiita 6 LGTM、名刺1000枚 Qiita 3 LGTM）と図面読み取り（Zenn 9 いいね）。Radar差分は追加0・移動0・削除0（比較先 snapshot-20261221、blip 117）。Gartnerは2026年11月5日更新のまま）
@@ -111,9 +111,10 @@
 - **Fact**: 2026-12-24 号は commit bff1e05 が Pages `built`（2026-12-23T22:05:38Z）で、一覧・詳細01・詳細12とアーカイブは HTTP 200。アーカイブに 2026-12-24 のリンクがある
 - **Fact**: 2026-12-25 の日経2本（AIエージェント導入でIT部門を巻き込む理由、Weight-Space Programming）は、取得時点ではてな 1。WSP は冒頭以外が会員向けで、無料範囲は MIT ブログ以降の注目、0.016％の重み編集、数学正答率 7.9％→48.1％ まで
 - **Fact**: 2026-12-25 号は `validate_issue.py` PASS。ローカルで一覧12件、`#interest`、配色キー `knowledge-work-news-theme` の切り替えが詳細01まで残り、一覧へ戻るとダークのまま、詳細01と詳細12の元記事リンク、幅390pxと1280pxで横あふれなしを確認した。アーカイブの「OCR」検索は43件、「ハーネス」は28件、クリアで一覧先頭が2026-12-25、存在しない語は0件だった
+- **Fact**: 2026-12-25 号は commit 6cae3ea が Pages `built`（2026-12-24T22:09:54Z）で、一覧・詳細01・詳細12とアーカイブは HTTP 200。アーカイブ先頭は 2026-12-25
 
 **5. 次の計画 (Next Steps)**
-- [ ] 2026-12-25 号を `validate_issue.py` PASS のあと main にマージし、Pages の一覧・詳細 01・12 が HTTP 200 か確認する
+- [x] 2026-12-25 号を `validate_issue.py` PASS のあと main にマージし、Pages の一覧・詳細 01・12 が HTTP 200 か確認する（commit 6cae3ea、2026-12-24T22:09:54Z built）
 - [x] 2026-12-23 号を `validate_issue.py` PASS のあと main にマージし、Pages の一覧・詳細 01・12 が HTTP 200 か確認する（commit f898f49、2026-12-22T22:19:20Z built）
 - [x] 2026-12-22 号を `validate_issue.py` PASS のあと main にマージし、Pages の一覧・詳細 01・12 が HTTP 200 か確認する（commit 2607d5f、2026-12-21T22:17:23Z built）
 - [x] 情報源の使い方を変更（日次は系統別・偏り防止、定点は変化重点＋Qiitaいいね探索）
