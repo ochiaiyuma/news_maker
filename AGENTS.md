@@ -66,7 +66,7 @@
 - 定義ファイル: [`sources/interest-keywords.md`](sources/interest-keywords.md)
 - 号作成のたびにファイルを読み、各語で Qiita／はてな／ウェブを検索
 - 人気（Qiita いいね、はてな users 等）で並べ、欄に3件載せる
-- タグ表示名は「気になるキーワード」。`pop` に指標と検索語が分かるとよい（例: `Qiita 120 LGTM · OCR`）
+- タグ表示名は「気になるキーワード」。`pop` に指標と検索語が分かるとよい（例: `Qiita 120 LGTM · 合成データ`）
 - キーワードの追加・削除・変更は **interest-keywords.md だけ**（コードや AGENTS の表は触らない）
 
 ### 定点（保存＋キーワード探索）
@@ -127,7 +127,7 @@ python3 scripts/update_radar.py
 4. `sources/conferences/venues.md` の会について論文置き場を確認。`status.md` より新しい公開があれば重点調査し、確認後に status を更新する。
 5. **はてなプール**と**日経プール**をそれぞれ収集（人気指標を記録）。片方欠かさない。
 6. 定点キーワード（変化語を最優先）で Qiita／ウェブを検索し、いいね等で人気の補完候補を作る。
-7. `sources/interest-keywords.md` を読み、記載語で検索して **気になるキーワード**候補を作る（現在は OCR）。
+7. `sources/interest-keywords.md` を読み、記載語で検索して **気になるキーワード**候補を作る（現在は 合成データ・図面読み取り）。
 8. 効率化／根幹／汎用を各3件＋気になるキーワード3件（合計12件）。日次の偏り防止（はてな≥2・日経≥2は前9件）を満たしつつ、定点変化由来（Radar／Gartner／学会）を優先的に拾う。
 9. 直近号または `templates/` の CSS/JS を流用し、`issues/issue-YYYY-MM-DD.html` と `issues/YYYY-MM-DD/01.html`〜`12.html` を作成（`interest` 用のタグ色を含める）。
 10. 一覧の各行は詳細ページへのリンク。詳細に元記事リンク（CTA）。ツールバーに `#interest` チップを置く。

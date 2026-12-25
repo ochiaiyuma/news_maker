@@ -119,6 +119,7 @@
 - [x] 2026-12-22 号を `validate_issue.py` PASS のあと main にマージし、Pages の一覧・詳細 01・12 が HTTP 200 か確認する（commit 2607d5f、2026-12-21T22:17:23Z built）
 - [x] 情報源の使い方を変更（日次は系統別・偏り防止、定点は変化重点＋Qiitaいいね探索）
 - [x] 気になるキーワード欄を追加（`interest`・3件、語は `sources/interest-keywords.md`、初期: OCR）
+- [x] 気になるキーワードの OCR を 合成データ に変更（図面読み取りは維持）
 - [x] トップカンファレンス第1・第2候補を定点情報源に追加（`sources/conferences/`）
 - [x] 2026-12-24 号を `validate_issue.py` PASS のあと main にマージし、Pages の一覧・詳細 01・12 が HTTP 200 か確認する（commit bff1e05、2026-12-23T22:05:38Z built）
 - [ ] Automations の Instructions を新しい `ops/AUTOMATION_PROMPT.md` に差し替え（学会確認を含む）
