@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ニュース｜2026年12月26日 一覧</title>
+<meta name="description" content="効率化・根幹・汎用を各3件、気になるキーワード（合成データ・図面読み取り）を3件。2026年12月26日号。">
+<style>
+
+
+  :root {
+    --bg: #f3f6f4; --bg-soft: #ffffff; --surface: rgba(18, 42, 36, 0.04);
+    --surface-hover: rgba(18, 42, 36, 0.07); --border: rgba(18, 42, 36, 0.12);
+    --text: #14201c; --text-dim: #4a5c55; --text-faint: #7a8c84; --accent: #0f766e;
+    --shadow: 0 14px 36px rgba(20, 40, 32, 0.1);
+    --ink-grad: linear-gradient(115deg, #0f766e 0%, #1a8f6a 48%, #c45c26 100%);
+  }
+  [data-theme="dark"] {
+    --bg: #0e1412; --bg-soft: #151c19; --surface: rgba(232, 244, 238, 0.05);
+    --surface-hover: rgba(232, 244, 238, 0.09); --border: rgba(232, 244, 238, 0.12);
+    --text: #e8f0ec; --text-dim: #a7b8b0; --text-faint: #73857c; --accent: #2dd4bf;
+    --shadow: 0 14px 36px rgba(0,0,0,0.4);
+    --ink-grad: linear-gradient(115deg, #2dd4bf 0%, #5eead4 45%, #f0a06a 100%);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: radial-gradient(900px 420px at 12% -10%, rgba(15,118,110,0.14), transparent 55%), var(--bg);
+    color: var(--text);
+    font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    line-height: 1.8;
+  }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 24px; }
+  a { color: inherit; }
+
+  .hero { padding: 56px 0 28px; border-bottom: 1px solid var(--border); }
+  .hero-nav { display:flex; gap:12px; flex-wrap:wrap; align-items:center; margin-bottom:16px; }
+  .back { color: var(--text-dim); text-decoration:none; font-size:0.85rem; }
+  .back::before { content:"← "; }
+  .eyebrow { font-size:0.78rem; color: var(--text-dim); padding:6px 12px; border:1px solid var(--border); border-radius:999px; background:var(--surface); }
+  h1 { margin:0 0 10px; font-size:clamp(1.7rem,4vw,2.4rem); letter-spacing:-0.02em; }
+  h1 .grad { background:var(--ink-grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .lede { margin:0; color:var(--text-dim); max-width:620px; }
+  .toolbar { position:sticky; top:0; z-index:10; padding:12px 0; background:color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter:blur(12px); border-bottom:1px solid var(--border); }
+  .toolbar-inner { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+  .chip { padding:7px 14px; border:1px solid var(--border); border-radius:999px; background:transparent; color:var(--text-dim); font:inherit; font-size:0.86rem; cursor:pointer; text-decoration:none; }
+  .chip:hover { background:var(--surface-hover); color:var(--text); }
+  .theme-btn { margin-left:auto; width:38px; height:38px; border:1px solid var(--border); border-radius:10px; background:var(--surface); color:var(--text-dim); cursor:pointer; }
+  main { padding: 28px 0 20px; display:grid; gap: 28px; }
+  .field-title { margin:0 0 12px; font-size:1.15rem; display:flex; align-items:baseline; gap:10px; }
+  .field-title span { font-size:0.8rem; color:var(--text-faint); font-weight:500; }
+  .field-list { display:grid; gap:10px; }
+  .item { display:block; padding:18px 20px; border:1px solid var(--border); border-radius:14px; background:var(--bg-soft); text-decoration:none; transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease; }
+  .item:hover { transform:translateY(-2px); border-color:color-mix(in srgb, var(--accent) 40%, transparent); box-shadow:var(--shadow); }
+  .item-top { display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-bottom:8px; }
+  .tag { padding:4px 10px; border-radius:6px; font-size:0.72rem; font-weight:600; }
+  .tag[data-cat="service"] { background:rgba(15,118,110,0.14); color:#0f766e; }
+  .tag[data-cat="core"] { background:rgba(196,92,38,0.14); color:#b45309; }
+  .tag[data-cat="general"] { background:rgba(37,99,235,0.12); color:#1d4ed8; }
+  .tag[data-cat="interest"] { background:rgba(71,85,105,0.14); color:#334155; }
+  [data-theme="dark"] .tag[data-cat="service"] { color:#5eead4; background:rgba(45,212,191,0.14); }
+  [data-theme="dark"] .tag[data-cat="core"] { color:#f0a06a; background:rgba(240,160,106,0.14); }
+  [data-theme="dark"] .tag[data-cat="general"] { color:#93c5fd; background:rgba(96,165,250,0.14); }
+  [data-theme="dark"] .tag[data-cat="interest"] { color:#cbd5e1; background:rgba(148,163,184,0.16); }
+  .pop { font-size:0.78rem; color:var(--text-faint); }
+  .item-title { margin:0 0 6px; font-size:1.05rem; line-height:1.45; }
+  .item-summary { margin:0; color:var(--text-dim); font-size:0.92rem; }
+  footer { padding: 24px 0 48px; border-top:1px solid var(--border); color:var(--text-faint); font-size:0.82rem; }
+
+
+</style>
+</head>
+<body data-theme="light">
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-nav">
+      <a class="back" href="../index.html">アーカイブ</a>
+      <span class="eyebrow">2026年12月26日号・一覧</span>
+    </div>
+    <h1>ニュース<br><span class="grad">タイトルと概要</span></h1>
+    <p class="lede">はてな人気エントリーと日経クロステックを分けて拾った12月26日号。Radarの当日差分は追加0・移動0・削除0。Gartnerの公式ページは2026年12月22日更新のまま。Exner日本語入力、OpenAIのSkydive、生成AIの使い方をAIに尋ねる活用術。食べログのハーネス振り返り、LLM-jp-4.2の8B公開、AWSの自動推論によるエージェント制御。植山類の高速なコード、全部E2Eにする考え、データ活用の知見共有。キーワードはNVIDIAの日本人合成ペルソナ、LayerXの日報生成と合成データ、図面PDFのVision読み取り。</p>
+  </div>
+</header>
+<div class="toolbar">
+  <div class="wrap toolbar-inner">
+    <a class="chip" href="#service">効率化サービス</a>
+    <a class="chip" href="#core">根幹技術</a>
+    <a class="chip" href="#general">汎用技術</a>
+    <a class="chip" href="#interest">気になるキーワード</a>
+    <button class="theme-btn" id="theme-toggle" aria-label="配色を切り替える">◐</button>
+  </div>
+</div>
+<main class="wrap">
+    <section class="field" id="service">
+      <h2 class="field-title">効率化サービス <span>3件</span></h2>
+      <div class="field-list">
+      <a class="item" href="2026-12-26/01.html">
+        <div class="item-top">
+          <span class="tag" data-cat="service">効率化サービス</span>
+          <span class="pop">はてな 67 users</span>
+        </div>
+        <h3 class="item-title">無料日本語IME「Exner日本語入力」がリリース、AIが直前の入力から文脈に沿った漢字を提案</h3>
+        <p class="item-summary">窓の杜は、無償IME「Exner日本語入力」が12月23日に公開されたと伝える。直前の入力を手掛かりに、自作モデル Exner LM が文脈に合う変換候補を選ぶ。Windows・macOS・Linux対応、MIT。変換はPC内で完結し、入力文字は外部へ送らない、とある。</p>
+      </a>
+      <a class="item" href="2026-12-26/02.html">
+        <div class="item-top">
+          <span class="tag" data-cat="service">効率化サービス</span>
+          <span class="pop">はてな 29 users</span>
+        </div>
+        <h3 class="item-title">「AIのPC操作は遅い」を覆す──OpenAI「Skydive」を試して分かった“人間以上の速さ”とコストの壁</h3>
+        <p class="item-summary">ITmediaの西田宗千佳氏は、OpenAIのPC操作機能「Skydive」をMacで試した。ChatGPTアプリから音声や文字で指示し、WindowsとMacに対応する。従来のComputer Useより応答が速い一方、Pro 100では週5時間、待ち受け中も利用枠を消費する、と書く。</p>
+      </a>
+      <a class="item" href="2026-12-26/03.html">
+        <div class="item-top">
+          <span class="tag" data-cat="service">効率化サービス</span>
+          <span class="pop">はてな 1 users</span>
+        </div>
+        <h3 class="item-title">AIを使いこなすためにAIを使う、発想を変える5つの活用術</h3>
+        <p class="item-summary">日経クロステックの連載最終回。生成AIの使い方そのものを生成AIに尋ねる、という発想で5つの活用を紹介する。取得できた範囲では、やりたいことを大まかに伝えてプロンプトを作らせる例まで読めた。2026年12月25日。</p>
+      </a>
+      </div>
+    </section>
+    <section class="field" id="core">
+      <h2 class="field-title">根幹技術 <span>3件</span></h2>
+      <div class="field-list">
+      <a class="item" href="2026-12-26/04.html">
+        <div class="item-top">
+          <span class="tag" data-cat="core">根幹技術</span>
+          <span class="pop">はてな 9 users</span>
+        </div>
+        <h3 class="item-title">食べログ開発本部の2026年振り返り ― 食べログなりのAIエージェント駆動開発を模索した1年</h3>
+        <p class="item-summary">食べログ開発本部長の月澤氏は、4月のキックオフで「ハーネスエンジニアリングに振り切る」方針を出した1年を書いた。上期はトークンマキシングのあとマネジメントへ切り替え、下期は早く作って早く捨てるソフトウェアファクトリーへ方針を更新した、とある。</p>
+      </a>
+      <a class="item" href="2026-12-26/05.html">
+        <div class="item-top">
+          <span class="tag" data-cat="core">根幹技術</span>
+          <span class="pop">はてな 34 users</span>
+        </div>
+        <h3 class="item-title">国産AIモデル「LLM-jp-4.2」の8Bモデルが無償公開される、同等規模で最高クラスの性能＆GGUF版も同時公開で気軽に試せる</h3>
+        <p class="item-summary">GIGAZINEは、国立情報学研究所のLLM-jp-4.2 8Bが2026年12月25日に公開されたと伝える。オープンウェイトでローカル実行でき、ライセンスは Apache 2.0。公式発表では総合スコアが従来8Bの55.45から67.14へ上がり、Qwen3.5-9Bの67.02とほぼ同水準、とある。</p>
+      </a>
+      <a class="item" href="2026-12-26/06.html">
+        <div class="item-top">
+          <span class="tag" data-cat="core">根幹技術</span>
+          <span class="pop">はてな 2 users</span>
+        </div>
+        <h3 class="item-title">AWSクック副社長「専門知識は不要」、自動推論でAIエージェントの逸脱制御</h3>
+        <p class="item-summary">日経クロステックは、AWSが数学的証明に基づいてシステムの振る舞いを保証する「自動推論」を使い、AIエージェントの逸脱動作を制御する新サービスを開発したと伝える。AWSは自動推論がエージェントの「暴走」への有力な対策になると見ている、とある。続きは有料会員限定。</p>
+      </a>
+      </div>
+    </section>
+    <section class="field" id="general">
+      <h2 class="field-title">汎用技術 <span>3件</span></h2>
+      <div class="field-list">
+      <a class="item" href="2026-12-26/07.html">
+        <div class="item-top">
+          <span class="tag" data-cat="general">汎用技術</span>
+          <span class="pop">はてな 96 users</span>
+        </div>
+        <h3 class="item-title">僕もAIも高速なコードを書く</h3>
+        <p class="item-summary">gihyo.jpの植山類氏は、2026年9月に mold リンカを Rust で書き直すと発表し、コーディングエージェントに頼んでほとんど一晩で書き直し、10月に Rust 版を出した、と書く。新規プロジェクトではコードを細かく読まず、方針の説明を受けて手直しを頼む、とある。</p>
+      </a>
+      <a class="item" href="2026-12-26/08.html">
+        <div class="item-top">
+          <span class="tag" data-cat="general">汎用技術</span>
+          <span class="pop">はてな 74 users</span>
+        </div>
+        <h3 class="item-title">なぜ「全部E2Eにする」という考えにこれほど心を躍らされているのか</h3>
+        <p class="item-summary">Ubieの tsuemura 氏は、E2Eテストは軽んじられてきた、と書く。実際の使われ方をテストすべきで、分母はユーザーが取りうる振る舞いの数だ、とある。ツールの洗練とAIによるテスト記述で、2026年は分量を増やす話ができるようになった、というのが筆者の見立て。</p>
+      </a>
+      <a class="item" href="2026-12-26/09.html">
+        <div class="item-top">
+          <span class="tag" data-cat="general">汎用技術</span>
+          <span class="pop">はてな 1 users</span>
+        </div>
+        <h3 class="item-title">データ活用成功の5原則、技術者は「時空」を超えて知見を伝え合おう</h3>
+        <p class="item-summary">日経クロステックの谷島宣之氏は、データ活用で成果を出すには、ビジネス側とデータ技術者側が時期や場所、所属を超えて知見を伝え合う必要がある、と書く。5原則の中身は、取得時点では会員向けの範囲にあった。2026年12月25日。</p>
+      </a>
+      </div>
+    </section>
+    <section class="field" id="interest">
+      <h2 class="field-title">気になるキーワード <span>3件</span></h2>
+      <div class="field-list">
+      <a class="item" href="2026-12-26/10.html">
+        <div class="item-top">
+          <span class="tag" data-cat="interest">気になるキーワード</span>
+          <span class="pop">はてな 75 users · 合成データ</span>
+        </div>
+        <h3 class="item-title">NVIDIAが仮想的な日本人900万人分の家計や財務状況を含めたペルソナをまとめたデータセットを公開</h3>
+        <p class="item-summary">GIGAZINEは、NVIDIAが2026年11月10日の Agentic AI Day で、合成データセット「Nemotron Personas Finance Japan」と「Nemotron PII Japan」を発表したと伝える。金融ドメインのペルソナは900万件で、実在する個人の情報は使っていない、とある。</p>
+      </a>
+      <a class="item" href="2026-12-26/11.html">
+        <div class="item-top">
+          <span class="tag" data-cat="interest">気になるキーワード</span>
+          <span class="pop">はてな 4 users · 合成データ</span>
+        </div>
+        <h3 class="item-title">総合格闘技としての日報生成タスク: ERB合成データを利用した検証</h3>
+        <p class="item-summary">LayerXの平澤氏は、架空の会社の合成データ25ケースで、ある人が1日に関わった文書から日報をLLMに書かせた。文書の全文と本人の役割を渡すと、疑似正解の項目の再現率は28.4〜33.0から54.1〜60.6に上がった、と書く。実在の会社や人のデータは使っていない。</p>
+      </a>
+      <a class="item" href="2026-12-26/12.html">
+        <div class="item-top">
+          <span class="tag" data-cat="interest">気になるキーワード</span>
+          <span class="pop">— · 図面読み取り</span>
+        </div>
+        <h3 class="item-title">図面の数字に、何の値かを付ける。Context Ontology Accelerator v0.4.0 の Vision PDF 読み取り</h3>
+        <p class="item-summary">AWS Japanのいなりく氏は、図面PDFのテキスト層だけでは「917」が何の寸法か残らない、と書く。COA v0.4.0 の vision_llm は全ページを画像にし、Bedrock のモデルに「何についての、何の値か」が分かる文で書かせる。試した図面は架空の機種、とある。</p>
+      </a>
+      </div>
+    </section>
+</main>
+<footer class="wrap">
+  <p>本ページは2026年12月26日時点の要約です。詳細は各項目のページ、または元記事を確認してください。はてな users は同日取得のブックマーク件数です。</p>
+  <p>情報源: <a href="https://b.hatena.ne.jp/hotentry/it" target="_blank" rel="noopener">はてな人気エントリー</a>／<a href="https://xtech.nikkei.com/top/it/?i_cid=nbpnxt_industry_top_it" target="_blank" rel="noopener">日経クロステック IT</a>／<a href="https://www.thoughtworks.com/radar" target="_blank" rel="noopener">Thoughtworks Radar</a>／<a href="https://www.gartner.co.jp/ja/articles/top-technology-trends-2027" target="_blank" rel="noopener">Gartner 2027</a></p>
+</footer>
+<script>
+
+  const body=document.body, toggle=document.getElementById('theme-toggle'), KEY='knowledge-work-news-theme';
+  const saved=localStorage.getItem(KEY); if(saved) body.dataset.theme=saved;
+  toggle.addEventListener('click',()=>{ const n=body.dataset.theme==='dark'?'light':'dark'; body.dataset.theme=n; localStorage.setItem(KEY,n); });
+</script>
+</body>
+</html>
