@@ -7,8 +7,8 @@
 
 **2. 現在のベストスコア (Current Best State)**
 - 公開サイト: https://ochiaiyuma.github.io/news_maker/ （GitHub Pages・built 確認済み）
-- 公開済み最新号: https://ochiaiyuma.github.io/news_maker/issues/issue-2026-12-26.html （Pages status `built`、commit 1a86306、2026-12-25T22:09:08Z。一覧・詳細 01・12 とアーカイブは HTTP 200）
-- 2026-12-27号: `issues/issue-2026-12-27.html`（12件。`validate_issue.py` PASS。前9件ははてな6・日経3。気になるキーワードは合成データ（評価基盤 はてな 1、ビジネス文書 はてな —）と図面読み取り（SOLIDWORKS はてな 8）。Radar差分は追加0・移動0・削除0（比較先 snapshot-20261226、blip 117）。Gartnerは2026年12月22日更新のまま。学会は status より新しい対象 proceedings なし。PR と main マージはこれから）
+- 公開済み最新号: https://ochiaiyuma.github.io/news_maker/issues/issue-2026-12-27.html （Pages status `built`、commit e5d977a、2026-12-26T22:21:28Z。一覧・詳細 01・12 とアーカイブは HTTP 200）
+- 2026-12-27号: `issues/issue-2026-12-27.html`（12件。`validate_issue.py` PASS。PR #30 を main にマージ、commit e5d977a。前9件ははてな6・日経3。気になるキーワードは合成データ（評価基盤 はてな 1、ビジネス文書 はてな —）と図面読み取り（SOLIDWORKS はてな 8）。Radar差分は追加0・移動0・削除0（比較先 snapshot-20261226、blip 117）。Gartnerは2026年12月22日更新のまま。学会は status より新しい対象 proceedings なし）
 - 2026-12-26号: `issues/issue-2026-12-26.html`（12件。`validate_issue.py` PASS。PR #28 を main にマージ、commit 1a86306。前9件ははてな6・日経3。気になるキーワードは合成データ（NVIDIAペルソナ はてな 75、LayerX日報 はてな 4）と図面読み取り（COA Vision PDF、はてな —）。Radar差分は追加0・移動0・削除0（比較先 snapshot-20261225、blip 117）。Gartnerは2026年12月22日更新のまま。学会は status より新しい対象 proceedings なし）
 - 2026-12-25号: `issues/issue-2026-12-25.html`（12件。`validate_issue.py` PASS。PR #26 を main にマージ、commit 6cae3ea。前9件ははてな7・日経2。気になるキーワードは図面読み取り（積算SaaSの実図面回帰 Qiita 1 LGTM）と OCR（pdf_as はてな 13、Bedrock 画像内文字 Qiita 2 LGTM）。Radar差分は追加0・移動0・削除0（比較先 snapshot-20261224、blip 117）。Gartnerは2026年12月22日更新のまま。学会は status より新しい対象 proceedings なし）
 - 2026-12-24号: `issues/issue-2026-12-24.html`（12件。`validate_issue.py` PASS。PR #24 を main にマージ、commit bff1e05。前9件ははてな7・日経2。気になるキーワードは図面読み取り（製造図PDF Qiita 2 LGTM）と OCR（Stockmark-OCR はてな 1、メーター画像 Qiita 2 LGTM）。Radar差分は追加0・移動0・削除0（比較先 snapshot-20261223、blip 117）。Gartnerは2026年12月22日更新のまま。学会は status より新しい対象 proceedings なし）
@@ -122,9 +122,10 @@
 - **Fact**: 2026-12-26 号は commit 1a86306 が Pages `built`（2026-12-25T22:09:08Z）で、一覧・詳細01・詳細12とアーカイブは HTTP 200。アーカイブ先頭は 2026-12-26
 - **Fact**: 2026-12-27 の日経3本（南都銀行、フロンティアAIラボと科学研究、航空管制）は、取得時点で冒頭以外が会員向け、または会員登録が必要だった。南都銀行は Nanto Biz の提供時期と UI 激変まで、科学研究は懸念の理由まで、航空管制は障害の発端と再発防止方針までが無料範囲だった。Snowflake の合成文書記事は、はてな件数が取れず pop は —。Neutrino-2 の速度とスコアは開発元測定で、第三者検証はまだ見当たらない、とゴリミーが書いている
 - **Fact**: 2026-12-27 号は `validate_issue.py` PASS。ローカルで一覧12件、`#interest`、配色キー `knowledge-work-news-theme` の切り替えが詳細01まで残り、一覧へ戻るとダークのまま、詳細01と詳細12の元記事リンク、幅390pxと1280pxで横あふれなしを確認した。アーカイブの「合成データ」検索は5件で当日分が2件、「図面」は24件で当日分が1件、クリアで一覧先頭が2026-12-27、存在しない語は0件だった
+- **Fact**: 2026-12-27 号は commit e5d977a が Pages `built`（2026-12-26T22:21:28Z）で、一覧・詳細01・詳細12とアーカイブは HTTP 200。アーカイブ先頭は 2026-12-27
 
 **5. 次の計画 (Next Steps)**
-- [ ] 2026-12-27 号を `validate_issue.py` PASS のあと main にマージし、Pages の一覧・詳細 01・12 が HTTP 200 か確認する
+- [x] 2026-12-27 号を `validate_issue.py` PASS のあと main にマージし、Pages の一覧・詳細 01・12 が HTTP 200 か確認する（commit e5d977a、2026-12-26T22:21:28Z built）
 - [x] 2026-12-26 号を `validate_issue.py` PASS のあと main にマージし、Pages の一覧・詳細 01・12 が HTTP 200 か確認する（commit 1a86306、2026-12-25T22:09:08Z built）
 - [x] 2026-12-25 号を `validate_issue.py` PASS のあと main にマージし、Pages の一覧・詳細 01・12 が HTTP 200 か確認する（commit 6cae3ea、2026-12-24T22:09:54Z built）
 - [x] 2026-12-23 号を `validate_issue.py` PASS のあと main にマージし、Pages の一覧・詳細 01・12 が HTTP 200 か確認する（commit f898f49、2026-12-22T22:19:20Z built）
