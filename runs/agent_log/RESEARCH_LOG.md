@@ -7,8 +7,8 @@
 
 **2. 現在のベストスコア (Current Best State)**
 - 公開サイト: https://ochiaiyuma.github.io/news_maker/ （GitHub Pages・built 確認済み）
-- 公開済み最新号: https://ochiaiyuma.github.io/news_maker/issues/issue-2026-12-28.html （Pages status `built`、commit e2d85b5、2026-12-27T22:08:33Z。一覧・詳細 01・12 とアーカイブは HTTP 200）
-- 2026-12-29号: `issues/issue-2026-12-29.html`（12件。`validate_issue.py` PASS。前9件ははてな7・日経2。気になるキーワードは合成データ（なぞり入力 Zenn 18 / はてな 2、fireworks本 Zenn 2）と図面読み取り（NITACO CADトレースAI、はてな —）。Radar差分は追加0・移動0・削除0（比較先 snapshot-20261228、blip 117）。Gartnerは2026年12月22日更新のまま。学会は status より新しい対象 proceedings なし。検索インデックスは315件）
+- 公開済み最新号: https://ochiaiyuma.github.io/news_maker/issues/issue-2026-12-29.html （Pages status `built`、commit 07f7dd4、2026-12-28T22:10:58Z。一覧・詳細 01・12 とアーカイブは HTTP 200）
+- 2026-12-29号: `issues/issue-2026-12-29.html`（12件。`validate_issue.py` PASS。PR #33 を main にマージ、commit 07f7dd4。前9件ははてな7・日経2。気になるキーワードは合成データ（なぞり入力 Zenn 18 / はてな 2、fireworks本 Zenn 2）と図面読み取り（NITACO CADトレースAI、はてな —）。Radar差分は追加0・移動0・削除0（比較先 snapshot-20261228、blip 117）。Gartnerは2026年12月22日更新のまま。学会は status より新しい対象 proceedings なし。検索インデックスは315件）
 - 2026-12-28号: `issues/issue-2026-12-28.html`（12件。`validate_issue.py` PASS。PR #31 を main にマージ、commit e2d85b5。前9件ははてな7・日経2。気になるキーワードは合成データ（Cortex評価 Zenn 2、テストデータ工房 Zenn 5）と図面読み取り（SEKEY レビュー、はてな —）。Radar差分は追加0・移動0・削除0（比較先 snapshot-20261227、blip 117）。Gartnerは2026年12月22日更新のまま。学会は status より新しい対象 proceedings なし。AAAI archive は今回読め、AAAI-26 を確認）
 - 2026-12-27号: `issues/issue-2026-12-27.html`（12件。`validate_issue.py` PASS。PR #30 を main にマージ、commit e5d977a。前9件ははてな6・日経3。気になるキーワードは合成データ（評価基盤 はてな 1、ビジネス文書 はてな —）と図面読み取り（SOLIDWORKS はてな 8）。Radar差分は追加0・移動0・削除0（比較先 snapshot-20261226、blip 117）。Gartnerは2026年12月22日更新のまま。学会は status より新しい対象 proceedings なし）
 - 2026-12-26号: `issues/issue-2026-12-26.html`（12件。`validate_issue.py` PASS。PR #28 を main にマージ、commit 1a86306。前9件ははてな6・日経3。気になるキーワードは合成データ（NVIDIAペルソナ はてな 75、LayerX日報 はてな 4）と図面読み取り（COA Vision PDF、はてな —）。Radar差分は追加0・移動0・削除0（比較先 snapshot-20261225、blip 117）。Gartnerは2026年12月22日更新のまま。学会は status より新しい対象 proceedings なし）
@@ -132,6 +132,7 @@
 - **Fact**: 2026-12-28 号は commit e2d85b5 が Pages `built`（2026-12-27T22:08:33Z）で、一覧・詳細01・詳細12とアーカイブは HTTP 200。アーカイブ先頭は 2026-12-28
 - **Fact**: 2026-12-29 の日経のうち、脱PHSは取得時点で冒頭以外が会員向け。無料範囲は病院専用無線網と衛星回線の導入まで。スマートフォン記事は価格高騰、iPhone Duo の 36万4800円、AIデータセンター向けメモリー需要まで読めた。NITACO の CADトレースAI ははてな件数が取れず pop は —。fireworks 本ははてな件数が取れず pop は Zenn の liked_count 2
 - **Fact**: 2026-12-29 号は `validate_issue.py` PASS。ローカルで一覧12件、`#interest`、配色キー `knowledge-work-news-theme` の切り替えが詳細01まで残り、一覧へ戻るとダークのまま、詳細01と詳細12の元記事リンク、幅390pxと1280pxで横あふれなしを確認した。アーカイブの「合成データ」検索は9件で当日分が2件、「図面」は26件で当日分が1件、クリアで一覧先頭が2026-12-29、存在しない語は0件だった
+- **Fact**: 2026-12-29 号は commit 07f7dd4 が Pages `built`（2026-12-28T22:10:58Z）で、一覧・詳細01・詳細12とアーカイブは HTTP 200。アーカイブに 2026-12-29 のリンクがある
 
 **5. 次の計画 (Next Steps)**
 - [x] 2026-12-27 号を `validate_issue.py` PASS のあと main にマージし、Pages の一覧・詳細 01・12 が HTTP 200 か確認する（commit e5d977a、2026-12-26T22:21:28Z built）
@@ -145,7 +146,7 @@
 - [x] トップカンファレンス第1・第2候補を定点情報源に追加（`sources/conferences/`）
 - [x] 2026-12-24 号を `validate_issue.py` PASS のあと main にマージし、Pages の一覧・詳細 01・12 が HTTP 200 か確認する（commit bff1e05、2026-12-23T22:05:38Z built）
 - [x] 2026-12-28 号を `validate_issue.py` PASS のあと main にマージし、Pages の一覧・詳細 01・12 が HTTP 200 か確認する（commit e2d85b5、2026-12-27T22:08:33Z built）
-- [ ] 2026-12-29 号を `validate_issue.py` PASS のあと main にマージし、Pages の一覧・詳細 01・12 が HTTP 200 か確認する
+- [x] 2026-12-29 号を `validate_issue.py` PASS のあと main にマージし、Pages の一覧・詳細 01・12 が HTTP 200 か確認する（commit 07f7dd4、2026-12-28T22:10:58Z built）
 - [ ] Automations の Instructions を新しい `ops/AUTOMATION_PROMPT.md` に差し替え（学会確認を含む）
 - [x] 2026-12-21 号を `validate_issue.py` PASS のあと main にマージし、Pages の一覧・詳細 01・12 が HTTP 200 か確認する（commit fbfc1bf、2026-12-20T22:10:18Z built）
 - [x] 2026-12-10 号を `validate_issue.py` PASS のあと main にマージし、Pages の一覧・詳細 01・12 が HTTP 200 か確認する（commit 67eb618、2026-12-09T22:14:22Z built）
