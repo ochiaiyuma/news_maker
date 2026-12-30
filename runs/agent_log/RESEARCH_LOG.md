@@ -7,8 +7,8 @@
 
 **2. 現在のベストスコア (Current Best State)**
 - 公開サイト: https://ochiaiyuma.github.io/news_maker/ （GitHub Pages・built 確認済み）
-- 公開済み最新号: https://ochiaiyuma.github.io/news_maker/issues/issue-2026-12-30.html （一覧・詳細 01・12 とアーカイブは HTTP 200。merge commit 3ecddaa）
-- 2026-12-31号: `issues/issue-2026-12-31.html`（12件。`validate_issue.py` PASS。前9件ははてな7・日経2。気になるキーワードは合成データ（セーフィーのシミュレータ評価 Zenn 6、LLM合成データ生成 Qiita 4 LGTM）と図面読み取り（FAX図面TIFF Qiita 1 LGTM / はてな 1）。Radar差分は追加0・移動0・削除0（比較先 snapshot-20261230、blip 117）。Gartnerは2026年12月22日更新のまま。学会は ICSE 2027 公式サイトが見えたが、対象の新しい proceedings はなし。検索インデックスは339件。main マージと Pages 確認はこれから）
+- 公開済み最新号: main は 2026-12-31 号（PR #37、commit decce8d）。Pages の当該号は確認時点でまだ 404。直前の公開確認済み号は 2026-12-30
+- 2026-12-31号: `issues/issue-2026-12-31.html`（12件。`validate_issue.py` PASS。PR #37 を main にマージ、commit decce8d。前9件ははてな7・日経2。気になるキーワードは合成データ（セーフィーのシミュレータ評価 Zenn 6、LLM合成データ生成 Qiita 4 LGTM）と図面読み取り（FAX図面TIFF Qiita 1 LGTM / はてな 1）。Radar差分は追加0・移動0・削除0（比較先 snapshot-20261230、blip 117）。Gartnerは2026年12月22日更新のまま。学会は ICSE 2027 公式サイトが見えたが、対象の新しい proceedings はなし。検索インデックスは339件。Pages build は 2026-12-30T22:07:18Z から status building のまま）
 - 2026-12-30号: `issues/issue-2026-12-30.html`（12件。`validate_issue.py` PASS。PR #35 を main にマージ、commit 3ecddaa。前9件ははてな7・日経2。気になるキーワードは合成データ（NVIDIAフィジカルAI、はてな —、金融QUARTZ、はてな —）と図面読み取り（中込工業所の2D図面、はてな —）。Radar差分は追加0・移動0・削除0（比較先 snapshot-20261229、blip 117）。Gartnerは2026年12月22日更新のまま。学会は status より新しい対象 proceedings なし。検索インデックスは327件）
 - 2026-12-29号: `issues/issue-2026-12-29.html`（12件。`validate_issue.py` PASS。PR #33 を main にマージ、commit 07f7dd4。前9件ははてな7・日経2。気になるキーワードは合成データ（なぞり入力 Zenn 18 / はてな 2、fireworks本 Zenn 2）と図面読み取り（NITACO CADトレースAI、はてな —）。Radar差分は追加0・移動0・削除0（比較先 snapshot-20261228、blip 117）。Gartnerは2026年12月22日更新のまま。学会は status より新しい対象 proceedings なし。検索インデックスは315件）
 - 2026-12-28号: `issues/issue-2026-12-28.html`（12件。`validate_issue.py` PASS。PR #31 を main にマージ、commit e2d85b5。前9件ははてな7・日経2。気になるキーワードは合成データ（Cortex評価 Zenn 2、テストデータ工房 Zenn 5）と図面読み取り（SEKEY レビュー、はてな —）。Radar差分は追加0・移動0・削除0（比較先 snapshot-20261227、blip 117）。Gartnerは2026年12月22日更新のまま。学会は status より新しい対象 proceedings なし。AAAI archive は今回読め、AAAI-26 を確認）
@@ -143,6 +143,7 @@
 - **Fact**: 2026-12-31 の日経2本（事業者網の自律化、IPA新試験名称）は、取得時点で冒頭以外が会員向け。自律化の無料範囲は LLM と AIエージェント導入の導入文まで。IPA は正式名称4つの公表まで
 - **Fact**: セーフィーの合成データ記事と LLM合成データ生成の Qiita 記事は、はてな件数が取れず pop は Zenn liked_count と Qiita likes_count
 - **Fact**: 2026-12-31 号は `validate_issue.py` PASS。ローカルで一覧12件、`#interest`、配色キー `knowledge-work-news-theme` の切り替えが詳細01まで残り、一覧へ戻るとダークのまま、詳細01と詳細12の元記事リンク、幅390pxと1280pxで横あふれなしを確認した。アーカイブの「合成データ」検索は13件で当日分が2件、「図面」は28件で当日分が1件、クリアで一覧先頭が2026-12-31、存在しない語は0件だった
+- **Fact**: 2026-12-31 号は PR #37 を main にマージした（commit decce8d、merged_at 2026-12-30T22:07:19Z）。Pages の latest build は同じ commit で status が building のまま。一覧・詳細01・詳細12は確認時点で HTTP 404。アーカイブは HTTP 200 だが 2026-12-31 のリンクはまだ無い
 
 **5. 次の計画 (Next Steps)**
 - [x] 2026-12-27 号を `validate_issue.py` PASS のあと main にマージし、Pages の一覧・詳細 01・12 が HTTP 200 か確認する（commit e5d977a、2026-12-26T22:21:28Z built）
@@ -158,7 +159,8 @@
 - [x] 2026-12-28 号を `validate_issue.py` PASS のあと main にマージし、Pages の一覧・詳細 01・12 が HTTP 200 か確認する（commit e2d85b5、2026-12-27T22:08:33Z built）
 - [x] 2026-12-29 号を `validate_issue.py` PASS のあと main にマージし、Pages の一覧・詳細 01・12 が HTTP 200 か確認する（commit 07f7dd4、2026-12-28T22:10:58Z built）
 - [x] 2026-12-30 号を `validate_issue.py` PASS のあと main にマージし、Pages の一覧・詳細 01・12 が HTTP 200 か確認する（commit 3ecddaa）
-- [ ] 2026-12-31 号を `validate_issue.py` PASS のあと main にマージし、Pages の一覧・詳細 01・12 が HTTP 200 か確認する
+- [x] 2026-12-31 号を `validate_issue.py` PASS のあと main にマージする（PR #37、commit decce8d）
+- [ ] Pages の 2026-12-31 一覧・詳細 01・12 が HTTP 200 か確認する（確認時点では build が building のまま）
 - [ ] Automations の Instructions を新しい `ops/AUTOMATION_PROMPT.md` に差し替え（学会確認を含む）
 - [x] 2026-12-21 号を `validate_issue.py` PASS のあと main にマージし、Pages の一覧・詳細 01・12 が HTTP 200 か確認する（commit fbfc1bf、2026-12-20T22:10:18Z built）
 - [x] 2026-12-10 号を `validate_issue.py` PASS のあと main にマージし、Pages の一覧・詳細 01・12 が HTTP 200 か確認する（commit 67eb618、2026-12-09T22:14:22Z built）
