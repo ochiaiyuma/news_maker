@@ -1,6 +1,6 @@
 # カンファレンス確認スナップショット
 
-- 確認日: 2027-01-01（JST）
+- 確認日: 2027-01-02（JST）
 - 対象: [`venues.md`](venues.md) の第1・第2候補
 - このファイルは「前回どこまで見たか」の基準。新しい proceedings が出たら上書きする
 
@@ -22,15 +22,16 @@
 | CHI | CHI 2026 公式サイトあり | https://chi2026.acm.org/ |
 | ICSE | ICSE 2027 公式サイトあり（2027-04-25〜05-01、Dublin）。論文の proceedings は未確認 | https://conf.researchr.org/home/icse-2027 |
 | WWW | The Web Conference 2026 | https://www2026.thewebconf.org/ |
-| OSDI | OSDI 2026（osdi26、Seattle の記載あり） | https://www.usenix.org/conferences/byname/179 |
+| OSDI | OSDI 2026（Seattle）。一覧に OSDI 2027（2027-07-07〜07-09、Baltimore）の開催案内あり。proceedings は未確認 | https://www.usenix.org/conferences/byname/179 |
 | SOSP | SOSP 2026（2026-09-29〜10-02、Prague）。Best Paper の記載あり | https://sigops.org/s/conferences/sosp/2026/ |
-| VLDB | PVLDB Volume 19 - 2025/2026 | https://www.vldb.org/pvldb/ |
+| VLDB | PVLDB Volume 20, 2026-2027（No.1〜3 は Front Matter）。トップの Current Submission 見出しは Volume 19 - 2025/2026 のまま | https://www.vldb.org/pvldb/ |
 | その他（FSE, ASE, KDD, SIGIR, UIST, SIGMOD, PLDI, ISSTA） | 初回採用。次回以降に最新年を追記する | venues.md の置き場 |
 
 ## 運用
 
 - 号作成時に各置き場を開き、この表より新しい年・巻が出ていれば差分メモを残して重点調査する
 - 論文タイトル・URLは推測しない
+- 2027-01-02 確認: NeurIPS は 2025 のまま（ページに 2026 の proceedings は見えず）。ICML は PMLR Volume 306 のまま。PMLR の新しい巻として Volume 362（AfriLang 2026）などが見えたが、venues.md の対象外。IJCAI は IJCAI-ECAI 2026 のまま。CVPR 2026 と ICCV 2025 は前回と同じ。CVF メニューの WACV 2027（2026-12-21 公開）は対象外。ICLR 2026、ACL 2026、EMNLP 2026、NAACL 2025、ECCV 2024、CHI 2026、ICSE 2027、WWW 2026、SOSP 2026 は前回と同じ最新年。AAAI の archive は bot 確認の壁で年を読めず、前回記録の AAAI-26 を維持。OpenReview の ICLR 2026 Conference ページは HTTP 200。EMNLP 2026 のイベントページは curl で題が取れた。**変化あり（開催年・巻）:** USENIX の OSDI 一覧に OSDI 2027（Baltimore、2027年7月7〜9日）が見えた。論文の proceedings は未確認。PVLDB の Volume 20 ページは「Volume 20, 2026-2027」で、No.1〜3 は Front Matter。トップの Current Submission 見出しは Volume 19 - 2025/2026 のまま。対象になる新しい proceedings 本文としては扱っていない。当日号の12件には学会論文そのものは入れていない
 - 2027-01-01 確認: NeurIPS は 2025 のまま（ページに 2026 の proceedings は見えず）。ICML は PMLR Volume 306 のまま。PMLR の新しい巻として Volume 362（AfriLang 2026）などが見えたが、venues.md の対象外。IJCAI は IJCAI-ECAI 2026 のまま。CVPR 2026 と ICCV 2025 は前回と同じ。CVF メニューの WACV 2027（2026-12-21 公開）は対象外。ICLR 2026、ACL 2026、EMNLP 2026、NAACL 2025、ECCV 2024、CHI 2026、ICSE 2027、WWW 2026、OSDI 2026、SOSP 2026 は前回と同じ最新年。AAAI の archive は今回読め、AAAI-26 が見えた。OpenReview の ICLR 2026 Conference ページは今回読めた。EMNLP 2026 のイベントページは curl で Proceedings of the 2026 が見えた。VLDB のページ見出しは Volume 19 - 2025/2026 のまま。WWW 2026 のページに The ACM Web Conference 2027（Dublin、2027年5月10〜14日）の案内が見えたが、proceedings ではない。status より新しい対象 proceedings は見えなかった。当日号の12件には学会論文そのものは入れていない
 - 2026-12-31 確認: NeurIPS は 2025 のまま（ページに 2026 の proceedings は見えず）。ICML は PMLR Volume 306 のまま。PMLR の新しい巻として Volume 362（AfriLang 2026）などが見えたが、venues.md の対象外。IJCAI は IJCAI-ECAI 2026 のまま。CVPR 2026 と ICCV 2025 は前回と同じ。CVF メニューの WACV 2027（2026-12-21 公開）は対象外。ICLR 2026、ACL 2026、EMNLP 2026、NAACL 2025、ECCV 2024、CHI 2026、WWW 2026、OSDI 2026（/conference/osdi26）、SOSP 2026 は前回と同じ最新年。AAAI の archive は今回読め、AAAI-26 が見えた。OpenReview の ICLR 2026 Conference ページは今回読めた。EMNLP 2026 のイベントページは Proceedings of the 2026 が見えた。**変化あり（開催年）:** ICSE 2027 の公式サイト（Dublin、2027年4月25日〜5月1日）が見えた。論文の採択一覧や proceedings は今回確認していない。VLDB のページ見出しは今回 Volume 19 - 2025/2026 で、前回記録の VOL 20 とは表記が違った。新しい proceedings としては扱っていない。当日号の12件には学会論文そのものは入れていない
 - 2026-12-30 確認: NeurIPS は 2025 のまま（ページに 2026 の proceedings は見えず）。ICML は PMLR Volume 306 のまま。PMLR の新しい巻として Volume 362（AfriLang 2026）などが見えたが、venues.md の対象外。IJCAI は IJCAI-ECAI 2026 のまま。CVPR 2026 と ICCV 2025 は前回と同じ。CVF メニューの WACV 2027（2026-12-21 公開）は対象外。ICLR 2026、ACL 2026、EMNLP 2026、NAACL 2025、ECCV 2024、CHI 2026、ICSE 2026、WWW 2026、OSDI 2026、SOSP 2026、PVLDB VOL 20 は前回と同じ最新年。AAAI の archive は今回読め、AAAI-26 が見えた。前回までの記録と同じ年で、新しい proceedings ではない。OpenReview の ICLR 2026 Conference ページは今回読めた。EMNLP 2026 のイベントページは WebFetch がタイムアウトしたが、curl では Proceedings of the 2026 が見えた。status より新しい対象 proceedings は見えなかった。当日号の12件には学会論文そのものは入れていない
