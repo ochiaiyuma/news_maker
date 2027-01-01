@@ -7,8 +7,8 @@
 
 **2. 現在のベストスコア (Current Best State)**
 - 公開サイト: https://ochiaiyuma.github.io/news_maker/ （GitHub Pages・built 確認済み）
-- 公開済み最新号: main は 2027-01-01 号（PR #38、commit 224078b）。Pages の一覧・詳細01・詳細12とアーカイブは HTTP 200。アーカイブ先頭は 2027-01-01
-- 2027-01-02号: `issues/issue-2027-01-02.html`（12件。`validate_issue.py` PASS。前9件ははてな7・日経2。気になるキーワードは合成データ（SDG-LOOM Zenn 8、SDG高難度QA Qiita 8 LGTM）と図面読み取り（ローカルLLM一次審査 Zenn 3）。Radar差分は追加0・移動0・削除0（比較先 snapshot-20270101、blip 117）。Gartnerは2026年12月22日更新のまま。学会は OSDI 2027 の開催案内と PVLDB Volume 20 の Front Matter が見えたが、対象の新しい proceedings 本文はなし。検索インデックスは363件。ローカル検証済み。main マージと Pages は未了）
+- 公開済み最新号: main は 2027-01-02 号（PR #39、commit a8577f7）。Pages の一覧・詳細01・詳細12とアーカイブは HTTP 200。アーカイブ先頭は 2027-01-02
+- 2027-01-02号: `issues/issue-2027-01-02.html`（12件。`validate_issue.py` PASS。PR #39 を main にマージ、commit a8577f7。前9件ははてな7・日経2。気になるキーワードは合成データ（SDG-LOOM Zenn 8、SDG高難度QA Qiita 8 LGTM）と図面読み取り（ローカルLLM一次審査 Zenn 3）。Radar差分は追加0・移動0・削除0（比較先 snapshot-20270101、blip 117）。Gartnerは2026年12月22日更新のまま。学会は OSDI 2027 の開催案内と PVLDB Volume 20 の Front Matter が見えたが、対象の新しい proceedings 本文はなし。検索インデックスは363件。Pages は 2027-01-01T22:06:45Z に built）
 - 2027-01-01号: `issues/issue-2027-01-01.html`（12件。`validate_issue.py` PASS。PR #38 を main にマージ、commit 224078b。前9件ははてな7・日経2。気になるキーワードは合成データ（Qwen3リファインド Qiita 8 LGTM、MATRIX-Gen Qiita 5 LGTM）と図面読み取り（3層判定 Zenn 2）。Radar差分は追加0・移動0・削除0（比較先 snapshot-20261231、blip 117）。Gartnerは2026年12月22日更新のまま。学会は status より新しい対象 proceedings なし。検索インデックスは351件。Pages は 2026-12-31T22:07:37Z に built）
 - 2026-12-31号: `issues/issue-2026-12-31.html`（12件。`validate_issue.py` PASS。PR #37 を main にマージ、commit decce8d。前9件ははてな7・日経2。気になるキーワードは合成データ（セーフィーのシミュレータ評価 Zenn 6、LLM合成データ生成 Qiita 4 LGTM）と図面読み取り（FAX図面TIFF Qiita 1 LGTM / はてな 1）。Radar差分は追加0・移動0・削除0（比較先 snapshot-20261230、blip 117）。Gartnerは2026年12月22日更新のまま。学会は ICSE 2027 公式サイトが見えたが、対象の新しい proceedings はなし。検索インデックスは339件。Pages build は 2026-12-30T22:07:18Z から status building のまま）
 - 2026-12-30号: `issues/issue-2026-12-30.html`（12件。`validate_issue.py` PASS。PR #35 を main にマージ、commit 3ecddaa。前9件ははてな7・日経2。気になるキーワードは合成データ（NVIDIAフィジカルAI、はてな —、金融QUARTZ、はてな —）と図面読み取り（中込工業所の2D図面、はてな —）。Radar差分は追加0・移動0・削除0（比較先 snapshot-20261229、blip 117）。Gartnerは2026年12月22日更新のまま。学会は status より新しい対象 proceedings なし。検索インデックスは327件）
@@ -155,6 +155,7 @@
 - **Fact**: 2027-01-02 の日経2本（速水教授のAI予想、S/4HANA）は取得時点で冒頭以外が会員向け。速水記事の無料範囲は導入と3つのポイントの見出しまで。S/4HANA は TOYO TIRE 42億円、関西ペイント 16億円、安川電機 25億円と周辺連携の指摘まで
 - **Fact**: SDG-LOOM と一次審査の Zenn 記事、SDG高難度QA の Qiita 記事は、はてな件数が取れず pop は Zenn liked_count と Qiita likes_count
 - **Fact**: 2027-01-02 号は `validate_issue.py` PASS。ローカルで一覧12件、`#interest`、配色キー `knowledge-work-news-theme` の切り替えが詳細01まで残り、一覧へ戻るとダークのまま、詳細01と詳細12の元記事リンク、幅390pxと1280pxで横あふれなしを確認した。アーカイブの「合成データ」検索は17件で当日分が2件、「図面」は30件で当日分が1件、クリアで一覧先頭が2027-01-02、存在しない語は0件だった
+- **Fact**: 2027-01-02 号は PR #39 を main にマージした（commit a8577f7、merged_at 2027-01-01T22:06:22Z）。Pages は同じ commit が 2027-01-01T22:06:45Z に built。一覧・詳細01・詳細12とアーカイブは HTTP 200。アーカイブ先頭は 2027-01-02
 
 **5. 次の計画 (Next Steps)**
 - [x] 2026-12-27 号を `validate_issue.py` PASS のあと main にマージし、Pages の一覧・詳細 01・12 が HTTP 200 か確認する（commit e5d977a、2026-12-26T22:21:28Z built）
@@ -173,7 +174,7 @@
 - [x] 2026-12-31 号を `validate_issue.py` PASS のあと main にマージする（PR #37、commit decce8d）
 - [x] 2027-01-01 号を `validate_issue.py` PASS のあと main にマージし、Pages の一覧・詳細 01・12 が HTTP 200 か確認する（PR #38、commit 224078b、2026-12-31T22:07:37Z built）
 - [x] Pages の 2026-12-31 一覧・詳細 01・12 が HTTP 200 か確認する（2027-01-01 確認時点で一覧・詳細01・詳細12は HTTP 200。アーカイブ先頭は 2026-12-31）
-- [ ] 2027-01-02 号を `validate_issue.py` PASS のあと main にマージし、Pages の一覧・詳細 01・12 が HTTP 200 か確認する
+- [x] 2027-01-02 号を `validate_issue.py` PASS のあと main にマージし、Pages の一覧・詳細 01・12 が HTTP 200 か確認する（PR #39、commit a8577f7、2027-01-01T22:06:45Z built）
 - [ ] Automations の Instructions を新しい `ops/AUTOMATION_PROMPT.md` に差し替え（学会確認を含む）
 - [x] 2026-12-21 号を `validate_issue.py` PASS のあと main にマージし、Pages の一覧・詳細 01・12 が HTTP 200 か確認する（commit fbfc1bf、2026-12-20T22:10:18Z built）
 - [x] 2026-12-10 号を `validate_issue.py` PASS のあと main にマージし、Pages の一覧・詳細 01・12 が HTTP 200 か確認する（commit 67eb618、2026-12-09T22:14:22Z built）
